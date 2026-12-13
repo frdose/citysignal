@@ -1,0 +1,1594 @@
+{
+  "created_at_local": "2026-12-04T20:38:38.312123+04:00",
+  "config": "ml\\forecast_config.json",
+  "method": "rolling validation, interval-aware selection within 5% MAE, then untouched final test; no LLM or deployment",
+  "results": [
+    {
+      "group": "Queens",
+      "filters": {
+        "borough_analysis": "QUEENS"
+      },
+      "observations": 35,
+      "first_timestamp": "2024-01-01T00:00:00",
+      "last_timestamp": "2026-11-01T00:00:00",
+      "selected_model": "ets",
+      "rationale": "ets was within 5% of the best validation mae and had interval coverage (100.0%) closer to the 95.0% nominal level than sarima; it was selected for the better accuracy/coverage trade-off.",
+      "test_metrics": {
+        "mae": 1793.6604619113361,
+        "rmse": 1831.2244494867184,
+        "smape": 7.023635770693572
+      },
+      "comparison": [
+        {
+          "model": "naive",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 2461.166666666667,
+          "validation_mae_std": 351.83333333333326,
+          "validation_rmse_mean": 3056.634116585342,
+          "validation_rmse_std": 925.1787452486581,
+          "validation_smape_mean": 8.925133224102723,
+          "validation_smape_std": 0.64365285545676,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 9582.16084,
+          "validation_interval_observations": 3
+        },
+        {
+          "model": "seasonal_naive",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 4959.0,
+          "validation_mae_std": 1437.0,
+          "validation_rmse_mean": 5427.954571401879,
+          "validation_rmse_std": 1478.2157614719536,
+          "validation_smape_mean": 19.643186243978352,
+          "validation_smape_std": 4.931569551522551,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 12450.076333333333,
+          "validation_interval_observations": 3
+        },
+        {
+          "model": "ets",
+          "status": "evaluated",
+          "selected": true,
+          "error": null,
+          "validation_mae_mean": 1980.9610814353655,
+          "validation_mae_std": 49.3689481511185,
+          "validation_rmse_mean": 2843.2377191121964,
+          "validation_rmse_std": 332.61209121584943,
+          "validation_smape_mean": 7.175805867994892,
+          "validation_smape_std": 0.8605352283529992,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 8035.869592996448,
+          "validation_interval_observations": 3,
+          "test_mae": 1793.6604619113361,
+          "test_rmse": 1831.2244494867184,
+          "test_smape": 7.023635770693572
+        },
+        {
+          "model": "arima",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 2502.551568484193,
+          "validation_mae_std": 397.0203033495284,
+          "validation_rmse_mean": 2926.3343710149475,
+          "validation_rmse_std": 797.3924390353156,
+          "validation_smape_mean": 9.082896130159073,
+          "validation_smape_std": 0.8161206916781101,
+          "validation_interval_coverage": 0.8333333333333333,
+          "validation_interval_mean_width": 10689.787895176785,
+          "validation_interval_observations": 6
+        },
+        {
+          "model": "sarima",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 1976.6959593852814,
+          "validation_mae_std": 215.78119427234992,
+          "validation_rmse_mean": 2440.986694368368,
+          "validation_rmse_std": 642.7734986694495,
+          "validation_smape_mean": 7.148534754007477,
+          "validation_smape_std": 0.211220598657325,
+          "validation_interval_coverage": 0.3333333333333333,
+          "validation_interval_mean_width": 4318.667073393275,
+          "validation_interval_observations": 6
+        },
+        {
+          "model": "prophet",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 2261.5884843815716,
+          "validation_mae_std": 411.1189692838501,
+          "validation_rmse_mean": 2416.0564381786826,
+          "validation_rmse_std": 345.1428823136355,
+          "validation_smape_mean": 8.373699631995589,
+          "validation_smape_std": 2.031441207726532,
+          "validation_interval_coverage": 0.16666666666666666,
+          "validation_interval_mean_width": 1455.63531406986,
+          "validation_interval_observations": 6
+        },
+        {
+          "model": "xgboost",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 3285.728841145833,
+          "validation_mae_std": 17.349283854166742,
+          "validation_rmse_mean": 3634.147201535857,
+          "validation_rmse_std": 23.19775168390197,
+          "validation_smape_mean": 11.945490122798127,
+          "validation_smape_std": 0.7078979223606039,
+          "validation_interval_coverage": 0.6666666666666666,
+          "validation_interval_mean_width": 8578.352258906254,
+          "validation_interval_observations": 3
+        }
+      ],
+      "models": {
+        "naive": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 2813.0,
+              "rmse": 3981.8128618339997,
+              "smape": 9.568786079559482
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 2109.3333333333335,
+              "rmse": 2131.4553713366836,
+              "smape": 8.281480368645962,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 9582.16084,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 2461.166666666667,
+              "std": 351.83333333333326
+            },
+            "rmse": {
+              "mean": 3056.634116585342,
+              "std": 925.1787452486581
+            },
+            "smape": {
+              "mean": 8.925133224102723,
+              "std": 0.64365285545676
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 9582.16084,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.2019,
+              0.0229,
+              0.0407,
+              -0.0803,
+              0.0699,
+              0.1023
+            ]
+          }
+        },
+        "seasonal_naive": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 6396.0,
+              "rmse": 6906.170332873832,
+              "smape": 24.574755795500902
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 3522.0,
+              "rmse": 3949.7388099299255,
+              "smape": 14.7116166924558,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 12450.076333333333,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 4959.0,
+              "std": 1437.0
+            },
+            "rmse": {
+              "mean": 5427.954571401879,
+              "std": 1478.2157614719536
+            },
+            "smape": {
+              "mean": 19.643186243978352,
+              "std": 4.931569551522551
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 12450.076333333333,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.2967,
+              -0.2039,
+              -0.1496,
+              -0.2139,
+              -0.1129,
+              -0.0789
+            ]
+          }
+        },
+        "ets": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 1931.592133284247,
+              "rmse": 3175.849810328046,
+              "smape": 6.315270639641893
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 2030.330029586484,
+              "rmse": 2510.625627896347,
+              "smape": 8.036341096347892,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 8035.869592996448,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 1980.9610814353655,
+              "std": 49.3689481511185
+            },
+            "rmse": {
+              "mean": 2843.2377191121964,
+              "std": 332.61209121584943
+            },
+            "smape": {
+              "mean": 7.175805867994892,
+              "std": 0.8605352283529992
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 8035.869592996448,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.1635,
+              -0.0065,
+              0.0049,
+              -0.0014,
+              0.103,
+              0.1526
+            ]
+          }
+        },
+        "arima": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 2899.5718718337216,
+              "rmse": 3723.726810050263,
+              "smape": 9.899016821837183,
+              "interval_coverage": 0.6666666666666666,
+              "interval_mean_width": 9703.157250696197,
+              "interval_observations": 3
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 2105.531265134665,
+              "rmse": 2128.9419319796316,
+              "smape": 8.266775438480963,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 11676.418539657372,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 2502.551568484193,
+              "std": 397.0203033495284
+            },
+            "rmse": {
+              "mean": 2926.3343710149475,
+              "std": 797.3924390353156
+            },
+            "smape": {
+              "mean": 9.082896130159073,
+              "std": 0.8161206916781101
+            },
+            "interval_coverage": {
+              "mean": 0.8333333333333333,
+              "std": 0.16666666666666669,
+              "mean_width": 10689.787895176785,
+              "observations": 6,
+              "folds": 2,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.1841,
+              0.0379,
+              0.0587,
+              -0.0818,
+              0.0689,
+              0.1009
+            ]
+          }
+        },
+        "sarima": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 2192.4771536576313,
+              "rmse": 3083.7601930378173,
+              "smape": 7.359755352664801,
+              "interval_coverage": 0.6666666666666666,
+              "interval_mean_width": 7241.43208335154,
+              "interval_observations": 3
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 1760.9147651129315,
+              "rmse": 1798.2131956989183,
+              "smape": 6.937314155350151,
+              "interval_coverage": 0.0,
+              "interval_mean_width": 1395.902063435009,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 1976.6959593852814,
+              "std": 215.78119427234992
+            },
+            "rmse": {
+              "mean": 2440.986694368368,
+              "std": 642.7734986694495
+            },
+            "smape": {
+              "mean": 7.148534754007477,
+              "std": 0.211220598657325
+            },
+            "interval_coverage": {
+              "mean": 0.3333333333333333,
+              "std": 0.3333333333333333,
+              "mean_width": 4318.667073393275,
+              "observations": 6,
+              "folds": 2,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.1558,
+              -0.0368,
+              0.0145,
+              -0.0597,
+              0.0566,
+              0.0959
+            ]
+          }
+        },
+        "prophet": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 1850.4695150977216,
+              "rmse": 2070.9135558650473,
+              "smape": 6.3422584242690565,
+              "interval_coverage": 0.3333333333333333,
+              "interval_mean_width": 1270.2076919931012,
+              "interval_observations": 3
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 2672.707453665422,
+              "rmse": 2761.1993204923183,
+              "smape": 10.40514083972212,
+              "interval_coverage": 0.0,
+              "interval_mean_width": 1641.0629361466188,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 2261.5884843815716,
+              "std": 411.1189692838501
+            },
+            "rmse": {
+              "mean": 2416.0564381786826,
+              "std": 345.1428823136355
+            },
+            "smape": {
+              "mean": 8.373699631995589,
+              "std": 2.031441207726532
+            },
+            "interval_coverage": {
+              "mean": 0.16666666666666666,
+              "std": 0.16666666666666666,
+              "mean_width": 1455.63531406986,
+              "observations": 6,
+              "folds": 2,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.0805,
+              -0.0213,
+              0.0887,
+              -0.0613,
+              0.1225,
+              0.143
+            ]
+          }
+        },
+        "xgboost": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 3268.3795572916665,
+              "rmse": 3610.9494498519553,
+              "smape": 11.237592200437524
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 3303.078125,
+              "rmse": 3657.344953219759,
+              "smape": 12.653388045158732,
+              "interval_coverage": 0.6666666666666666,
+              "interval_mean_width": 8578.352258906254,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 3285.728841145833,
+              "std": 17.349283854166742
+            },
+            "rmse": {
+              "mean": 3634.147201535857,
+              "std": 23.19775168390197
+            },
+            "smape": {
+              "mean": 11.945490122798127,
+              "std": 0.7078979223606039
+            },
+            "interval_coverage": {
+              "mean": 0.6666666666666666,
+              "std": 0.0,
+              "mean_width": 8578.352258906254,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.1613,
+              0.0749,
+              0.0936,
+              -0.0389,
+              0.176,
+              0.1956
+            ]
+          }
+        }
+      }
+    },
+    {
+      "group": "Bronx",
+      "filters": {
+        "borough_analysis": "BRONX"
+      },
+      "observations": 35,
+      "first_timestamp": "2024-01-01T00:00:00",
+      "last_timestamp": "2026-11-01T00:00:00",
+      "selected_model": "sarima",
+      "rationale": "sarima had the lowest mean rolling validation mae (2049.6394) among eligible candidates.",
+      "test_metrics": {
+        "mae": 2061.429055494194,
+        "rmse": 2307.490419170875,
+        "smape": 10.598770513212795
+      },
+      "comparison": [
+        {
+          "model": "naive",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 6125.5,
+          "validation_mae_std": 3829.8333333333335,
+          "validation_rmse_mean": 6611.0095770086755,
+          "validation_rmse_std": 4278.090018458345,
+          "validation_smape_mean": 32.24970910632834,
+          "validation_smape_std": 13.276548237928731,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 28155.145919999995,
+          "validation_interval_observations": 3
+        },
+        {
+          "model": "seasonal_naive",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 2458.166666666667,
+          "validation_mae_std": 828.1666666666667,
+          "validation_rmse_mean": 2588.227655487899,
+          "validation_rmse_std": 919.2027904843846,
+          "validation_smape_mean": 17.84758334888758,
+          "validation_smape_std": 1.9035501284540857,
+          "validation_interval_coverage": 0.6666666666666666,
+          "validation_interval_mean_width": 3892.109213333332,
+          "validation_interval_observations": 3
+        },
+        {
+          "model": "ets",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 2520.591297197164,
+          "validation_mae_std": 1372.977815845797,
+          "validation_rmse_mean": 2692.703773170564,
+          "validation_rmse_std": 1502.7421181840903,
+          "validation_smape_mean": 15.710053391883246,
+          "validation_smape_std": 5.729294642858011,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 8855.120005567316,
+          "validation_interval_observations": 3
+        },
+        {
+          "model": "arima",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 3293.272761783883,
+          "validation_mae_std": 3219.5164474647463,
+          "validation_rmse_mean": 4080.821003826139,
+          "validation_rmse_std": 4003.785724654336,
+          "validation_smape_mean": 16.840250276830954,
+          "validation_smape_std": 16.171681215880024,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 31260.327977253102,
+          "validation_interval_observations": 6
+        },
+        {
+          "model": "sarima",
+          "status": "evaluated",
+          "selected": true,
+          "error": null,
+          "validation_mae_mean": 2049.6393825901146,
+          "validation_mae_std": 674.1117978609053,
+          "validation_rmse_mean": 2215.2013939987264,
+          "validation_rmse_std": 760.5766470574755,
+          "validation_smape_mean": 13.653700805467064,
+          "validation_smape_std": 2.02587870396827,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 11978.439965600057,
+          "validation_interval_observations": 6,
+          "test_mae": 2061.429055494194,
+          "test_rmse": 2307.490419170875,
+          "test_smape": 10.598770513212795
+        },
+        {
+          "model": "prophet",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 3105.2696057238977,
+          "validation_mae_std": 1760.4521147554665,
+          "validation_rmse_mean": 3208.148368639704,
+          "validation_rmse_std": 1676.0963049449265,
+          "validation_smape_mean": 18.1413343902919,
+          "validation_smape_std": 6.951756313882193,
+          "validation_interval_coverage": 0.16666666666666666,
+          "validation_interval_mean_width": 2451.929359087882,
+          "validation_interval_observations": 6
+        },
+        {
+          "model": "xgboost",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 2369.2786458333335,
+          "validation_mae_std": 1187.7734375,
+          "validation_rmse_mean": 2593.0356684118715,
+          "validation_rmse_std": 1340.6847672898994,
+          "validation_smape_mean": 15.664213022865477,
+          "validation_smape_std": 4.3797301890622595,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 8165.748465,
+          "validation_interval_observations": 3
+        }
+      ],
+      "models": {
+        "naive": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 9955.333333333334,
+              "rmse": 10889.09959546702,
+              "smape": 45.52625734425707
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 2295.6666666666665,
+              "rmse": 2332.9195585503303,
+              "smape": 18.973160868399606,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 28155.145919999995,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 6125.5,
+              "std": 3829.8333333333335
+            },
+            "rmse": {
+              "mean": 6611.0095770086755,
+              "std": 4278.090018458345
+            },
+            "smape": {
+              "mean": 32.24970910632834,
+              "std": 13.276548237928731
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 28155.145919999995,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.1697,
+              0.6636,
+              1.1034,
+              0.1493,
+              0.2268,
+              0.2555
+            ]
+          }
+        },
+        "seasonal_naive": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 3286.3333333333335,
+              "rmse": 3507.430445972284,
+              "smape": 19.751133477341664
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 1630.0,
+              "rmse": 1669.0248650035146,
+              "smape": 15.944033220433493,
+              "interval_coverage": 0.6666666666666666,
+              "interval_mean_width": 3892.109213333332,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 2458.166666666667,
+              "std": 828.1666666666667
+            },
+            "rmse": {
+              "mean": 2588.227655487899,
+              "std": 919.2027904843846
+            },
+            "smape": {
+              "mean": 17.84758334888758,
+              "std": 1.9035501284540857
+            },
+            "interval_coverage": {
+              "mean": 0.6666666666666666,
+              "std": 0.0,
+              "mean_width": 3892.109213333332,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.2099,
+              -0.1384,
+              -0.1895,
+              -0.1828,
+              -0.1403,
+              -0.1187
+            ]
+          }
+        },
+        "ets": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 3893.569113042961,
+              "rmse": 4195.445891354654,
+              "smape": 21.439348034741258
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 1147.6134813513665,
+              "rmse": 1189.9616549864738,
+              "smape": 9.980758749025236,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 8855.120005567316,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 2520.591297197164,
+              "std": 1372.977815845797
+            },
+            "rmse": {
+              "mean": 2692.703773170564,
+              "std": 1502.7421181840903
+            },
+            "smape": {
+              "mean": 15.710053391883246,
+              "std": 5.729294642858011
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 8855.120005567316,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.0705,
+              0.3009,
+              0.3718,
+              0.068,
+              0.102,
+              0.1467
+            ]
+          }
+        },
+        "arima": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 6512.789209248629,
+              "rmse": 8084.606728480475,
+              "smape": 33.01193149271098,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 31882.856344977496,
+              "interval_observations": 3
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 73.75631431913705,
+              "rmse": 77.03527917180321,
+              "smape": 0.6685690609509263,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 30637.799609528713,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 3293.272761783883,
+              "std": 3219.5164474647463
+            },
+            "rmse": {
+              "mean": 4080.821003826139,
+              "std": 4003.785724654336
+            },
+            "smape": {
+              "mean": 16.840250276830954,
+              "std": 16.171681215880024
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 31260.327977253102,
+              "observations": 6,
+              "folds": 2,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.0001,
+              0.485,
+              0.857,
+              0.0081,
+              0.0039,
+              -0.008
+            ]
+          }
+        },
+        "sarima": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 2723.75118045102,
+              "rmse": 2975.778041056202,
+              "smape": 15.679579509435335,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 13184.631039713962,
+              "interval_observations": 3
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 1375.5275847292094,
+              "rmse": 1454.6247469412508,
+              "smape": 11.627822101498795,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 10772.24889148615,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 2049.6393825901146,
+              "std": 674.1117978609053
+            },
+            "rmse": {
+              "mean": 2215.2013939987264,
+              "std": 760.5766470574755
+            },
+            "smape": {
+              "mean": 13.653700805467064,
+              "std": 2.02587870396827
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 11978.439965600057,
+              "observations": 6,
+              "folds": 2,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.0432,
+              0.2171,
+              0.2628,
+              0.1691,
+              0.0735,
+              0.13
+            ]
+          }
+        },
+        "prophet": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 4865.721720479364,
+              "rmse": 4884.244673584631,
+              "smape": 25.09309070417409,
+              "interval_coverage": 0.0,
+              "interval_mean_width": 1703.8626554115774,
+              "interval_observations": 3
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 1344.8174909684312,
+              "rmse": 1532.0520636947774,
+              "smape": 11.189578076409706,
+              "interval_coverage": 0.3333333333333333,
+              "interval_mean_width": 3199.9960627641867,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 3105.2696057238977,
+              "std": 1760.4521147554665
+            },
+            "rmse": {
+              "mean": 3208.148368639704,
+              "std": 1676.0963049449265
+            },
+            "smape": {
+              "mean": 18.1413343902919,
+              "std": 6.951756313882193
+            },
+            "interval_coverage": {
+              "mean": 0.16666666666666666,
+              "std": 0.16666666666666666,
+              "mean_width": 2451.929359087882,
+              "observations": 6,
+              "folds": 2,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.1814,
+              0.3199,
+              0.3678,
+              0.1727,
+              0.1586,
+              0.0302
+            ]
+          }
+        },
+        "xgboost": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 3557.0520833333335,
+              "rmse": 3933.720435701771,
+              "smape": 20.043943211927736
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 1181.5052083333333,
+              "rmse": 1252.3509011219721,
+              "smape": 11.284482833803217,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 8165.748465,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 2369.2786458333335,
+              "std": 1187.7734375
+            },
+            "rmse": {
+              "mean": 2593.0356684118715,
+              "std": 1340.6847672898994
+            },
+            "smape": {
+              "mean": 15.664213022865477,
+              "std": 4.3797301890622595
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 8165.748465,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.0971,
+              0.144,
+              0.4464,
+              -0.1515,
+              -0.0942,
+              -0.0731
+            ]
+          }
+        }
+      }
+    },
+    {
+      "group": "HPD",
+      "filters": {
+        "agency": "HPD"
+      },
+      "observations": 35,
+      "first_timestamp": "2024-01-01T00:00:00",
+      "last_timestamp": "2026-11-01T00:00:00",
+      "selected_model": "seasonal_naive",
+      "rationale": "seasonal_naive had the lowest mean rolling validation mae (1807.1667) among eligible candidates.",
+      "test_metrics": {
+        "mae": 3405.0,
+        "rmse": 3802.124011654538,
+        "smape": 18.72447917368717
+      },
+      "comparison": [
+        {
+          "model": "naive",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 22500.333333333336,
+          "validation_mae_std": 16811.0,
+          "validation_rmse_mean": 22922.75294110872,
+          "validation_rmse_std": 17224.414879299235,
+          "validation_smape_mean": 92.38480593538523,
+          "validation_smape_std": 10.705591930737889,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 92541.50069999999,
+          "validation_interval_observations": 3
+        },
+        {
+          "model": "seasonal_naive",
+          "status": "evaluated",
+          "selected": true,
+          "error": null,
+          "validation_mae_mean": 1807.1666666666667,
+          "validation_mae_std": 1058.1666666666667,
+          "validation_rmse_mean": 1894.6801223268565,
+          "validation_rmse_std": 1010.2633653621323,
+          "validation_smape_mean": 19.604957384131303,
+          "validation_smape_std": 1.33124480499721,
+          "validation_interval_coverage": 0.3333333333333333,
+          "validation_interval_mean_width": 1558.5036133333326,
+          "validation_interval_observations": 3,
+          "test_mae": 3405.0,
+          "test_rmse": 3802.124011654538,
+          "test_smape": 18.72447917368717
+        },
+        {
+          "model": "ets",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 14128.566279792167,
+          "validation_mae_std": 7023.622616417719,
+          "validation_rmse_mean": 14209.36136018587,
+          "validation_rmse_std": 6971.67029587126,
+          "validation_smape_mean": 83.67853298996422,
+          "validation_smape_std": 8.045180664680608,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 48431.44258407258,
+          "validation_interval_observations": 3
+        },
+        {
+          "model": "arima",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 16989.211692390174,
+          "validation_mae_std": 15092.47660498377,
+          "validation_rmse_mean": 17651.318751018895,
+          "validation_rmse_std": 15688.124831092095,
+          "validation_smape_mean": 77.79332629389219,
+          "validation_smape_std": 15.502027284570907,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 88429.77207670808,
+          "validation_interval_observations": 6
+        },
+        {
+          "model": "sarima",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 8239.038571143228,
+          "validation_mae_std": 7226.294967528417,
+          "validation_rmse_mean": 8343.911383567973,
+          "validation_rmse_std": 7128.816341388265,
+          "validation_smape_mean": 41.52348827217631,
+          "validation_smape_std": 20.667059890021275,
+          "validation_interval_coverage": 0.8333333333333333,
+          "validation_interval_mean_width": 37406.74041927707,
+          "validation_interval_observations": 6
+        },
+        {
+          "model": "prophet",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 12898.033721367035,
+          "validation_mae_std": 6875.301470665567,
+          "validation_rmse_mean": 13878.862833480727,
+          "validation_rmse_std": 5907.918080807356,
+          "validation_smape_mean": 69.29462200901705,
+          "validation_smape_std": 2.9367920133429446,
+          "validation_interval_coverage": 0.3333333333333333,
+          "validation_interval_mean_width": 10676.816582168633,
+          "validation_interval_observations": 6
+        },
+        {
+          "model": "xgboost",
+          "status": "evaluated",
+          "selected": false,
+          "error": null,
+          "validation_mae_mean": 4271.502766927083,
+          "validation_mae_std": 4012.3605143229165,
+          "validation_rmse_mean": 4392.925220716664,
+          "validation_rmse_std": 4115.58282795331,
+          "validation_smape_mean": 23.7314495505348,
+          "validation_smape_std": 17.361561091512595,
+          "validation_interval_coverage": 1.0,
+          "validation_interval_mean_width": 8296.640510657553,
+          "validation_interval_observations": 3
+        }
+      ],
+      "models": {
+        "naive": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 39311.333333333336,
+              "rmse": 40147.16782040796,
+              "smape": 103.09039786612313
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 5689.333333333333,
+              "rmse": 5698.338061809484,
+              "smape": 81.67921400464735,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 92541.50069999999,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 22500.333333333336,
+              "std": 16811.0
+            },
+            "rmse": {
+              "mean": 22922.75294110872,
+              "std": 17224.414879299235
+            },
+            "smape": {
+              "mean": 92.38480593538523,
+              "std": 10.705591930737889
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 92541.50069999999,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.982,
+              2.019,
+              5.0095,
+              1.2386,
+              1.2681,
+              1.6678
+            ]
+          }
+        },
+        "seasonal_naive": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 2865.3333333333335,
+              "rmse": 2904.9434876889886,
+              "smape": 18.273712579134095
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 749.0,
+              "rmse": 884.4167569647242,
+              "smape": 20.936202189128515,
+              "interval_coverage": 0.3333333333333333,
+              "interval_mean_width": 1558.5036133333326,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 1807.1666666666667,
+              "std": 1058.1666666666667
+            },
+            "rmse": {
+              "mean": 1894.6801223268565,
+              "std": 1010.2633653621323
+            },
+            "smape": {
+              "mean": 19.604957384131303,
+              "std": 1.33124480499721
+            },
+            "interval_coverage": {
+              "mean": 0.3333333333333333,
+              "std": 0.0,
+              "mean_width": 1558.5036133333326,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              -0.1178,
+              -0.1396,
+              -0.2403,
+              -0.039,
+              -0.3055,
+              -0.2045
+            ]
+          }
+        },
+        "ets": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 21152.188896209886,
+              "rmse": 21181.03165605713,
+              "smape": 75.63335232528362
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 7104.943663374448,
+              "rmse": 7237.69106431461,
+              "smape": 91.72371365464484,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 48431.44258407258,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 14128.566279792167,
+              "std": 7023.622616417719
+            },
+            "rmse": {
+              "mean": 14209.36136018587,
+              "std": 6971.67029587126
+            },
+            "smape": {
+              "mean": 83.67853298996422,
+              "std": 8.045180664680608
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 48431.44258407258,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.6604,
+              1.098,
+              2.2721,
+              1.1774,
+              1.909,
+              2.1403
+            ]
+          }
+        },
+        "arima": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 32081.688297373945,
+              "rmse": 33339.44358211099,
+              "smape": 93.2953535784631,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 87156.254072513,
+              "interval_observations": 3
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 1896.7350874064039,
+              "rmse": 1963.1939199267995,
+              "smape": 62.29129900932128,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 89703.29008090316,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 16989.211692390174,
+              "std": 15092.47660498377
+            },
+            "rmse": {
+              "mean": 17651.318751018895,
+              "std": 15688.124831092095
+            },
+            "smape": {
+              "mean": 77.79332629389219,
+              "std": 15.502027284570907
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 88429.77207670808,
+              "observations": 6,
+              "folds": 2,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.6797,
+              1.7247,
+              4.3042,
+              -0.2779,
+              -0.5628,
+              -0.5521
+            ]
+          }
+        },
+        "sarima": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 15465.333538671644,
+              "rmse": 15472.727724956238,
+              "smape": 62.19054816219759,
+              "interval_coverage": 0.6666666666666666,
+              "interval_mean_width": 34533.01790144761,
+              "interval_observations": 3
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 1012.743603614811,
+              "rmse": 1215.095042179708,
+              "smape": 20.856428382155038,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 40280.46293710653,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 8239.038571143228,
+              "std": 7226.294967528417
+            },
+            "rmse": {
+              "mean": 8343.911383567973,
+              "std": 7128.816341388265
+            },
+            "smape": {
+              "mean": 41.52348827217631,
+              "std": 20.667059890021275
+            },
+            "interval_coverage": {
+              "mean": 0.8333333333333333,
+              "std": 0.16666666666666669,
+              "mean_width": 37406.74041927707,
+              "observations": 6,
+              "folds": 2,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.4977,
+              0.7979,
+              1.6258,
+              0.4381,
+              0.0743,
+              0.2157
+            ]
+          }
+        },
+        "prophet": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 19773.335192032602,
+              "rmse": 19786.780914288083,
+              "smape": 72.23141402235998,
+              "interval_coverage": 0.0,
+              "interval_mean_width": 7594.110558652493,
+              "interval_observations": 3
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 6022.732250701469,
+              "rmse": 7970.944752673371,
+              "smape": 66.3578299956741,
+              "interval_coverage": 0.6666666666666666,
+              "interval_mean_width": 13759.522605684773,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 12898.033721367035,
+              "std": 6875.301470665567
+            },
+            "rmse": {
+              "mean": 13878.862833480727,
+              "std": 5907.918080807356
+            },
+            "smape": {
+              "mean": 69.29462200901705,
+              "std": 2.9367920133429446
+            },
+            "interval_coverage": {
+              "mean": 0.3333333333333333,
+              "std": 0.3333333333333333,
+              "mean_width": 10676.816582168633,
+              "observations": 6,
+              "folds": 2,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.6942,
+              1.0103,
+              1.923,
+              2.9498,
+              1.1063,
+              0.0905
+            ]
+          }
+        },
+        "xgboost": {
+          "status": "evaluated",
+          "windows": [
+            {
+              "window": 1,
+              "training_observations": 26,
+              "start": "2026-03-01T00:00:00",
+              "end": "2026-05-01T00:00:00",
+              "mae": 8283.86328125,
+              "rmse": 8508.508048669974,
+              "smape": 41.093010642047396
+            },
+            {
+              "window": 2,
+              "training_observations": 29,
+              "start": "2026-06-01T00:00:00",
+              "end": "2026-08-01T00:00:00",
+              "mae": 259.1422526041667,
+              "rmse": 277.342392763354,
+              "smape": 6.369888459022204,
+              "interval_coverage": 1.0,
+              "interval_mean_width": 8296.640510657553,
+              "interval_observations": 3
+            }
+          ],
+          "validation": {
+            "mae": {
+              "mean": 4271.502766927083,
+              "std": 4012.3605143229165
+            },
+            "rmse": {
+              "mean": 4392.925220716664,
+              "std": 4115.58282795331
+            },
+            "smape": {
+              "mean": 23.7314495505348,
+              "std": 17.361561091512595
+            },
+            "interval_coverage": {
+              "mean": 1.0,
+              "std": 0.0,
+              "mean_width": 8296.640510657553,
+              "observations": 3,
+              "folds": 1,
+              "target": 0.95
+            },
+            "relative_errors": [
+              0.1923,
+              0.4447,
+              1.0618,
+              0.0293,
+              -0.0848,
+              0.0765
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

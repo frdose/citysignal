@@ -1,0 +1,93 @@
+{
+  "experiment_id": "generated:6",
+  "model_name": "gemini_generated",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-01-01T00:00:00",
+      "2026-04-01T00:00:00"
+    ],
+    "models": {
+      "naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 12307.833333333332,
+            "std": 3576.8333333333335
+          },
+          "rmse": {
+            "mean": 14905.681326245274,
+            "std": 1111.6245021392251
+          },
+          "smape": {
+            "mean": 69.38861880824575,
+            "std": 8.064541130119615
+          },
+          "relative_errors": [
+            -0.0605,
+            -0.3013,
+            -0.8313,
+            0.8347,
+            1.4309,
+            1.6381
+          ]
+        },
+        "error": null
+      },
+      "seasonal_naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 6683.166666666666,
+            "std": 1055.8333333333335
+          },
+          "rmse": {
+            "mean": 9297.40888896132,
+            "std": 3193.598876627493
+          },
+          "smape": {
+            "mean": 52.203525666188085,
+            "std": 2.8862682283066157
+          },
+          "relative_errors": [
+            0.0648,
+            -0.1866,
+            -0.7543,
+            -0.5733,
+            -0.3675,
+            -0.3326
+          ]
+        },
+        "error": null
+      },
+      "gemini_generated": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 5178.328377006492,
+            "std": 2520.8374025990306
+          },
+          "rmse": {
+            "mean": 8033.106927048849,
+            "std": 4388.270397725263
+          },
+          "smape": {
+            "mean": 35.44008244547548,
+            "std": 13.531796625913392
+          },
+          "relative_errors": [
+            0.0825,
+            -0.1731,
+            -0.7502,
+            -0.3952,
+            -0.1036,
+            -0.0541
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "source": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Full_Handoff_17_Oct_2026 (2)\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\generated\\2026-10-23_212612_agent_service_requests_DOT_d648a1\\attempt_06_generated-265a351c74534880aff5bb2c6ae7ee.py"
+}

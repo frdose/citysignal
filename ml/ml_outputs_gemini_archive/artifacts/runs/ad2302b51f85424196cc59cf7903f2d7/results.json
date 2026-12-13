@@ -1,0 +1,140 @@
+{
+  "run_id": "ad2302b51f85424196cc59cf7903f2d7",
+  "created_at_utc": "2026-10-17T15:17:04.012687+00:00",
+  "selected_model": "gemini_generated",
+  "deployed_model": "gemini_generated",
+  "model_version": "31d4d47d84774b7383da400add02b60a",
+  "forecast_only": true,
+  "reliable": true,
+  "deployment_status": "existing winning model reused; no promotion",
+  "deployment_decision": "Used the already selected active model; Gemini selection was not rerun.",
+  "rationale": "Data Inspection & Profile:\nThe dataset contains 33 monthly observations of 311 service requests from 2024-01-01 to 2026-09-01 (target: service_requests). The series exhibits strong annual seasonality (seasonal_period=12) with winter peaks and summer troughs, accompanied by consistent year-over-year growth. Validation was configured with 2 rolling-origin windows (origins: 2026-01-01 and 2026-04-01) with forecast horizon h=3, reserving the final 3 months as an unseen holdout.\n\nBaseline and Incumbent Evaluation:\n- Active Incumbent (version_id: 72f314019edc43e68567163e469cfb7f, gemini_generated): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21%.\n- Built-in Naive: MAE = 18764.67, RMSE = 21048.70, SMAPE = 17.79%.\n- Built-in ETS: MAE = 13722.56, RMSE = 13897.29, SMAPE = 13.17%.\n- Built-in ARIMA: MAE = 16705.78, RMSE = 16758.40, SMAPE = 15.85%.\n- Built-in SARIMA: Ineligible (<36 training observations available in the first window).\n- Built-in Prophet: MAE = 23675.06, RMSE = 24668.42, SMAPE = 22.78%.\n- Built-in XGBoost: MAE = 14047.59, RMSE = 14251.47, SMAPE = 13.39%.\n\nExperimental Iterations:\n- generated:1 (legacy candidate): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21% (matches incumbent).\n- generated:2 (unweighted multiplicative seasonal YoY ratio): MAE = 5271.56, RMSE = 6500.50, SMAPE = 5.03%.\n- generated:3 (additive seasonal YoY difference): MAE = 6732.17, RMSE = 7236.39, SMAPE = 6.15%.\n- generated:4 (exponentially recency-weighted seasonal YoY ratio with decay=0.95): MAE = 5174.07, RMSE = 6332.15, SMAPE = 4.91%.\n- generated:5 (decay=0.90): MAE = 5198.87, RMSE = 6196.52, SMAPE = 4.92%.\n- generated:6 (decay=0.97): MAE = 5215.31, RMSE = 6398.55, SMAPE = 4.96%.\n\nRecommendation:\nPromote challenger model generated:4. Across the shared rolling-validation windows, generated:4 achieves the lowest MAE of 5174.07, representing a 33.2% error reduction compared to the incumbent (7744.83), while simultaneously reducing RMSE by 25.1% (6332.15 vs 8449.53) and SMAPE to 4.91% (vs 7.21%).",
+  "configuration": {
+    "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+    "date_column": "year_month",
+    "target_column": "service_requests",
+    "filters": {},
+    "aggregation": "sum",
+    "weight_column": null,
+    "frequency": "MS",
+    "horizon": 3,
+    "prediction_interval_alpha": 0.05,
+    "test_horizon": 3,
+    "validation_windows": 2,
+    "selection_metric": "mae",
+    "max_validation_mae": null,
+    "max_rolling_mae": null,
+    "rolling_performance_window": 6,
+    "deterioration_consecutive_windows": 3,
+    "promotion_improvement_margin": 0.02,
+    "exclude_current_period": true,
+    "non_negative_target": true,
+    "minimum_training_observations": 12,
+    "seasonal_period": 12,
+    "arima_p": 1,
+    "arima_q": 1,
+    "sarima_seasonal_p": 1,
+    "sarima_seasonal_q": 1,
+    "xgboost_n_estimators": 100,
+    "xgboost_max_depth": 3,
+    "xgboost_learning_rate": 0.05,
+    "candidate_models": [
+      "naive",
+      "seasonal_naive",
+      "ets",
+      "arima",
+      "sarima",
+      "prophet",
+      "xgboost"
+    ],
+    "monitoring_interval_minutes": 1440
+  },
+  "data_quality": {
+    "observations": 33,
+    "first_timestamp": "2024-01-01T00:00:00",
+    "last_timestamp": "2026-09-01T00:00:00",
+    "frequency": "MS",
+    "missing_values": 0
+  },
+  "deployed_validation_metrics": {
+    "mae": {
+      "mean": 5174.068427462528,
+      "std": 3310.439400424681
+    },
+    "rmse": {
+      "mean": 6332.146155911962,
+      "std": 3776.206877980283
+    },
+    "smape": {
+      "mean": 4.909501398639417,
+      "std": 2.6402865971523344
+    }
+  },
+  "models": {
+    "gemini_generated": {
+      "status": "evaluated in the model-selection run",
+      "validation": {
+        "mae": {
+          "mean": 5174.068427462528,
+          "std": 3310.439400424681
+        },
+        "rmse": {
+          "mean": 6332.146155911962,
+          "std": 3776.206877980283
+        },
+        "smape": {
+          "mean": 4.909501398639417,
+          "std": 2.6402865971523344
+        }
+      }
+    }
+  },
+  "forecast_monitoring": {
+    "newly_evaluated": [],
+    "rolling_performance_by_horizon": {},
+    "max_rolling_mae": null,
+    "deterioration_consecutive_windows": 3
+  },
+  "possible_level_shift": {
+    "possible_shift": false,
+    "baseline_median": 92982.0,
+    "recent_median": 75385.0,
+    "robust_scale": 35736.5904,
+    "shift_in_robust_scales": -0.4924084755438784,
+    "reason": "No level shift exceeded the conservative screening threshold."
+  },
+  "forecast_origin": "2026-09-01T00:00:00",
+  "forecast_horizon": 3,
+  "forecasts": [
+    {
+      "timestamp": "2026-10-01T00:00:00",
+      "prediction": 110298.2973463394,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "timestamp": "2026-11-01T00:00:00",
+      "prediction": 120490.94083301682,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "timestamp": "2026-12-01T00:00:00",
+      "prediction": 137554.0601557506,
+      "lower_95": null,
+      "upper_95": null
+    }
+  ],
+  "agent_decisions": {
+    "mode": "forecast_only",
+    "gemini_called": false,
+    "model_version_id": "31d4d47d84774b7383da400add02b60a",
+    "selection_rationale": "Data Inspection & Profile:\nThe dataset contains 33 monthly observations of 311 service requests from 2024-01-01 to 2026-09-01 (target: service_requests). The series exhibits strong annual seasonality (seasonal_period=12) with winter peaks and summer troughs, accompanied by consistent year-over-year growth. Validation was configured with 2 rolling-origin windows (origins: 2026-01-01 and 2026-04-01) with forecast horizon h=3, reserving the final 3 months as an unseen holdout.\n\nBaseline and Incumbent Evaluation:\n- Active Incumbent (version_id: 72f314019edc43e68567163e469cfb7f, gemini_generated): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21%.\n- Built-in Naive: MAE = 18764.67, RMSE = 21048.70, SMAPE = 17.79%.\n- Built-in ETS: MAE = 13722.56, RMSE = 13897.29, SMAPE = 13.17%.\n- Built-in ARIMA: MAE = 16705.78, RMSE = 16758.40, SMAPE = 15.85%.\n- Built-in SARIMA: Ineligible (<36 training observations available in the first window).\n- Built-in Prophet: MAE = 23675.06, RMSE = 24668.42, SMAPE = 22.78%.\n- Built-in XGBoost: MAE = 14047.59, RMSE = 14251.47, SMAPE = 13.39%.\n\nExperimental Iterations:\n- generated:1 (legacy candidate): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21% (matches incumbent).\n- generated:2 (unweighted multiplicative seasonal YoY ratio): MAE = 5271.56, RMSE = 6500.50, SMAPE = 5.03%.\n- generated:3 (additive seasonal YoY difference): MAE = 6732.17, RMSE = 7236.39, SMAPE = 6.15%.\n- generated:4 (exponentially recency-weighted seasonal YoY ratio with decay=0.95): MAE = 5174.07, RMSE = 6332.15, SMAPE = 4.91%.\n- generated:5 (decay=0.90): MAE = 5198.87, RMSE = 6196.52, SMAPE = 4.92%.\n- generated:6 (decay=0.97): MAE = 5215.31, RMSE = 6398.55, SMAPE = 4.96%.\n\nRecommendation:\nPromote challenger model generated:4. Across the shared rolling-validation windows, generated:4 achieves the lowest MAE of 5174.07, representing a 33.2% error reduction compared to the incumbent (7744.83), while simultaneously reducing RMSE by 25.1% (6332.15 vs 8449.53) and SMAPE to 4.91% (vs 7.21%)."
+  },
+  "retraining_signal": false,
+  "retraining_signal_reason": "No sustained configured performance deterioration was detected.",
+  "monitoring_status": "Scheduled interval: 1440 minutes; start with --serve",
+  "manager_summary": "Forecast summary: Service Requests (all groups)\nCoverage: Jan 2024 to Sep 2026; 33 observations.\nSelected model: gemini_generated.\nRecent trend: the latest three-period average decreased 13.8% versus the prior three periods.\nRolling-validation MAE across 2 windows: mean 5,174.07, variation (standard deviation) 3,310.44.\nForecast by period: Oct 2026: 110,298.30; Nov 2026: 120,490.94; Dec 2026: 137,554.06.\nThis forecast reused the saved winning model. Gemini did not rerun model selection, and no new final holdout evaluation was run.",
+  "forecast_chart": "C:\\Users\\Zeina\\Downloads\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\artifacts\\runs\\ad2302b51f85424196cc59cf7903f2d7\\forecast_chart.png",
+  "artifact_directory": "C:\\Users\\Zeina\\Downloads\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\artifacts\\runs\\ad2302b51f85424196cc59cf7903f2d7"
+}

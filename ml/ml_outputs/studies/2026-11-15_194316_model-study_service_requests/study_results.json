@@ -1,0 +1,56 @@
+{
+  "run_id": "2026-11-15_194316_model-study_service_requests",
+  "output_directory": "C:\\Users\\frdos\\Desktop\\college\\capstone\\CitySignal_Mid\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\studies\\2026-11-15_194316_model-study_service_requests",
+  "selected_family": "seasonal_ratio",
+  "selected_params": {
+    "seasonal_ratio_regressor": "ridge",
+    "seasonal_ratio_alpha": 1.0,
+    "seasonal_ratio_l1_ratio": null
+  },
+  "selected_validation_mae": 5194.681134641351,
+  "selected_test_mae": 5873.420405335351,
+  "clear_winner": false,
+  "bootstrap_selection_share": {
+    "seasonal_ratio": 0.552,
+    "prophet": 0.392,
+    "ets": 0.0265,
+    "sarima": 0.0,
+    "xgboost": 0.0115,
+    "arima": 0.018,
+    "seasonal_naive": 0.0,
+    "naive": 0.0
+  },
+  "stability": {
+    "seasonal_ratio": {
+      "max_spread_pct": 5.958760369733969,
+      "most_influential_parameter": "seasonal_ratio_alpha",
+      "label": "stable"
+    },
+    "ets": {
+      "max_spread_pct": 101.78536509308958,
+      "most_influential_parameter": "ets_seasonal",
+      "label": "sensitive"
+    },
+    "arima": {
+      "max_spread_pct": 72.56790842803736,
+      "most_influential_parameter": "arima_d",
+      "label": "sensitive"
+    },
+    "sarima": {
+      "max_spread_pct": 54.66252488960506,
+      "most_influential_parameter": "sarima_seasonal_p",
+      "label": "sensitive"
+    },
+    "prophet": {
+      "max_spread_pct": 284.1735243684227,
+      "most_influential_parameter": "prophet_changepoint_prior_scale",
+      "label": "sensitive"
+    },
+    "xgboost": {
+      "max_spread_pct": 39.02449016026444,
+      "most_influential_parameter": "xgboost_max_depth",
+      "label": "sensitive"
+    }
+  },
+  "settings_evaluated": 167
+}

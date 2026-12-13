@@ -1,0 +1,28 @@
+{
+  "note": "NYC Meets UAE special edition. Facts are editorial; heights are official figures from the building owners.",
+  "intro": "Two skylines, two ways of life, one love of great food and big celebrations. Welcome to the crossover.",
+  "comparisons": [
+    {"topic": "Tallest towers", "nyc": "One World Trade Center: 541 m (1,776 ft), the tallest building in the Western Hemisphere.", "uae": "Burj Khalifa, Dubai: 828 m, the tallest building in the world since 2010."},
+    {"topic": "Big birthdays", "nyc": "Greater New York was formed on 1 January 1898.", "uae": "The UAE was formed on 2 December 1971 - celebrated as Eid Al Etihad."},
+    {"topic": "Getting around", "nyc": "The subway opened in 1904 and runs 24 hours a day.", "uae": "The Dubai Metro opened in 2009 and its trains are driverless."},
+    {"topic": "Morning drink", "nyc": "Bodega coffee in a blue-and-white Anthora cup.", "uae": "Karak chai, or gahwa (Arabic coffee) with dates."},
+    {"topic": "Sweet treat", "nyc": "Black and white cookies and cheesecake.", "uae": "Luqaimat: crisp dumplings drizzled with date syrup."},
+    {"topic": "Street food", "nyc": "Halal-cart chicken over rice and pizza by the slice.", "uae": "Shawarma and chebab pancakes."},
+    {"topic": "Waterfront", "nyc": "The Hudson River Greenway and the Staten Island Ferry.", "uae": "Dubai Creek's abra boats, still the cheapest ride across the creek."},
+    {"topic": "Celebrations", "nyc": "The Times Square ball drop and Macy's Thanksgiving Day Parade.", "uae": "Eid Al Etihad fireworks and Ramadan iftars shared with neighbors."}
+  ],
+  "trivia": [
+    {"q": "How many emirates make up the UAE?", "o": ["Five", "Six", "Seven", "Nine"], "a": 2, "x": "Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Fujairah and Ras Al Khaimah (which joined in February 1972).", "tags": ["uae"]},
+    {"q": "On which date is UAE National Day (Eid Al Etihad) celebrated?", "o": ["2 November", "2 December", "18 December", "1 January"], "a": 1, "x": "The union was declared on 2 December 1971.", "tags": ["uae"]},
+    {"q": "Which is taller: the Burj Khalifa or two Empire State Buildings stacked (to the tip)?", "o": ["Burj Khalifa", "Two Empire State Buildings"], "a": 1, "x": "The Empire State Building is 443 m to its tip, so two stacked would be about 886 m - taller than the Burj Khalifa's 828 m.", "tags": ["uae", "landmarks"]},
+    {"q": "Which opened first: the New York subway or the Dubai Metro?", "o": ["New York subway", "Dubai Metro"], "a": 0, "x": "New York's subway opened in 1904; the Dubai Metro opened in 2009, 105 years later.", "tags": ["uae", "history"]},
+    {"q": "Arabic coffee (gahwa) was added to UNESCO's intangible heritage list in which year?", "o": ["2005", "2010", "2015", "2020"], "a": 2, "x": "Arabic coffee and the majlis were both inscribed in 2015, nominated by the UAE with neighboring countries.", "tags": ["uae", "coffee"]},
+    {"q": "Which colors are on the UAE flag?", "o": ["Red, green, white and black", "Red, white and blue", "Green, white and gold", "Red, black and gold"], "a": 0, "x": "The flag was adopted on 2 December 1971 and designed by Abdullah Mohammed Al Maainah.", "tags": ["uae"]},
+    {"q": "Which museum opened in Abu Dhabi in 2017 under a famous floating dome?", "o": ["Museum of the Future", "Louvre Abu Dhabi", "Etihad Museum", "Guggenheim Abu Dhabi"], "a": 1, "x": "Jean Nouvel's Louvre Abu Dhabi opened in November 2017 on Saadiyat Island.", "tags": ["uae", "landmarks", "culture"]},
+    {"q": "Emirati Women's Day is celebrated on...", "o": ["8 March", "28 August", "2 December", "3 November"], "a": 1, "x": "Emirati Women's Day was launched in 2015 and is marked every 28 August.", "tags": ["uae", "women"]},
+    {"q": "Which traditional sport is a centerpiece of Emirati heritage and recognized by UNESCO?", "o": ["Polo", "Falconry", "Fencing", "Archery"], "a": 1, "x": "Falconry was inscribed on UNESCO's list in 2010 by the UAE and other countries.", "tags": ["uae"]},
+    {"q": "Ramadan is which month of the Hijri (Islamic) calendar?", "o": ["First", "Seventh", "Ninth", "Twelfth"], "a": 2, "x": "Ramadan is the ninth month; Eid Al Fitr begins on the first day of the tenth month, Shawwal.", "tags": ["ramadan", "eid", "uae"]},
+    {"q": "Eid Al Adha falls in which Hijri month?", "o": ["Ramadan", "Shawwal", "Dhu al-Hijjah", "Muharram"], "a": 2, "x": "Eid Al Adha begins on the 10th of Dhu al-Hijjah, during the Hajj season.", "tags": ["eid", "uae"]},
+    {"q": "UAE Commemoration Day on 30 November honors...", "o": ["The founding of Dubai", "Emirati martyrs who served the nation", "The first oil export", "The first Emirati astronaut"], "a": 1, "x": "Commemoration Day was first marked in 2015 to honor those who gave their lives in service of the UAE.", "tags": ["uae"]}
+  ]
+}

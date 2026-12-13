@@ -1,0 +1,522 @@
+{
+  "selected_model": "gemini_generated",
+  "selection_metric": "mae",
+  "validation_windows": 2,
+  "validation_origins": [
+    "2026-01-01T00:00:00",
+    "2026-04-01T00:00:00"
+  ],
+  "test_period": {
+    "start": "2026-07-01T00:00:00",
+    "end": "2026-09-01T00:00:00",
+    "observations": 3
+  },
+  "test_metrics": {
+    "mae": 1449.3225612987492,
+    "rmse": 2054.6604476895027,
+    "smape": 1.8913351637141005
+  },
+  "test_forecasts": [
+    {
+      "timestamp": "2026-07-01T00:00:00",
+      "actual": 75385.0,
+      "prediction": 75094.40314163906
+    },
+    {
+      "timestamp": "2026-08-01T00:00:00",
+      "actual": 72987.0,
+      "prediction": 73541.01373340016
+    },
+    {
+      "timestamp": "2026-09-01T00:00:00",
+      "actual": 75558.0,
+      "prediction": 79061.35709213515
+    }
+  ],
+  "rationale": "gemini_generated achieved the lowest validation MAE of 7744.83, vastly outperforming all competing models including ets (13722.56) and the naive baseline (18764.67), while maintaining solid stability across windows with a validation standard deviation of 4723.05.",
+  "reliable": true,
+  "models": {
+    "naive": {
+      "status": "evaluated",
+      "windows": [
+        {
+          "window": 1,
+          "training_observations": 24,
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-03-01T00:00:00",
+          "mae": 6407.666666666667,
+          "rmse": 10776.43869745474,
+          "smape": 5.0438462379857825
+        },
+        {
+          "window": 2,
+          "training_observations": 27,
+          "start": "2026-04-01T00:00:00",
+          "end": "2026-06-01T00:00:00",
+          "mae": 31121.666666666668,
+          "rmse": 31320.959739446043,
+          "smape": 30.544672804722655
+        }
+      ],
+      "validation": {
+        "mae": {
+          "mean": 18764.666666666668,
+          "std": 12357.0
+        },
+        "rmse": {
+          "mean": 21048.69921845039,
+          "std": 10272.260520995653
+        },
+        "smape": {
+          "mean": 17.79425952135422,
+          "std": 12.750413283368436
+        }
+      }
+    },
+    "ets": {
+      "status": "evaluated",
+      "windows": [
+        {
+          "window": 1,
+          "training_observations": 24,
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-03-01T00:00:00",
+          "mae": 17410.80393347953,
+          "rmse": 17662.36049122207,
+          "smape": 15.39585085099512
+        },
+        {
+          "window": 2,
+          "training_observations": 27,
+          "start": "2026-04-01T00:00:00",
+          "end": "2026-06-01T00:00:00",
+          "mae": 10034.30626530646,
+          "rmse": 10132.221235997722,
+          "smape": 10.944699201019576
+        }
+      ],
+      "validation": {
+        "mae": {
+          "mean": 13722.555099392994,
+          "std": 3688.248834086534
+        },
+        "rmse": {
+          "mean": 13897.290863609895,
+          "std": 3765.0696276121735
+        },
+        "smape": {
+          "mean": 13.17027502600735,
+          "std": 2.2255758249877724
+        }
+      }
+    },
+    "arima": {
+      "status": "evaluated",
+      "windows": [
+        {
+          "window": 1,
+          "training_observations": 24,
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-03-01T00:00:00",
+          "mae": 10919.270584828599,
+          "rmse": 11009.291080535946,
+          "smape": 8.68244068680382
+        },
+        {
+          "window": 2,
+          "training_observations": 27,
+          "start": "2026-04-01T00:00:00",
+          "end": "2026-06-01T00:00:00",
+          "mae": 22492.28355660923,
+          "rmse": 22507.514269928546,
+          "smape": 23.011307108505438
+        }
+      ],
+      "validation": {
+        "mae": {
+          "mean": 16705.777070718912,
+          "std": 5786.506485890315
+        },
+        "rmse": {
+          "mean": 16758.402675232246,
+          "std": 5749.1115946963
+        },
+        "smape": {
+          "mean": 15.846873897654628,
+          "std": 7.164433210850809
+        }
+      }
+    },
+    "sarima": {
+      "status": "ineligible",
+      "reason": "SARIMA requires at least 36 training observations (three seasonal cycles); the first shared validation window has 24.",
+      "windows": []
+    },
+    "prophet": {
+      "status": "evaluated",
+      "windows": [
+        {
+          "window": 1,
+          "training_observations": 24,
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-03-01T00:00:00",
+          "mae": 33697.28464523036,
+          "rmse": 34963.690384864254,
+          "smape": 31.10960764459226
+        },
+        {
+          "window": 2,
+          "training_observations": 27,
+          "start": "2026-04-01T00:00:00",
+          "end": "2026-06-01T00:00:00",
+          "mae": 13652.829284093115,
+          "rmse": 14373.154140319744,
+          "smape": 14.449316446601754
+        }
+      ],
+      "validation": {
+        "mae": {
+          "mean": 23675.056964661737,
+          "std": 10022.227680568622
+        },
+        "rmse": {
+          "mean": 24668.422262592,
+          "std": 10295.268122272255
+        },
+        "smape": {
+          "mean": 22.779462045597008,
+          "std": 8.330145598995253
+        }
+      }
+    },
+    "xgboost": {
+      "status": "evaluated",
+      "windows": [
+        {
+          "window": 1,
+          "training_observations": 24,
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-03-01T00:00:00",
+          "mae": 23696.677083333332,
+          "rmse": 23910.59031215848,
+          "smape": 21.510862167272883
+        },
+        {
+          "window": 2,
+          "training_observations": 27,
+          "start": "2026-04-01T00:00:00",
+          "end": "2026-06-01T00:00:00",
+          "mae": 4398.5,
+          "rmse": 4592.345356518296,
+          "smape": 5.275055558496625
+        }
+      ],
+      "validation": {
+        "mae": {
+          "mean": 14047.588541666666,
+          "std": 9649.088541666666
+        },
+        "rmse": {
+          "mean": 14251.46783433839,
+          "std": 9659.122477820092
+        },
+        "smape": {
+          "mean": 13.392958862884754,
+          "std": 8.117903304388129
+        }
+      }
+    },
+    "gemini_generated": {
+      "status": "evaluated",
+      "windows": [
+        {
+          "window": 1,
+          "training_observations": 24,
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-03-01T00:00:00",
+          "mae": 12467.878090422033,
+          "rmse": 13520.457042313818,
+          "smape": 11.061237538813385
+        },
+        {
+          "window": 2,
+          "training_observations": 27,
+          "start": "2026-04-01T00:00:00",
+          "end": "2026-06-01T00:00:00",
+          "mae": 3021.7770036168463,
+          "rmse": 3378.6059399043115,
+          "smape": 3.3611210761755745
+        }
+      ],
+      "validation": {
+        "mae": {
+          "mean": 7744.827547019439,
+          "std": 4723.050543402593
+        },
+        "rmse": {
+          "mean": 8449.531491109065,
+          "std": 5070.925551204753
+        },
+        "smape": {
+          "mean": 7.21117930749448,
+          "std": 3.850058231318905
+        }
+      }
+    }
+  },
+  "comparison": [
+    {
+      "model": "naive",
+      "status": "evaluated",
+      "selected": false,
+      "error": null,
+      "validation_mae_mean": 18764.666666666668,
+      "validation_mae_std": 12357.0,
+      "validation_rmse_mean": 21048.69921845039,
+      "validation_rmse_std": 10272.260520995653,
+      "validation_smape_mean": 17.79425952135422,
+      "validation_smape_std": 12.750413283368436
+    },
+    {
+      "model": "ets",
+      "status": "evaluated",
+      "selected": false,
+      "error": null,
+      "validation_mae_mean": 13722.555099392994,
+      "validation_mae_std": 3688.248834086534,
+      "validation_rmse_mean": 13897.290863609895,
+      "validation_rmse_std": 3765.0696276121735,
+      "validation_smape_mean": 13.17027502600735,
+      "validation_smape_std": 2.2255758249877724
+    },
+    {
+      "model": "arima",
+      "status": "evaluated",
+      "selected": false,
+      "error": null,
+      "validation_mae_mean": 16705.777070718912,
+      "validation_mae_std": 5786.506485890315,
+      "validation_rmse_mean": 16758.402675232246,
+      "validation_rmse_std": 5749.1115946963,
+      "validation_smape_mean": 15.846873897654628,
+      "validation_smape_std": 7.164433210850809
+    },
+    {
+      "model": "sarima",
+      "status": "ineligible",
+      "selected": false,
+      "error": "SARIMA requires at least 36 training observations (three seasonal cycles); the first shared validation window has 24.",
+      "validation_mae_mean": null,
+      "validation_mae_std": null,
+      "validation_rmse_mean": null,
+      "validation_rmse_std": null,
+      "validation_smape_mean": null,
+      "validation_smape_std": null
+    },
+    {
+      "model": "prophet",
+      "status": "evaluated",
+      "selected": false,
+      "error": null,
+      "validation_mae_mean": 23675.056964661737,
+      "validation_mae_std": 10022.227680568622,
+      "validation_rmse_mean": 24668.422262592,
+      "validation_rmse_std": 10295.268122272255,
+      "validation_smape_mean": 22.779462045597008,
+      "validation_smape_std": 8.330145598995253
+    },
+    {
+      "model": "xgboost",
+      "status": "evaluated",
+      "selected": false,
+      "error": null,
+      "validation_mae_mean": 14047.588541666666,
+      "validation_mae_std": 9649.088541666666,
+      "validation_rmse_mean": 14251.46783433839,
+      "validation_rmse_std": 9659.122477820092,
+      "validation_smape_mean": 13.392958862884754,
+      "validation_smape_std": 8.117903304388129
+    },
+    {
+      "model": "gemini_generated",
+      "status": "evaluated",
+      "selected": true,
+      "error": null,
+      "validation_mae_mean": 7744.827547019439,
+      "validation_mae_std": 4723.050543402593,
+      "validation_rmse_mean": 8449.531491109065,
+      "validation_rmse_std": 5070.925551204753,
+      "validation_smape_mean": 7.21117930749448,
+      "validation_smape_std": 3.850058231318905,
+      "test_mae": 1449.3225612987492,
+      "test_rmse": 2054.6604476895027,
+      "test_smape": 1.8913351637141005
+    }
+  ],
+  "agent_decisions": {
+    "model": "gemini-3.8-flash",
+    "code_generation": {
+      "rationale": "The previous failure was caused by the presence of non-numeric/non-boolean constants (namely `None` and potential docstring/string constants). The repaired code completely eliminates `None` and any string literals, using exclusively integer, float, and boolean constants and explicit list operations. The forecasting method uses classical multiplicative seasonal decomposition with linear OLS trend on deseasonalized observations, accurately matching the annual 12-month seasonality and upward year-over-year drift present in the series.",
+      "source_path": "C:\\Users\\Zeina\\Downloads\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\generated\\3afb753f257643d6a4fced844de8afb6_forecast.py",
+      "execution_sandbox": "restricted Python AST and safe builtins"
+    },
+    "selection": {
+      "selected_model": "gemini_generated",
+      "rationale": "gemini_generated achieved the lowest validation MAE of 7744.83, vastly outperforming all competing models including ets (13722.56) and the naive baseline (18764.67), while maintaining solid stability across windows with a validation standard deviation of 4723.05.",
+      "selection_metric": "mae",
+      "validation_evidence": {
+        "naive": {
+          "validation_mean": 18764.666666666668,
+          "validation_std": 12357.0,
+          "validation_mae": 18764.666666666668
+        },
+        "ets": {
+          "validation_mean": 13722.555099392994,
+          "validation_std": 3688.248834086534,
+          "validation_mae": 13722.555099392994
+        },
+        "arima": {
+          "validation_mean": 16705.777070718912,
+          "validation_std": 5786.506485890315,
+          "validation_mae": 16705.777070718912
+        },
+        "xgboost": {
+          "validation_mean": 14047.588541666666,
+          "validation_std": 9649.088541666666,
+          "validation_mae": 14047.588541666666
+        },
+        "gemini_generated": {
+          "validation_mean": 7744.827547019439,
+          "validation_std": 4723.050543402593,
+          "validation_mae": 7744.827547019439
+        }
+      }
+    },
+    "deployment": {
+      "action": "deploy_initial",
+      "deployed_model": "gemini_generated",
+      "promote": true,
+      "rationale": "There is no existing incumbent, and gemini_generated achieved the best rolling-validation performance with a validation mean MAE of 7744.83, warranting an initial deployment.",
+      "validation_metric": "mae",
+      "validation_evidence": {
+        "naive": {
+          "validation_mean": 18764.666666666668,
+          "validation_std": 12357.0,
+          "validation_mae": 18764.666666666668
+        },
+        "ets": {
+          "validation_mean": 13722.555099392994,
+          "validation_std": 3688.248834086534,
+          "validation_mae": 13722.555099392994
+        },
+        "arima": {
+          "validation_mean": 16705.777070718912,
+          "validation_std": 5786.506485890315,
+          "validation_mae": 16705.777070718912
+        },
+        "xgboost": {
+          "validation_mean": 14047.588541666666,
+          "validation_std": 9649.088541666666,
+          "validation_mae": 14047.588541666666
+        },
+        "gemini_generated": {
+          "validation_mean": 7744.827547019439,
+          "validation_std": 4723.050543402593,
+          "validation_mae": 7744.827547019439
+        }
+      }
+    }
+  },
+  "run_id": "3afb753f257643d6a4fced844de8afb6",
+  "created_at_utc": "2026-10-17T09:01:42.743456+00:00",
+  "configuration": {
+    "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+    "date_column": "year_month",
+    "target_column": "service_requests",
+    "filters": {},
+    "aggregation": "sum",
+    "weight_column": null,
+    "frequency": "MS",
+    "horizon": 3,
+    "prediction_interval_alpha": 0.05,
+    "test_horizon": 3,
+    "validation_windows": 2,
+    "selection_metric": "mae",
+    "max_validation_mae": null,
+    "max_rolling_mae": null,
+    "rolling_performance_window": 6,
+    "deterioration_consecutive_windows": 3,
+    "promotion_improvement_margin": 0.02,
+    "exclude_current_period": true,
+    "non_negative_target": true,
+    "minimum_training_observations": 12,
+    "seasonal_period": 12,
+    "arima_p": 1,
+    "arima_q": 1,
+    "sarima_seasonal_p": 1,
+    "sarima_seasonal_q": 1,
+    "xgboost_n_estimators": 100,
+    "xgboost_max_depth": 3,
+    "xgboost_learning_rate": 0.05,
+    "candidate_models": [
+      "naive",
+      "ets",
+      "arima",
+      "sarima",
+      "prophet",
+      "xgboost"
+    ],
+    "monitoring_interval_minutes": 1440
+  },
+  "data_quality": {
+    "observations": 33,
+    "first_timestamp": "2024-01-01T00:00:00",
+    "last_timestamp": "2026-09-01T00:00:00",
+    "frequency": "MS",
+    "missing_values": 0
+  },
+  "forecast_monitoring": {
+    "newly_evaluated": [],
+    "rolling_performance_by_horizon": {},
+    "max_rolling_mae": null,
+    "deterioration_consecutive_windows": 3
+  },
+  "retraining_signal": false,
+  "retraining_signal_reason": "No sustained configured performance deterioration was detected.",
+  "possible_level_shift": {
+    "possible_shift": false,
+    "baseline_median": 92982.0,
+    "recent_median": 75385.0,
+    "robust_scale": 35736.5904,
+    "shift_in_robust_scales": -0.4924084755438784,
+    "reason": "No level shift exceeded the conservative screening threshold."
+  },
+  "monitoring_status": "Scheduled interval: 1440 minutes; start with --serve",
+  "deployed_model": "gemini_generated",
+  "deployment_decision": "There is no existing incumbent, and gemini_generated achieved the best rolling-validation performance with a validation mean MAE of 7744.83, warranting an initial deployment.",
+  "promotion_status": "initial model promoted",
+  "model_version": "72f314019edc43e68567163e469cfb7f",
+  "forecast_origin": "2026-09-01T00:00:00",
+  "forecast_horizon": 3,
+  "forecasts": [
+    {
+      "timestamp": "2026-10-01T00:00:00",
+      "prediction": 100786.73733756259,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "timestamp": "2026-11-01T00:00:00",
+      "prediction": 115696.02343793519,
+      "lower_95": null,
+      "upper_95": null
+    },
+    {
+      "timestamp": "2026-12-01T00:00:00",
+      "prediction": 141226.6635222543,
+      "lower_95": null,
+      "upper_95": null
+    }
+  ],
+  "artifact_directory": "C:\\Users\\Zeina\\Downloads\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\artifacts\\models\\72f314019edc43e68567163e469cfb7f"
+}

@@ -1,0 +1,77 @@
+CitySignal trends and anomalies
+Summary: Queens has experienced a sustained decrease in service request volume, below seasonal expectations. Illegal parking complaints show a sustained decline in resolution satisfaction, with lower satisfaction rates than the 12-month baseline. Resolution times for illegal parking complaints in both the Bronx and Manhattan have worsened, indicating growing delays. Missed collection complaints have shown an emerging increase in volume, potentially signaling a need for resource adjustments. These trends require targeted actions to address service delivery and customer satisfaction.
+Note: the summary and 'Analyst' notes are written by the local LLM; the indented measured lines are computed directly from the data and are the authoritative figures.
+
+======================================================================
+TRENDS (sustained or gradual changes)
+======================================================================
+
+Service request volume [Essential]
+  [emerging decrease] citywide
+    Last three months vs same months last year: +15%, +9%, +5% (normal growth +20%); vs seasonal expectation: -4%, -10%, -13%. About 26,143 requests fewer than expected over three months.
+  [emerging increase] complaint_type=MISSED COLLECTION
+    Last three months vs same months last year: -16%, -2%, +3% (normal growth -22%); vs seasonal expectation: +8%, +27%, +33%. About 1,779 requests more than expected over three months.
+    Analyst: Request volume for missed collection complaints has shown an emerging increase, with the volume exceeding seasonal expectations in the last three months. The volume was 8%, 27%, and 33% above seasonal expectations, indicating a potential rise in this type of complaint. This trend may require attention to resource allocation and service response strategies.
+    Follow-up: Monitor the trend in missed collection complaints and assess the need for additional resources or adjustments in service delivery to address the increase.
+  [emerging decrease] borough_analysis=BRONX
+    Last three months vs same months last year: +14%, +8%, -8% (normal growth +23%); vs seasonal expectation: -8%, -12%, -25%. About 8,382 requests fewer than expected over three months.
+  [sustained decrease] borough_analysis=QUEENS
+    Last three months vs same months last year: +9%, +5%, +4% (normal growth +26%); vs seasonal expectation: -14%, -17%, -17%. About 13,636 requests fewer than expected over three months.
+    Analyst: Request volume in Queens has shown a sustained decrease compared to the same months last year, with a seasonal expectation of growth. Over the last three months, the volume was 9%, 5%, and 4% higher than last year, but this is below the normal growth of 26%. The volume was also consistently below the seasonal expectation, with a total of about 13,636 fewer requests than expected over three months.
+    Follow-up: Investigate potential reasons for the sustained decrease in request volume in Queens, such as changes in service delivery or population trends.
+  [emerging increase] complaint_type=MISSED COLLECTION | borough_analysis=BROOKLYN
+    Last three months vs same months last year: -16%, +7%, -1% (normal growth -23%); vs seasonal expectation: +9%, +39%, +28%. About 684 requests more than expected over three months.
+  [emerging increase] complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND
+    Last three months vs same months last year: -22%, +13%, +6% (normal growth -22%); vs seasonal expectation: -1%, +45%, +35%. About 262 requests more than expected over three months.
+
+Resolution time [High] - note: The latest two months are excluded because many of those requests are still open.
+  [worsening delay] borough_analysis=UNSPECIFIED
+    Average resolution hours, last three mature months to 2026-08: 234.1, 142.5, 115.4; vs seasonal expectation: +864%, +114%, +766% (from 75, 47, 45 resolved requests).
+  [worsening delay] complaint_type=HEAT/HOT WATER | borough_analysis=STATEN ISLAND
+    Average resolution hours, last three mature months to 2026-08: 51.2, 47.9, 69.8; vs seasonal expectation: +59%, +29%, +19% (from 68, 59, 42 resolved requests).
+  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX
+    Average resolution hours, last three mature months to 2026-08: 3.3, 3.7, 3.4; vs seasonal expectation: +122%, +82%, +81% (from 8,253, 7,536, 7,732 resolved requests).
+    Analyst: Resolution times for illegal parking complaints in the Bronx have worsened, with average resolution hours increasing significantly compared to the seasonal expectation. The latest three months saw resolution times of 3.3, 3.7, and 3.4 hours, which are 122%, 82%, and 81% above the seasonal expectation. This indicates a growing delay in resolving these complaints.
+    Follow-up: Evaluate the efficiency of the resolution process for illegal parking complaints in the Bronx and explore ways to reduce resolution times.
+  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN
+    Average resolution hours, last three mature months to 2026-08: 1.9, 1.8, 4.5; vs seasonal expectation: +46%, +31%, +235% (from 6,779, 5,902, 6,118 resolved requests).
+    Analyst: Resolution times for illegal parking complaints in Manhattan have also worsened, with average resolution hours increasing significantly compared to the seasonal expectation. The latest three months saw resolution times of 1.9, 1.8, and 4.5 hours, which are 46%, 31%, and 235% above the seasonal expectation. This indicates a growing delay in resolving these complaints.
+    Follow-up: Evaluate the efficiency of the resolution process for illegal parking complaints in Manhattan and explore ways to reduce resolution times.
+  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS
+    Average resolution hours, last three mature months to 2026-08: 3.5, 3.0, 3.3; vs seasonal expectation: +108%, +31%, +49% (from 17,842, 16,132, 16,460 resolved requests).
+
+Resolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.
+  [sustained decline] complaint_type=ILLEGAL PARKING
+    Satisfied with resolution, last three months to 2026-08: 13%, 15%, 11% from 3,142, 2,793, 5,443 responses, vs a 12-month baseline of 17% (49,382 responses). Last six months vs the same six months a year earlier: -0.2 points.
+    Analyst: Resolution satisfaction for illegal parking complaints has shown a sustained decline, with satisfaction levels dropping below the 12-month baseline in each of the last three months. The satisfaction rate fell to 13% in the latest month, compared to a baseline of 17%. This decline is consistent across multiple boroughs, including Manhattan, where satisfaction dropped to 18% from a baseline of 39%.
+    Follow-up: Review the resolution process for illegal parking complaints and consider ways to improve customer satisfaction, such as better communication or faster response times.
+  [sustained decline] borough_analysis=MANHATTAN
+    Satisfied with resolution, last three months to 2026-08: 30%, 34%, 24% from 387, 319, 560 responses, vs a 12-month baseline of 38% (7,361 responses). Last six months vs the same six months a year earlier: -7.4 points.
+  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX
+    Satisfied with resolution, last three months to 2026-08: 26%, 33%, 29% from 180, 168, 301 responses, vs a 12-month baseline of 43% (2,914 responses). Last six months vs the same six months a year earlier: -2.5 points.
+  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN
+    Satisfied with resolution, last three months to 2026-08: 25%, 20%, 18% from 275, 208, 407 responses, vs a 12-month baseline of 39% (3,580 responses). Last six months vs the same six months a year earlier: -12.6 points.
+
+Customer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.
+  No flagged groups.
+  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift.
+
+======================================================================
+ANOMALIES (one unusual month)
+======================================================================
+
+Service request volume [Essential]
+  No flagged groups.
+  Citywide status: Last three months vs same months last year: +15%, +9%, +5% (normal growth +20%); vs seasonal expectation: -4%, -10%, -13%. About 26,143 requests fewer than expected over three months.
+
+Resolution time [High] - note: The latest two months are excluded because many of those requests are still open.
+  No flagged groups.
+  Citywide status: Average resolution hours, last three mature months to 2026-08: 37.4, 40.9, 27.1; vs seasonal expectation: -47%, -47%, -60% (from 80,734, 72,454, 70,316 resolved requests).
+
+Resolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.
+  No flagged groups.
+  Citywide status: Satisfied with resolution, last three months to 2026-08: 24%, 26%, 18% from 4,119, 3,762, 6,574 responses, vs a 12-month baseline of 25% (68,405 responses). Last six months vs the same six months a year earlier: +1.0 points.
+
+Customer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.
+  No flagged groups.
+  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift.

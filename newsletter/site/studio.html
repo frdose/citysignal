@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Studio · Good Morning, New York!</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@800&display=swap">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<header class="studio-top">
+  <div><b class="brand">🎨 Theme Studio</b> <span class="sub">Good Morning, New York!</span></div>
+  <div class="status" id="status" aria-live="polite">Loading…</div>
+  <a class="link" href="./" target="_blank" rel="noopener">Open the live site ↗</a>
+</header>
+<div class="studio">
+  <aside class="panel">
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <div id="panes"></div>
+  </aside>
+  <section class="preview">
+    <div class="preview-bar">
+      <label>Preview date <input type="date" id="preview-date"></label>
+      <button class="mini" id="today">Today</button>
+      <span class="devices" role="group" aria-label="Preview size">
+        <button class="mini" data-w="100%" aria-pressed="true">Desktop</button><button class="mini" data-w="820px">Tablet</button><button class="mini" data-w="390px">Mobile</button>
+      </span>
+      <span id="preview-reason" class="reason"></span>
+    </div>
+    <div class="frame-wrap"><iframe id="frame" title="Live preview" src="index.html?preview=1"></iframe></div>
+  </section>
+</div>
+<script type="module" src="js/studio.js"></script>
+</body>
+</html>

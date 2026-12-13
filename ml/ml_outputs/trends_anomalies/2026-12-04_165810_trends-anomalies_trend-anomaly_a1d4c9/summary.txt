@@ -1,0 +1,95 @@
+CitySignal trends and anomalies
+Summary: The analysis shows a sustained increase in 'MISSED COLLECTION' complaints in Queens and Staten Island, suggesting a need for increased collection efforts. The Bronx has seen a sustained decrease in these complaints, possibly indicating improved efficiency. Additionally, 'ILLEGAL PARKING' complaints across the city, particularly in Bronx and Manhattan, have experienced a sustained decline in resolution satisfaction, indicating a need for improved service quality and communication. These trends require targeted resource allocation and process improvements to address rising demand and enhance customer satisfaction.
+Note: the summary and 'Analyst' notes are written by the local LLM; the indented measured lines are computed directly from the data and are the authoritative figures.
+
+======================================================================
+TRENDS (sustained or gradual changes)
+======================================================================
+
+Service request volume [Essential]
+  [emerging decrease] citywide
+    Last three months vs same months last year: +9%, +5%, +8% (normal growth +17%); vs seasonal expectation: -7%, -10%, -8%. About 26,515 requests fewer than expected over three months.
+  [emerging decrease] complaint_type=HEAT/HOT WATER
+    Last three months vs same months last year: +35%, -17%, -7% (normal growth +21%); vs seasonal expectation: +12%, -31%, -23%. About 25,165 requests fewer than expected over three months.
+  [emerging increase] complaint_type=ILLEGAL PARKING
+    Last three months vs same months last year: -2%, +17%, +21% (normal growth +8%); vs seasonal expectation: -10%, +8%, +12%. About 4,520 requests more than expected over three months.
+  [sustained increase] complaint_type=MISSED COLLECTION
+    Last three months vs same months last year: -2%, +3%, -4% (normal growth -19%); vs seasonal expectation: +21%, +27%, +18%. About 1,551 requests more than expected over three months.
+    Analyst: The 'MISSED COLLECTION' complaint type has shown a sustained increase in request volume, with the last three months exceeding seasonal expectations by 18% to 27%. This indicates a growing need for collection services, which may require additional resources or adjustments in scheduling.
+    Follow-up: Investigate the root causes of the increased complaints and consider adjusting collection schedules or increasing service capacity.
+  [sustained decrease] borough_analysis=BRONX
+    Last three months vs same months last year: +8%, -8%, -1% (normal growth +19%); vs seasonal expectation: -10%, -23%, -17%. About 11,436 requests fewer than expected over three months.
+    Analyst: The Bronx borough has experienced a sustained decrease in 'MISSED COLLECTION' requests, with the last three months below seasonal expectations by 10% to 23%. This could indicate improved collection efficiency or reduced service needs in the area.
+    Follow-up: Review collection performance in the Bronx to confirm if efficiency improvements have occurred and assess if resources can be reallocated.
+  [emerging decrease] borough_analysis=MANHATTAN
+    Last three months vs same months last year: +12%, +7%, +2% (normal growth +22%); vs seasonal expectation: -8%, -12%, -17%. About 7,003 requests fewer than expected over three months.
+  [emerging decrease] complaint_type=HEAT/HOT WATER | borough_analysis=BRONX
+    Last three months vs same months last year: +16%, -26%, -12% (normal growth +12%); vs seasonal expectation: +4%, -33%, -21%. About 7,759 requests fewer than expected over three months.
+  [emerging decrease] complaint_type=HEAT/HOT WATER | borough_analysis=MANHATTAN
+    Last three months vs same months last year: +13%, -10%, -8% (normal growth +14%); vs seasonal expectation: -1%, -21%, -19%. About 4,388 requests fewer than expected over three months.
+  [emerging decrease] complaint_type=HEAT/HOT WATER | borough_analysis=QUEENS
+    Last three months vs same months last year: +33%, -14%, -12% (normal growth +24%); vs seasonal expectation: +8%, -31%, -29%. About 4,046 requests fewer than expected over three months.
+  [emerging increase] complaint_type=ILLEGAL PARKING | borough_analysis=BROOKLYN
+    Last three months vs same months last year: -2%, +24%, +31% (normal growth +3%); vs seasonal expectation: -5%, +21%, +28%. About 8,329 requests more than expected over three months.
+  [emerging increase] complaint_type=ILLEGAL PARKING | borough_analysis=STATEN ISLAND
+    Last three months vs same months last year: -6%, +14%, +10% (normal growth -3%); vs seasonal expectation: -3%, +18%, +14%. About 389 requests more than expected over three months.
+  [sustained increase] complaint_type=MISSED COLLECTION | borough_analysis=QUEENS
+    Last three months vs same months last year: +1%, +12%, +12% (normal growth -20%); vs seasonal expectation: +26%, +39%, +40%. About 667 requests more than expected over three months.
+    Analyst: The 'MISSED COLLECTION' complaints in Queens and Staten Island have shown a sustained increase, with the last three months exceeding seasonal expectations by 39% to 40%. This suggests a potential need for increased collection efforts or resource allocation in these areas.
+    Follow-up: Evaluate collection schedules and resource allocation in Queens and Staten Island to address the rising demand.
+  [sustained increase] complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND
+    Last three months vs same months last year: +13%, +6%, -5% (normal growth -21%); vs seasonal expectation: +43%, +33%, +19%. About 303 requests more than expected over three months.
+
+Resolution time [High] - note: The latest two months are excluded because many of those requests are still open.
+  [emerging delay] complaint_type=ILLEGAL PARKING
+    Average resolution hours, last three mature months to 2026-09: 2.9, 3.4, 3.3; vs seasonal expectation: +8%, +42%, +52% (from 48,964, 51,216, 53,276 resolved requests).
+  [emerging delay] complaint_type=HEAT/HOT WATER | borough_analysis=MANHATTAN
+    Average resolution hours, last three mature months to 2026-09: 40.1, 44.2, 39.3; vs seasonal expectation: +4%, +24%, +31% (from 1,021, 959, 1,279 resolved requests).
+  [emerging delay] complaint_type=HEAT/HOT WATER | borough_analysis=QUEENS
+    Average resolution hours, last three mature months to 2026-09: 57.6, 56.2, 62.2; vs seasonal expectation: +1%, +18%, +22% (from 436, 371, 533 resolved requests).
+  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX
+    Average resolution hours, last three mature months to 2026-09: 3.7, 3.4, 3.0; vs seasonal expectation: +73%, +72%, +139% (from 7,536, 7,732, 8,173 resolved requests).
+  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN
+    Average resolution hours, last three mature months to 2026-09: 1.8, 4.5, 2.1; vs seasonal expectation: +24%, +217%, +47% (from 5,902, 6,118, 6,843 resolved requests).
+  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS
+    Average resolution hours, last three mature months to 2026-09: 3.0, 3.3, 3.7; vs seasonal expectation: +27%, +44%, +99% (from 16,132, 16,460, 15,995 resolved requests).
+  [emerging delay] complaint_type=MISSED COLLECTION | borough_analysis=BRONX
+    Average resolution hours, last three mature months to 2026-09: 68.2, 47.0, 45.8; vs seasonal expectation: -21%, +41%, +110% (from 456, 410, 340 resolved requests).
+
+Resolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.
+  [sustained decline] complaint_type=ILLEGAL PARKING
+    Satisfied with resolution, last three months to 2026-08: 13%, 15%, 11% from 3,142, 2,793, 5,443 responses, vs a 12-month baseline of 17% (49,382 responses). Last six months vs the same six months a year earlier: -0.2 points.
+    Analyst: The 'ILLEGAL PARKING' complaints across the city have shown a sustained decline in resolution satisfaction, with satisfaction levels below the 12-month baseline by 0.2 to 7.4 points. This suggests a broader issue with how these complaints are being resolved, requiring a citywide review of service quality and response times.
+    Follow-up: Conduct a citywide review of 'ILLEGAL PARKING' resolution processes to identify systemic issues and implement improvements.
+  [sustained decline] borough_analysis=MANHATTAN
+    Satisfied with resolution, last three months to 2026-08: 30%, 34%, 24% from 387, 319, 560 responses, vs a 12-month baseline of 38% (7,361 responses). Last six months vs the same six months a year earlier: -7.4 points.
+  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX
+    Satisfied with resolution, last three months to 2026-08: 26%, 33%, 29% from 180, 168, 301 responses, vs a 12-month baseline of 43% (2,914 responses). Last six months vs the same six months a year earlier: -2.5 points.
+    Analyst: The 'ILLEGAL PARKING' complaints in Bronx and Manhattan have shown a sustained decline in resolution satisfaction, with satisfaction levels below the 12-month baseline by 2.5 to 12.6 points. This indicates a need for improved service quality or better communication with residents.
+    Follow-up: Review the resolution processes for 'ILLEGAL PARKING' complaints in Bronx and Manhattan to identify areas for improvement and enhance communication with residents.
+  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN
+    Satisfied with resolution, last three months to 2026-08: 25%, 20%, 18% from 275, 208, 407 responses, vs a 12-month baseline of 39% (3,580 responses). Last six months vs the same six months a year earlier: -12.6 points.
+
+Customer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.
+  No flagged groups.
+  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift.
+
+======================================================================
+ANOMALIES (one unusual month)
+======================================================================
+
+Service request volume [Essential]
+  No flagged groups.
+  Citywide status: Last three months vs same months last year: +9%, +5%, +8% (normal growth +17%); vs seasonal expectation: -7%, -10%, -8%. About 26,515 requests fewer than expected over three months.
+
+Resolution time [High] - note: The latest two months are excluded because many of those requests are still open.
+  [unusually long] complaint_type=MISSED COLLECTION
+    Average resolution hours, last three mature months to 2026-09: 70.1, 47.2, 50.1; vs seasonal expectation: -11%, -0%, +53% (from 3,837, 3,723, 3,330 resolved requests).
+
+Resolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.
+  No flagged groups.
+  Citywide status: Satisfied with resolution, last three months to 2026-08: 24%, 26%, 18% from 4,119, 3,762, 6,574 responses, vs a 12-month baseline of 25% (68,405 responses). Last six months vs the same six months a year earlier: +1.0 points.
+
+Customer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.
+  No flagged groups.
+  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift.

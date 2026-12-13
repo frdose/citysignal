@@ -1,0 +1,2 @@
+# Prophet is included in requirements-forecasting.txt; retained for explicit legacy installs.
+prophet>=1.1.6,<2.0

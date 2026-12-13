@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "requirement": "All selected cases completed by local agent",
+      "pass": true
+    },
+    {
+      "requirement": "All available Phase 4 cases covered",
+      "pass": true
+    },
+    {
+      "requirement": "Phase 4 and selected source hashes unchanged",
+      "pass": true
+    },
+    {
+      "requirement": "All final decisions permitted by policy",
+      "pass": true
+    },
+    {
+      "requirement": "Every final decision cites required evidence",
+      "pass": true
+    },
+    {
+      "requirement": "Action execution remains unconfigured",
+      "pass": true
+    }
+  ],
+  "scope": "Engineering integration checks, not validation of risk thresholds or semantic correctness."
+}

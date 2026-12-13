@@ -1,0 +1,12 @@
+{"timestamp": "2026-11-16T08:12:00.154667+00:00", "message": "Ollama agent qwen3:8b started at http://localhost:11434 (maximum 720 minutes)."}
+{"timestamp": "2026-11-16T08:12:00.156633+00:00", "message": "Ollama is starting response 1 (up to 5400s; streamed updates enabled)."}
+{"timestamp": "2026-11-16T08:12:21.894742+00:00", "message": "Ollama is still working on response 1 (18s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-16T08:12:42.336167+00:00", "message": "Ollama is still working on response 1 (39s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-16T08:12:58.537245+00:00", "message": "Ollama is still working on response 1 (58s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-16T08:13:14.447916+00:00", "message": "Ollama is still working on response 1 (74s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-16T08:13:30.103890+00:00", "message": "Ollama is still working on response 1 (90s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-16T08:13:50.361971+00:00", "message": "Ollama is still working on response 1 (107s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-16T08:14:13.030271+00:00", "message": "Ollama is still working on response 1 (128s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-16T08:14:30.056007+00:00", "message": "Ollama is still working on response 1 (149s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-16T08:14:35.984401+00:00", "message": "Ollama request 1 was rejected after 155.8s (OllamaRequestError: Ollama returned HTTP 500: llama-server reported out-of-memory during startup: ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 251695136\nggml_gallocr_reserve_n_impl: failed to allocate CPU buffer of size 251695136\ngraph_reserve: failed to allocate compute buffers\nllama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers)."}
+{"timestamp": "2026-11-16T08:14:36.004318+00:00", "message": "Ollama agent stopped after 155.9s."}

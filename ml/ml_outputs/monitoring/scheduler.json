@@ -1,0 +1,17 @@
+{
+  "pid": 13440,
+  "started_at": "2026-12-12T15:16:50.213248+00:00",
+  "started_epoch": 1797088610.2132633,
+  "data_dir": "C:\\Users\\frdos\\Desktop\\college\\capstone\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignal_Data",
+  "command": [
+    "C:\\Users\\frdos\\AppData\\Local\\CitySignal\\forecasting\\.venv-py313\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\frdos\\Desktop\\college\\capstone\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\run_citysignal_forecasting_pipepline.py",
+    "--serve",
+    "--target-column",
+    "service_requests",
+    "--aggregation",
+    "sum"
+  ],
+  "registry": "C:\\Users\\frdos\\Desktop\\college\\capstone\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\artifacts\\forecast_registry.sqlite3"
+}

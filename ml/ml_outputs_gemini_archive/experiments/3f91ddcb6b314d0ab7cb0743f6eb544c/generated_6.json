@@ -1,0 +1,51 @@
+{
+  "experiment_id": "generated:6",
+  "model_name": "gemini_generated",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-01-01T00:00:00",
+      "2026-04-01T00:00:00"
+    ],
+    "models": {
+      "naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 18764.666666666668,
+            "std": 12357.0
+          },
+          "rmse": {
+            "mean": 21048.69921845039,
+            "std": 10272.260520995653
+          },
+          "smape": {
+            "mean": 17.79425952135422,
+            "std": 12.750413283368436
+          }
+        },
+        "error": null
+      },
+      "gemini_generated": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 5215.3129054051315,
+            "std": 3279.243588353432
+          },
+          "rmse": {
+            "mean": 6398.551045913785,
+            "std": 3743.648279409478
+          },
+          "smape": {
+            "mean": 4.959771084571228,
+            "std": 2.6035522736971397
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "source": "C:\\Users\\Zeina\\Downloads\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml_outputs\\generated\\3f91ddcb6b314d0ab7cb0743f6eb544c\\attempt_08.py"
+}

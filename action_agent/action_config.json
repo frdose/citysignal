@@ -1,0 +1,180 @@
+{
+  "version": "1.0",
+  "description": "Phase 5b Action Agent policy. Provisional: priorities, deadlines and wording must be validated with managers before deployment.",
+  "approval": {
+    "roles": {
+      "viewer": 0,
+      "operational_manager": 1,
+      "strategic_manager": 2
+    },
+    "high_risk_required_role": "strategic_manager",
+    "escalation_required_role": "strategic_manager",
+    "default_required_role": "operational_manager"
+  },
+  "priority": {
+    "decision_points": {
+      "ESCALATE_FOR_REVIEW": 40,
+      "INVESTIGATE": 25,
+      "REFRESH_EVIDENCE": 15,
+      "REVIEW_EVIDENCE": 10,
+      "MONITOR": 5,
+      "NONE": 5
+    },
+    "risk_points": {
+      "HIGH": 30,
+      "MEDIUM": 20,
+      "LOW": 10,
+      "UNASSESSED": 0
+    },
+    "quality_points": {
+      "sufficient_for_review": 15,
+      "historical_only": 5,
+      "insufficient": 0
+    },
+    "category_points": {
+      "ESCALATION": 15,
+      "INVESTIGATION": 10,
+      "ACCOUNTABILITY": 8,
+      "DATA_REFRESH": 6,
+      "DATA_INTEGRITY": 6,
+      "DECISION_REQUIRED": 6,
+      "MONITORING": 0
+    },
+    "signal_score_cap": 8,
+    "bands": {
+      "P1": 80,
+      "P2": 60,
+      "P3": 40,
+      "P4": 0
+    }
+  },
+  "due_days": {
+    "P1": 3,
+    "P2": 7,
+    "P3": 14,
+    "P4": 30
+  },
+  "review_sla_days": {
+    "P1": 2,
+    "P2": 5,
+    "P3": 10,
+    "P4": 20
+  },
+  "recheck_days": {
+    "ESCALATE_FOR_REVIEW": 14,
+    "INVESTIGATE": 30,
+    "MONITOR": 30,
+    "REFRESH_EVIDENCE": 14,
+    "REVIEW_EVIDENCE": 14,
+    "NONE": 7
+  },
+  "decision_age_warning_days": 14,
+  "minimum_survey_responses": 30,
+  "service_checks": {
+    "ILLEGAL PARKING": "For NYPD Illegal Parking, compare response and closure patterns by precinct and check how requests were closed (for example, whether the condition was found on arrival).",
+    "HEAT/HOT WATER": "For HPD Heat/Hot Water, check repeat complaints from the same buildings and how many requests were still open at month end during the heating season.",
+    "MISSED COLLECTION": "For DSNY Missed Collection, check whether misses repeat on the same routes or sanitation districts.",
+    "STREET CONDITION": "For DOT Street Condition, check the inspection and repair work-order queue by location and condition type.",
+    "DAMAGED TREE": "For DPR Damaged Tree, check where requests sit in the inspection and work-order stages, and whether recent weather events coincide with the change."
+  },
+  "templates": {
+    "escalation_brief": {
+      "category": "ESCALATION",
+      "title": "Escalate {subject} for strategic manager review",
+      "description": "Prepare an escalation brief for the strategic manager covering {signal_list}. Include the cited evidence ({cited_refs}), the Decision Agent's unverified reasoning and the open questions listed under limitations. The brief supports a management decision; it does not commit resources or contact any agency.",
+      "addresses": "The Decision Agent recorded ESCALATE_FOR_REVIEW at HIGH risk with sufficient, current evidence, so senior review is required before operational changes.",
+      "success_measure": "The strategic manager records a decision on the brief by {review_due_date}."
+    },
+    "investigate_demand": {
+      "category": "INVESTIGATION",
+      "title": "Investigate {pattern_title} in {subject}",
+      "description": "{signal_detail} Check whether the increase reflects new incidents, duplicate or repeat reports, or a change in intake or routing, and identify where within the scope it is concentrated. {service_check}",
+      "addresses": "Request volume signal: {classification_label} through {period}. Higher demand indicates pressure, not proven service failure.",
+      "success_measure": "Explanation of the increase documented; request volume re-checked against the expected level on {recheck_date}."
+    },
+    "review_workload": {
+      "category": "INVESTIGATION",
+      "title": "Review the rising open workload for {subject}",
+      "description": "{workload_detail} Confirm whether closures are keeping pace with new requests and list the oldest open requests for follow-up.",
+      "addresses": "Demand pressure combined with a rising month-end open-request count (a derived workload measure, not a historical backlog record).",
+      "success_measure": "Month-end open requests stable or falling at the re-check on {recheck_date}."
+    },
+    "plan_capacity": {
+      "category": "INVESTIGATION",
+      "title": "Compare capacity plans with forecast demand for {subject}, {forecast_window}",
+      "description": "{signal_detail} Compare the capacity already planned for these months with the forecast and record any gap. Forecasts are model estimates, not observed demand.",
+      "addresses": "Forecast demand pressure signal for {period}.",
+      "success_measure": "Capacity comparison recorded; forecast compared with actual requests at the re-check on {recheck_date}."
+    },
+    "investigate_delay": {
+      "category": "INVESTIGATION",
+      "title": "Investigate longer resolution times for {subject}",
+      "description": "{signal_detail} Review the slowest requests and the stages where they wait, and confirm whether the delay is concentrated in specific locations or request types. {service_check}",
+      "addresses": "Resolution time signal: {classification_label} through {period}.",
+      "success_measure": "Average resolution hours re-checked against the baseline on {recheck_date}."
+    },
+    "review_dissatisfaction": {
+      "category": "INVESTIGATION",
+      "title": "Review declining satisfaction with {subject}",
+      "description": "{signal_detail} Review the dissatisfaction reasons given by survey respondents and compare them with how the related requests were closed. {service_check}",
+      "addresses": "Resolution satisfaction signal: {classification_label} through {period}. Survey results represent respondents only.",
+      "success_measure": "Main dissatisfaction reasons documented; satisfaction rate re-checked on {recheck_date}."
+    },
+    "review_call_center": {
+      "category": "INVESTIGATION",
+      "title": "Review the decline in NYC311 call-center satisfaction",
+      "description": "{signal_detail} Review the citywide call-center satisfaction results. This evidence is citywide and must not be attributed to an agency, service or borough.",
+      "addresses": "Customer satisfaction signal: {classification_label} through {period}.",
+      "success_measure": "Call-center findings documented; satisfaction re-checked on {recheck_date}."
+    },
+    "assign_owner": {
+      "category": "ACCOUNTABILITY",
+      "title": "Assign an accountable owner for {subject}",
+      "description": "Name an accountable owner{agency_phrase} for the follow-up on {signal_list}, and confirm the review date of {recheck_date}.",
+      "addresses": "Makes one person responsible for the follow-up so the decision is acted on and reviewed.",
+      "success_measure": "Owner and review date recorded in the action tracker."
+    },
+    "recheck_kpis": {
+      "category": "MONITORING",
+      "title": "Re-check {metric_list} for {subject} on {recheck_label}",
+      "description": "After the next monthly data refresh, re-run Phase 4 and Phase 5 for this scope and compare {metric_list} with the current position. {baseline_detail}",
+      "addresses": "Confirms whether the signal persists after follow-up, closing the decision loop.",
+      "success_measure": "Updated Phase 5 decision recorded for this scope by {recheck_date}."
+    },
+    "monitor_watch": {
+      "category": "MONITORING",
+      "title": "Keep {subject} on the watch list",
+      "description": "{signal_detail} No intervention is proposed at LOW risk. Re-check {metric_list} on {recheck_date}; if a later Phase 5 run rates this scope MEDIUM or higher, investigation actions will be proposed.",
+      "addresses": "Decision MONITOR at LOW risk: keep the signal visible without committing resources.",
+      "success_measure": "Watch-list review completed on {recheck_date}."
+    },
+    "refresh_metric": {
+      "category": "DATA_REFRESH",
+      "title": "Refresh {metric_label} data for {subject}",
+      "description": "{stale_detail} Update the underlying data for this scope and re-run Phase 4 so the signal can be confirmed or cleared.",
+      "addresses": "Decision REFRESH_EVIDENCE: the signal is historical and its current persistence is unverified.",
+      "success_measure": "Fresh observation available and Phase 4 re-run by {due_date}."
+    },
+    "refresh_rerun": {
+      "category": "DATA_REFRESH",
+      "title": "Re-run the decision for {subject} after the data refresh",
+      "description": "Once refreshed evidence is published, re-run Phase 5 for this scope. {high_risk_note}",
+      "addresses": "Replaces a historical-only decision with a current one before any operational action.",
+      "success_measure": "Current Phase 5 decision recorded by {recheck_date}."
+    },
+    "data_integrity": {
+      "category": "DATA_INTEGRITY",
+      "title": "Resolve evidence problems blocking a decision on {subject}",
+      "description": "The Decision Agent could not assess risk because: {blocking_list}. Resolve these issues and re-run Phase 5 before any operational action is considered.",
+      "addresses": "Decision REVIEW_EVIDENCE: risk is UNASSESSED until the evidence is valid.",
+      "success_measure": "Blocking reasons cleared and risk assessed by {due_date}."
+    },
+    "decision_required": {
+      "category": "DECISION_REQUIRED",
+      "title": "Complete the Phase 5 decision for {subject}",
+      "description": "No agent decision was recorded for this case (agent status: {agent_status}). {blocking_note}Re-run the Decision Agent with the local model available before any operational action is proposed.",
+      "addresses": "Operational actions are only proposed from a completed, policy-checked agent decision.",
+      "success_measure": "Completed Phase 5 decision recorded by {due_date}."
+    }
+  }
+}

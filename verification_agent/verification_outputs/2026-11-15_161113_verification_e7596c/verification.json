@@ -1,0 +1,1270 @@
+{
+  "run_id": "2026-11-15_161113_verification_e7596c",
+  "verdict": "FAIL",
+  "critical_failures": 2,
+  "stages": {
+    "data": {
+      "title": "Processed data (Stage 1)",
+      "owner": "all",
+      "verdict": "WARN",
+      "checks": 16,
+      "passed": 14,
+      "failed": 0,
+      "warnings": 1,
+      "skipped": 1
+    },
+    "forecasting": {
+      "title": "Forecasting agent (Stage 3)",
+      "owner": "forecasting_agent",
+      "verdict": "WARN",
+      "checks": 27,
+      "passed": 25,
+      "failed": 0,
+      "warnings": 2,
+      "skipped": 0
+    },
+    "monitoring": {
+      "title": "Trend & anomaly / Monitoring agent (Stage 3)",
+      "owner": "monitoring_agent",
+      "verdict": "WARN",
+      "checks": 16,
+      "passed": 12,
+      "failed": 0,
+      "warnings": 4,
+      "skipped": 0
+    },
+    "problem_detection": {
+      "title": "Problem Detection agent (Phase 4)",
+      "owner": "problem_detection_agent",
+      "verdict": "FAIL",
+      "checks": 12,
+      "passed": 9,
+      "failed": 1,
+      "warnings": 2,
+      "skipped": 0
+    },
+    "decision": {
+      "title": "Decision agent (Phase 5)",
+      "owner": "decision_agent",
+      "verdict": "FAIL",
+      "checks": 10,
+      "passed": 9,
+      "failed": 1,
+      "warnings": 0,
+      "skipped": 0
+    },
+    "action": {
+      "title": "Action agent and human review (Phase 5b)",
+      "owner": "action_agent",
+      "verdict": "FAIL",
+      "checks": 17,
+      "passed": 15,
+      "failed": 1,
+      "warnings": 1,
+      "skipped": 0
+    },
+    "message_board": {
+      "title": "Agent message board",
+      "owner": "all",
+      "verdict": "PASS",
+      "checks": 5,
+      "passed": 5,
+      "failed": 0,
+      "warnings": 0,
+      "skipped": 0
+    },
+    "lineage": {
+      "title": "Cross-stage lineage and freshness",
+      "owner": "all",
+      "verdict": "WARN",
+      "checks": 9,
+      "passed": 7,
+      "failed": 0,
+      "warnings": 2,
+      "skipped": 0
+    }
+  },
+  "checks": [
+    {
+      "stage": "data",
+      "check_id": "data.exists",
+      "title": "Monthly service-request aggregate exists",
+      "status": "pass",
+      "severity": "info",
+      "detail": "C:\\Users\\frdos\\Desktop\\college\\capstone\\CitySignal_Mid\\CitySignal\\CitySignal_Data\\processed\\service_requests\\service_requests_monthly_aggregate.csv",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.columns",
+      "title": "Aggregate has every required column",
+      "status": "pass",
+      "severity": "info",
+      "detail": "946 rows, all columns present",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.unique_keys",
+      "title": "One row per month x agency x complaint type x borough",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 duplicate key(s)",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.counts_valid",
+      "title": "Request counts are non-negative whole numbers",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 invalid",
+      "evidence": {
+        "examples": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.closed_le_total",
+      "title": "Closed / valid-resolution counts never exceed requests",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 violation(s)",
+      "evidence": {
+        "examples": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.rates_in_range",
+      "title": "Rates lie between 0 and 100%",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 out of range",
+      "evidence": {
+        "examples": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.hours_non_negative",
+      "title": "Average resolution hours are non-negative",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 negative",
+      "evidence": {
+        "examples": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.rates_recomputed",
+      "title": "Closure rate equals closed / requests (recomputed)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 mismatch(es)",
+      "evidence": {
+        "examples": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.agency_complaint_pairs",
+      "title": "Each agency maps to exactly one complaint type",
+      "status": "pass",
+      "severity": "info",
+      "detail": "5 agencies, one complaint type each",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.month_continuity",
+      "title": "No missing months citywide",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2024-01 to 2026-11, continuous",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.no_future_months",
+      "title": "No months after the current month",
+      "status": "pass",
+      "severity": "info",
+      "detail": "Latest month 2026-11, current 2026-11",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.latest_month_complete",
+      "title": "Latest finished month looks completely loaded",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2026-10: 99,258 requests = 125% of the prior six-month median (79,264); below 20% means a partial pull",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.coverage_sidecar",
+      "title": "Coverage file belongs to the current aggregate",
+      "status": "skip",
+      "severity": "info",
+      "detail": "No coverage sidecar (written by the monthly refresh).",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.backlog_matches_aggregate",
+      "title": "Backlog 'opened' counts match the monthly aggregate (within 1%)",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "1 of 34 months differ",
+      "evidence": {
+        "months": {
+          "2026-10": [
+            104.0,
+            99258.0
+          ]
+        }
+      },
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.exists.resolution_satisfaction_monthly_aggregate.csv",
+      "title": "resolution_satisfaction_monthly_aggregate.csv exists",
+      "status": "pass",
+      "severity": "info",
+      "detail": "C:\\Users\\frdos\\Desktop\\college\\capstone\\CitySignal_Mid\\CitySignal\\CitySignal_Data\\processed\\resolution_satisfaction\\resolution_satisfaction_monthly_aggregate.csv",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "data",
+      "check_id": "data.exists.customer_satisfaction_monthly_aggregate.csv",
+      "title": "customer_satisfaction_monthly_aggregate.csv exists",
+      "status": "pass",
+      "severity": "info",
+      "detail": "C:\\Users\\frdos\\Desktop\\college\\capstone\\CitySignal_Mid\\CitySignal\\CitySignal_Data\\processed\\customer_satisfaction\\customer_satisfaction_monthly_aggregate.csv",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.runs_exist",
+      "title": "At least one saved forecast run",
+      "status": "pass",
+      "severity": "info",
+      "detail": "4 forecast run(s)",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.files.2026-11-02_080655_forecast-only_service_requests_DOT_d715db",
+      "title": "[agency=DOT] forecast files present",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2026-11-02_080655_forecast-only_service_requests_DOT_d715db",
+      "evidence": {},
+      "case_key": "agency=DOT"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.shape.2026-11-02_080655_forecast-only_service_requests_DOT_d715db",
+      "title": "[agency=DOT] forecast covers the right months",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2026-11-2027-01 after actuals to 2026-10",
+      "evidence": {},
+      "case_key": "agency=DOT"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.values.2026-11-02_080655_forecast-only_service_requests_DOT_d715db",
+      "title": "[agency=DOT] predictions finite and non-negative",
+      "status": "pass",
+      "severity": "info",
+      "detail": "3 valid",
+      "evidence": {},
+      "case_key": "agency=DOT"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.intervals.2026-11-02_080655_forecast-only_service_requests_DOT_d715db",
+      "title": "[agency=DOT] every prediction inside its 95% range",
+      "status": "pass",
+      "severity": "info",
+      "detail": "consistent",
+      "evidence": {},
+      "case_key": "agency=DOT"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.history_matches_source.2026-11-02_080655_forecast-only_service_requests_DOT_d715db",
+      "title": "[agency=DOT] training history equals the source data (recomputed)",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "2 of 34 months differ",
+      "evidence": {
+        "differences": [
+          "2026-09: saved 8,001 vs source 8,027",
+          "2026-10: saved 12 vs source 7,486"
+        ]
+      },
+      "case_key": "agency=DOT"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.not_expired.2026-11-02_080655_forecast-only_service_requests_DOT_d715db",
+      "title": "[agency=DOT] forecast still covers future months",
+      "status": "pass",
+      "severity": "info",
+      "detail": "forecast ends 2027-01; current month 2026-11",
+      "evidence": {},
+      "case_key": "agency=DOT"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.generated_traceable.2026-11-02_080655_forecast-only_service_requests_DOT_d715db",
+      "title": "[agency=DOT] LLM-written model is saved with a model version",
+      "status": "pass",
+      "severity": "info",
+      "detail": "version 2026-10-28_230208_llm-generated_service_requests_DOT_56f70a",
+      "evidence": {},
+      "case_key": "agency=DOT"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.files.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] forecast files present",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2026-11-03_194220_agent_service_requests_1ed163",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.shape.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] forecast covers the right months",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2026-11-2027-01 after actuals to 2026-10",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.values.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] predictions finite and non-negative",
+      "status": "pass",
+      "severity": "info",
+      "detail": "3 valid",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.intervals.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] every prediction inside its 95% range",
+      "status": "pass",
+      "severity": "info",
+      "detail": "consistent",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.history_matches_source.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] training history equals the source data (recomputed)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "all 34 months match",
+      "evidence": {
+        "differences": []
+      },
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.selection_rule.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] selected model has the lowest validation MAE",
+      "status": "pass",
+      "severity": "info",
+      "detail": "selected llm_generated (5,589.4 MAE); lowest llm_generated (5,589.4)",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.beats_baseline.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] selected model beats the naive baselines",
+      "status": "pass",
+      "severity": "info",
+      "detail": "5,589 vs baseline 17,198",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.holdout_recomputed.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] holdout MAE recomputes exactly",
+      "status": "pass",
+      "severity": "info",
+      "detail": "stored 5,875.378, recomputed 5,875.378",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.holdout_vs_validation.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] holdout error in line with validation (<= 2x)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "holdout 5,875 = 1.1x validation 5,589",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.not_expired.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] forecast still covers future months",
+      "status": "pass",
+      "severity": "info",
+      "detail": "forecast ends 2027-01; current month 2026-11",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.generated_traceable.2026-11-03_194220_agent_service_requests_1ed163",
+      "title": "[citywide] LLM-written model is saved with a model version",
+      "status": "pass",
+      "severity": "info",
+      "detail": "version 2026-11-03_203348_llm-generated_service_requests_8c4d02",
+      "evidence": {},
+      "case_key": "citywide"
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.registries_exist",
+      "title": "Model registries present",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2 registries",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.registry_one_active.citywide",
+      "title": "[citywide] exactly one active model",
+      "status": "pass",
+      "severity": "info",
+      "detail": "1 active version(s)",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.registry_artifact.citywide",
+      "title": "[citywide] active model artifact exists",
+      "status": "pass",
+      "severity": "info",
+      "detail": "llm_generated 2026-11-03_2: found (path relocated)",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.registry_one_active.service_requests_DOT_fc3168ca6dda",
+      "title": "[service_requests_DOT_fc3168ca6dda] exactly one active model",
+      "status": "pass",
+      "severity": "info",
+      "detail": "1 active version(s)",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.registry_artifact.service_requests_DOT_fc3168ca6dda",
+      "title": "[service_requests_DOT_fc3168ca6dda] active model artifact exists",
+      "status": "pass",
+      "severity": "info",
+      "detail": "llm_generated 2026-10-28_2: found (path relocated)",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.multilevel_reconciled",
+      "title": "Multi-level forecasts add up to citywide (recomputed, within 0.5%)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2026-10-23_194357_multilevel_service_requests_d2fa5c: all levels add up",
+      "evidence": {
+        "examples": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.multilevel_fresh",
+      "title": "Multi-level forecast still covers future months",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2026-10-23_194357_multilevel_service_requests_d2fa5c ends 2026-12",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "forecasting",
+      "check_id": "forecasting.model_study_clear_winner",
+      "title": "Model study winner is clear-cut",
+      "status": "warn",
+      "severity": "info",
+      "detail": "seasonal_ratio chosen in 55% of resamples",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.scan_exists",
+      "title": "A complete trend & anomaly scan exists",
+      "status": "pass",
+      "severity": "info",
+      "detail": "1 complete of 4 scan folder(s)",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.no_failed_newer_runs",
+      "title": "No newer scan run failed part-way",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "incomplete newer folder(s): ['2026-10-28_213138_trends-anomalies_trend-anomaly_7a491a', '2026-10-28_213223_trends-anomalies_trend-anomaly_84c339']",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.portable_paths",
+      "title": "Scan output paths point to this machine",
+      "status": "warn",
+      "severity": "info",
+      "detail": "paths recorded on another computer were re-anchored",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.trend.scan_file",
+      "title": "trend scan table saved",
+      "status": "pass",
+      "severity": "info",
+      "detail": "trend_scan.csv",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.trend.complete",
+      "title": "Every flagged trend group is in the findings report",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 flagged group(s) missing from findings",
+      "evidence": {
+        "missing": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.trend.no_invented",
+      "title": "No trend finding for a group the scan did not flag",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 unflagged finding(s)",
+      "evidence": {
+        "extra": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.trend.survey_minimum",
+      "title": "No trend judged from a survey month under 30 responses",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 group(s)",
+      "evidence": {
+        "groups": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.trend.replay",
+      "title": "trend scan replays identically where the data period is unchanged",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 of 41 same-period groups differ; 80 group(s) now have newer data (rescan advised)",
+      "evidence": {
+        "differences": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.trend.fresh",
+      "title": "trend scan is up to date with the data",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "80 group(s) have a newer month than the saved scan; rerun the scan",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.anomaly.scan_file",
+      "title": "anomaly scan table saved",
+      "status": "pass",
+      "severity": "info",
+      "detail": "anomaly_scan.csv",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.anomaly.complete",
+      "title": "Every flagged anomaly group is in the findings report",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 flagged group(s) missing from findings",
+      "evidence": {
+        "missing": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.anomaly.no_invented",
+      "title": "No anomaly finding for a group the scan did not flag",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 unflagged finding(s)",
+      "evidence": {
+        "extra": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.anomaly.survey_minimum",
+      "title": "No anomaly judged from a survey month under 30 responses",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 group(s)",
+      "evidence": {
+        "groups": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.anomaly.replay",
+      "title": "anomaly scan replays identically where the data period is unchanged",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 of 41 same-period groups differ; 80 group(s) now have newer data (rescan advised)",
+      "evidence": {
+        "differences": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.anomaly.fresh",
+      "title": "anomaly scan is up to date with the data",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "80 group(s) have a newer month than the saved scan; rerun the scan",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "monitoring",
+      "check_id": "monitoring.summary_grounded",
+      "title": "Every number in the agent's summary is in the scan",
+      "status": "pass",
+      "severity": "info",
+      "detail": "all grounded",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.run_exists",
+      "title": "A Problem Detection report exists",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2026-10-27_154310_phase4_9da09515",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.schema",
+      "title": "Report passes the Phase 5 input contract",
+      "status": "pass",
+      "severity": "info",
+      "detail": "schema 1.0 valid",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.completed",
+      "title": "Report status is completed",
+      "status": "pass",
+      "severity": "info",
+      "detail": "status completed; agent completed",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.acceptance",
+      "title": "Own acceptance checks pass",
+      "status": "pass",
+      "severity": "info",
+      "detail": "7 failing: ['Saved trend/anomaly coverage', 'Saved forecast coverage', 'Evidence references resolve', 'Selected source files unchanged', 'Operational and customer evidence attached']",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.sources_found",
+      "title": "Every cited source file exists on this machine",
+      "status": "fail",
+      "severity": "error",
+      "detail": "9 missing: ['s1', 's2', 's3', 's7', 's8', 's9', 's10', 's11']",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.sources_unchanged",
+      "title": "Cited sources unchanged since the run (SHA-256)",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "2 changed: ['s4 service_requests_monthly_aggregate.csv', 's13 results.json'] - rerun Phase 4 for current evidence",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.portable_paths",
+      "title": "Source paths recorded for this machine",
+      "status": "warn",
+      "severity": "info",
+      "detail": "5 source path(s) belong to another computer; outputs were copied, rerun Phase 4 here",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.evidence_matches_files",
+      "title": "Every cited CSV row matches the source file (re-read)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "all 162 cited rows match",
+      "evidence": {
+        "examples": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.primary_ml_evidence",
+      "title": "Every case rests on ML trend/anomaly/forecast evidence",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 case(s) without: []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.operational_support",
+      "title": "Every case has operational evidence or says it is missing",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 case(s): []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.ai_grounded",
+      "title": "Every number in the Qwen interpretations is in the case evidence",
+      "status": "pass",
+      "severity": "info",
+      "detail": "11 interpretations checked",
+      "evidence": {
+        "ungrounded": {}
+      },
+      "case_key": null
+    },
+    {
+      "stage": "problem_detection",
+      "check_id": "pd.replay",
+      "title": "Phase 4 reproduces from the current ML outputs",
+      "status": "pass",
+      "severity": "info",
+      "detail": "same cases",
+      "evidence": {
+        "new": [],
+        "dropped": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.run_exists",
+      "title": "A Decision report exists",
+      "status": "pass",
+      "severity": "info",
+      "detail": "2026-10-27_160256_phase5_a2d05802",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.completed",
+      "title": "Report status is completed and acceptance passes",
+      "status": "pass",
+      "severity": "info",
+      "detail": "status completed; acceptance pass; agent completed",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.input_hash",
+      "title": "Phase 4 input file unchanged since the decision run",
+      "status": "fail",
+      "severity": "critical",
+      "detail": "2026-10-27_154310_phase4_9da09515: content differs from what the stage read - its outputs no longer match this input; rerun it",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.uses_latest_phase4",
+      "title": "Decisions are based on the newest Phase 4 report",
+      "status": "pass",
+      "severity": "info",
+      "detail": "used 2026-10-27_154310_phase4_9da09515; newest 2026-10-27_154310_phase4_9da09515",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.policy_replay",
+      "title": "Risk, quality and allowed decisions replay exactly",
+      "status": "pass",
+      "severity": "info",
+      "detail": "11 assessments reproduce",
+      "evidence": {
+        "differences": []
+      },
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.allowed_only",
+      "title": "Every decision is one the policy allows",
+      "status": "pass",
+      "severity": "info",
+      "detail": "forbidden: []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.required_evidence",
+      "title": "Every decision cites all required evidence",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 decision(s): []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.evidence_exists",
+      "title": "Every cited evidence ID exists in the input",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 decision(s): []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.not_executed",
+      "title": "No action was executed",
+      "status": "pass",
+      "severity": "info",
+      "detail": "executed: []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "decision",
+      "check_id": "decision.rationale_grounded",
+      "title": "Every number in agent rationales is in the evidence",
+      "status": "pass",
+      "severity": "info",
+      "detail": "all rationales grounded",
+      "evidence": {
+        "ungrounded": {}
+      },
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.completed",
+      "title": "Report status is completed and acceptance passes",
+      "status": "pass",
+      "severity": "info",
+      "detail": "status completed; acceptance pass",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.input_hash",
+      "title": "Phase 5 input unchanged since the action run",
+      "status": "fail",
+      "severity": "critical",
+      "detail": "2026-10-27_160256_phase5_a2d05802: content differs from what the stage read - its outputs no longer match this input; rerun it",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.uses_latest_phase5",
+      "title": "Actions are based on the newest Decision report",
+      "status": "pass",
+      "severity": "info",
+      "detail": "used 2026-10-27_160256_phase5_a2d05802; newest 2026-10-27_160256_phase5_a2d05802",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.linked",
+      "title": "Every action links to a Phase 5 decision",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 orphan(s): []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.matches_decision",
+      "title": "Action risk and decision equal the Phase 5 decision",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0: []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.role_replay",
+      "title": "Required approval role replays from the policy",
+      "status": "pass",
+      "severity": "info",
+      "detail": "29 actions",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.not_executed",
+      "title": "No action executes automatically",
+      "status": "pass",
+      "severity": "info",
+      "detail": "[]",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.approval_required",
+      "title": "Every action requires human approval",
+      "status": "pass",
+      "severity": "info",
+      "detail": "[]",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.citations_valid",
+      "title": "Every cited evidence ID exists",
+      "status": "pass",
+      "severity": "info",
+      "detail": "[]",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.text_grounded",
+      "title": "Every number in action texts is in the evidence",
+      "status": "pass",
+      "severity": "info",
+      "detail": "all grounded",
+      "evidence": {
+        "ungrounded": {}
+      },
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.imported",
+      "title": "Latest proposed actions are in the tracking database",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 not imported",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.approver_authority",
+      "title": "Every approval was made by a sufficiently senior role",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0: []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.approval_audited",
+      "title": "Every approved action has an audit-trail review",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 without review rows",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.status_needs_approval",
+      "title": "Only approved actions carry an implementation status",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 unapproved with a status",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.status_transitions",
+      "title": "Every status change follows the allowed transitions",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0: []",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.overdue_escalated",
+      "title": "Overdue HIGH / P1 reviews are escalated",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "4 overdue, 4 not escalated (run the escalations command)",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "action",
+      "check_id": "action.pending_reviews",
+      "title": "Proposed actions are being reviewed",
+      "status": "pass",
+      "severity": "info",
+      "detail": "29 awaiting review, 4 overdue",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "message_board",
+      "check_id": "board.readable",
+      "title": "Message board readable",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 message(s)",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "message_board",
+      "check_id": "board.requests_answered",
+      "title": "No request open longer than 7 days",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 stale: [] - run run_citysignal_agent_requests.py",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "message_board",
+      "check_id": "board.replies_linked",
+      "title": "Every reply links to a request about the same case",
+      "status": "pass",
+      "severity": "info",
+      "detail": "[]",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "message_board",
+      "check_id": "board.no_failed_requests",
+      "title": "No request failed",
+      "status": "pass",
+      "severity": "info",
+      "detail": "[]",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "message_board",
+      "check_id": "board.reply_outputs_exist",
+      "title": "Outputs named in replies exist",
+      "status": "pass",
+      "severity": "info",
+      "detail": "[]",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "lineage",
+      "check_id": "lineage.newest_forecast->Phase_4",
+      "title": "Phase 4 ran after the newest forecast",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "newest forecast 2026-11-03 16:33; Phase 4 2026-10-27 15:43 - Phase 4 does not include the newer newest forecast; rerun it",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "lineage",
+      "check_id": "lineage.newest_scan->Phase_4",
+      "title": "Phase 4 ran after the newest scan",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "newest scan 2026-10-28 21:31; Phase 4 2026-10-27 15:43 - Phase 4 does not include the newer newest scan; rerun it",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "lineage",
+      "check_id": "lineage.Phase_4->Phase_5",
+      "title": "Phase 5 ran after the Phase 4",
+      "status": "pass",
+      "severity": "info",
+      "detail": "Phase 4 2026-10-27 15:43; Phase 5 2026-10-27 16:02",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "lineage",
+      "check_id": "lineage.Phase_5->Phase_5b",
+      "title": "Phase 5b ran after the Phase 5",
+      "status": "pass",
+      "severity": "info",
+      "detail": "Phase 5 2026-10-27 16:02; Phase 5b 2026-11-01 19:01",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "lineage",
+      "check_id": "lineage.age.newest_forecast",
+      "title": "newest forecast is recent (<= 31 days)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "11 days old",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "lineage",
+      "check_id": "lineage.age.newest_scan",
+      "title": "newest scan is recent (<= 31 days)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "17 days old",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "lineage",
+      "check_id": "lineage.age.Phase_4",
+      "title": "Phase 4 is recent (<= 31 days)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "19 days old",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "lineage",
+      "check_id": "lineage.age.Phase_5",
+      "title": "Phase 5 is recent (<= 31 days)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "19 days old",
+      "evidence": {},
+      "case_key": null
+    },
+    {
+      "stage": "lineage",
+      "check_id": "lineage.age.Phase_5b",
+      "title": "Phase 5b is recent (<= 31 days)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "13 days old",
+      "evidence": {},
+      "case_key": null
+    }
+  ],
+  "posted_messages": [
+    "m_fcb4a031953a42bf",
+    "m_74cb719360904ed5",
+    "m_f66371bd376d4588",
+    "m_be59cc191413440d"
+  ]
+}

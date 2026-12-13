@@ -1,0 +1,93 @@
+{
+  "experiment_id": "generated:6",
+  "model_name": "llm_generated",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-02-01T00:00:00",
+      "2026-05-01T00:00:00"
+    ],
+    "models": {
+      "naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 18841.5,
+            "std": 8736.833333333332
+          },
+          "rmse": {
+            "mean": 20631.996409578882,
+            "std": 9667.40470111416
+          },
+          "smape": {
+            "mean": 17.444123873068648,
+            "std": 5.603341152881192
+          },
+          "relative_errors": [
+            0.1558,
+            0.1613,
+            0.4962,
+            0.0698,
+            0.1013,
+            0.2117
+          ]
+        },
+        "error": null
+      },
+      "seasonal_naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 17198.5,
+            "std": 4532.166666666667
+          },
+          "rmse": {
+            "mean": 17677.862863400198,
+            "std": 4822.99876454641
+          },
+          "smape": {
+            "mean": 19.324029033601377,
+            "std": 2.399779926581763
+          },
+          "relative_errors": [
+            -0.2228,
+            -0.2155,
+            -0.1478,
+            -0.1349,
+            -0.1897,
+            -0.1425
+          ]
+        },
+        "error": null
+      },
+      "llm_generated": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 21685.50923199023,
+            "std": 6668.610120879112
+          },
+          "rmse": {
+            "mean": 22011.145219092807,
+            "std": 6877.743586765127
+          },
+          "smape": {
+            "mean": 21.982498387720423,
+            "std": 7.832711659056795
+          },
+          "relative_errors": [
+            -0.1457,
+            -0.129,
+            0.1384,
+            0.2646,
+            0.3213,
+            0.4752
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "source": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_v5 - Copy\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\generated\\2026-11-02_221542_agent_service_requests_77c345\\attempt_06_generated-2026-10-28_214449_agent_servic.py"
+}

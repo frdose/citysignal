@@ -1,0 +1,211 @@
+{
+  "manager_request": "Forecast service_requests for the next 3 MS periods.",
+  "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+  "schema_columns": [
+    "year",
+    "month",
+    "year_month",
+    "agency",
+    "complaint_type",
+    "borough_analysis",
+    "service_requests",
+    "closed_status_requests",
+    "requests_with_closed_date",
+    "valid_resolution_time_requests",
+    "closure_rate_pct",
+    "closed_date_rate_pct",
+    "avg_resolution_hours"
+  ],
+  "date_column": "year_month",
+  "target_column": "service_requests",
+  "filters": {},
+  "aggregation": "sum",
+  "data_profile": {
+    "observations": 32,
+    "start": "2024-01-01T00:00:00",
+    "end": "2026-08-01T00:00:00",
+    "frequency": "MS",
+    "minimum": 55708.0,
+    "maximum": 136665.0,
+    "mean": 85109.875,
+    "recent_observations": [
+      {
+        "timestamp": "2024-01-01T00:00:00",
+        "value": 101437.0
+      },
+      {
+        "timestamp": "2024-02-01T00:00:00",
+        "value": 77919.0
+      },
+      {
+        "timestamp": "2024-03-01T00:00:00",
+        "value": 80600.0
+      },
+      {
+        "timestamp": "2024-04-01T00:00:00",
+        "value": 72060.0
+      },
+      {
+        "timestamp": "2024-05-01T00:00:00",
+        "value": 65887.0
+      },
+      {
+        "timestamp": "2024-06-01T00:00:00",
+        "value": 65300.0
+      },
+      {
+        "timestamp": "2024-07-01T00:00:00",
+        "value": 56821.0
+      },
+      {
+        "timestamp": "2024-08-01T00:00:00",
+        "value": 55708.0
+      },
+      {
+        "timestamp": "2024-09-01T00:00:00",
+        "value": 59107.0
+      },
+      {
+        "timestamp": "2024-10-01T00:00:00",
+        "value": 71805.0
+      },
+      {
+        "timestamp": "2024-11-01T00:00:00",
+        "value": 86779.0
+      },
+      {
+        "timestamp": "2024-12-01T00:00:00",
+        "value": 112870.0
+      },
+      {
+        "timestamp": "2025-01-01T00:00:00",
+        "value": 119850.0
+      },
+      {
+        "timestamp": "2025-02-01T00:00:00",
+        "value": 91899.0
+      },
+      {
+        "timestamp": "2025-03-01T00:00:00",
+        "value": 92323.0
+      },
+      {
+        "timestamp": "2025-04-01T00:00:00",
+        "value": 77846.0
+      },
+      {
+        "timestamp": "2025-05-01T00:00:00",
+        "value": 73865.0
+      },
+      {
+        "timestamp": "2025-06-01T00:00:00",
+        "value": 67207.0
+      },
+      {
+        "timestamp": "2025-07-01T00:00:00",
+        "value": 64641.0
+      },
+      {
+        "timestamp": "2025-08-01T00:00:00",
+        "value": 63506.0
+      },
+      {
+        "timestamp": "2025-09-01T00:00:00",
+        "value": 69470.0
+      },
+      {
+        "timestamp": "2025-10-01T00:00:00",
+        "value": 94622.0
+      },
+      {
+        "timestamp": "2025-11-01T00:00:00",
+        "value": 103366.0
+      },
+      {
+        "timestamp": "2025-12-01T00:00:00",
+        "value": 118004.0
+      },
+      {
+        "timestamp": "2026-01-01T00:00:00",
+        "value": 136665.0
+      },
+      {
+        "timestamp": "2026-02-01T00:00:00",
+        "value": 118240.0
+      },
+      {
+        "timestamp": "2026-03-01T00:00:00",
+        "value": 117678.0
+      },
+      {
+        "timestamp": "2026-04-01T00:00:00",
+        "value": 91342.0
+      },
+      {
+        "timestamp": "2026-05-01T00:00:00",
+        "value": 85384.0
+      },
+      {
+        "timestamp": "2026-06-01T00:00:00",
+        "value": 82943.0
+      },
+      {
+        "timestamp": "2026-07-01T00:00:00",
+        "value": 75385.0
+      },
+      {
+        "timestamp": "2026-08-01T00:00:00",
+        "value": 72987.0
+      }
+    ]
+  },
+  "validation": {
+    "forecast_horizon": 3,
+    "final_test_horizon": 3,
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-03-01T00:00:00",
+      "2026-06-01T00:00:00"
+    ]
+  },
+  "available_existing_candidates": [
+    "generated:2026-10-28_214449_agent_service_requests_DOT_556420:attempt_01_custom_trend_model.py",
+    "generated:2026-10-28_214449_agent_service_requests_DOT_556420:attempt_02_custom_trend_model_ridge.py",
+    "generated:2026-10-28_214449_agent_service_requests_DOT_556420:attempt_03_custom_trend_model_lasso.py",
+    "generated:2026-10-28_214449_agent_service_requests_DOT_556420:attempt_04_custom_trend_model_elasticnet.py",
+    "generated:2026-10-28_214449_agent_service_requests_DOT_556420:attempt_05_custom_trend_model_ridge_tuned.py",
+    "generated:2026-10-28_214449_agent_service_requests_DOT_556420:attempt_06_custom_trend_model_lasso_tuned.py",
+    "generated:2026-11-02_221542_agent_service_requests_77c345:attempt_01_generated-2026-10-28_214449_agent_servic.py",
+    "generated:2026-11-02_221542_agent_service_requests_77c345:attempt_02_generated-2026-10-28_214449_agent_servic.py",
+    "generated:2026-11-02_221542_agent_service_requests_77c345:attempt_03_generated-2026-10-28_214449_agent_servic.py",
+    "generated:2026-11-02_221542_agent_service_requests_77c345:attempt_04_generated-2026-10-28_214449_agent_servic.py",
+    "generated:2026-11-02_221542_agent_service_requests_77c345:attempt_05_generated-2026-10-28_214449_agent_servic.py",
+    "generated:2026-11-02_221542_agent_service_requests_77c345:attempt_06_generated-2026-10-28_214449_agent_servic.py",
+    "generated:2026-11-03_194220_agent_service_requests_1ed163:attempt_01_seasonal_ratio_trend.py",
+    "generated:2026-11-03_194220_agent_service_requests_1ed163:attempt_02_seasonal_ratio_trend_lasso.py",
+    "generated:2026-11-03_194220_agent_service_requests_1ed163:attempt_03_seasonal_ratio_trend_elasticnet.py",
+    "generated:2026-11-03_194220_agent_service_requests_1ed163:attempt_04_seasonal_ratio_trend_ridge_tuned.py",
+    "generated:2026-11-03_194220_agent_service_requests_1ed163:attempt_05_seasonal_ratio_trend_lasso_tuned.py",
+    "generated:2026-11-03_194220_agent_service_requests_1ed163:attempt_06_seasonal_ratio_trend_elasticnet_tuned.py",
+    "generated:2026-11-26_114642_agent_service_requests_c7fcf2:attempt_01_seasonal_ratio_trend_lasso.py",
+    "generated:2026-11-26_114642_agent_service_requests_c7fcf2:attempt_02_seasonal_ratio_trend_elasticnet.py",
+    "generated:2026-11-26_114642_agent_service_requests_c7fcf2:attempt_03_seasonal_ratio_trend_ridge.py",
+    "generated:2026-11-26_114642_agent_service_requests_c7fcf2:attempt_04_seasonal_ratio_trend_ridge.py",
+    "generated:2026-11-26_114642_agent_service_requests_c7fcf2:attempt_05_seasonal_ratio_trend_lasso.py",
+    "generated:2026-11-26_114642_agent_service_requests_c7fcf2:attempt_06_seasonal_ratio_trend_elasticnet.py",
+    "generated:2026-11-27_092458_agent_service_requests_8530d2:attempt_01_seasonal_ratio_trend_lasso.py",
+    "generated:2026-11-27_092458_agent_service_requests_8530d2:attempt_02_seasonal_ratio_trend_elasticnet.py",
+    "generated:2026-11-27_092458_agent_service_requests_8530d2:attempt_03_seasonal_ratio_trend_ridge.py",
+    "generated:2026-11-27_092458_agent_service_requests_8530d2:attempt_04_seasonal_ratio_trend_ridge.py",
+    "generated:2026-11-27_092458_agent_service_requests_8530d2:attempt_05_seasonal_ratio_trend_lasso.py",
+    "generated:2026-11-27_092458_agent_service_requests_8530d2:attempt_06_seasonal_ratio_trend_elasticnet.py",
+    "generated:2026-11-27_135331_agent_service_requests_DPR_e95df4:attempt_01_seasonal_ratio_trend.py",
+    "generated:2026-11-27_135331_agent_service_requests_DPR_e95df4:attempt_02_seasonal_ratio_trend_lasso.py",
+    "generated:2026-11-27_135331_agent_service_requests_DPR_e95df4:attempt_03_seasonal_ratio_trend_elasticnet.py",
+    "generated:2026-11-27_135331_agent_service_requests_DPR_e95df4:attempt_04_seasonal_ratio_trend_ridge_tuned.py"
+  ],
+  "active_model": {
+    "version_id": "2026-11-03_203348_llm-generated_service_requests_8c4d02",
+    "model_name": "llm_generated"
+  }
+}

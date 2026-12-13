@@ -1,0 +1,33 @@
+﻿Archived 2026-10-28T21:39:04 from ml_outputs: Gemini-generated (gemini-3.8-flash, Oct 17) outputs, and the Oct 23 DOT model/registry/runs whose active model was Gemini-written code (from run 265a351c...) selected by qwen3:8b.
+Paths are relative to ml_outputs; move them back to restore.
+
+artifacts\forecast_registry.sqlite3
+artifacts\registries\fc3168ca6ddacd7123eff879cce181e76dda4ab39f39a8b3f9620126923d5d70
+artifacts\models\72f314019edc43e68567163e469cfb7f
+artifacts\models\31d4d47d84774b7383da400add02b60a
+artifacts\models\2026-10-23_214038_llm-generated_service_requests_DOT_717abb
+artifacts\runs\3afb753f257643d6a4fced844de8afb6
+artifacts\runs\3f91ddcb6b314d0ab7cb0743f6eb544c
+artifacts\runs\ad2302b51f85424196cc59cf7903f2d7
+artifacts\runs\2026-10-23_212612_agent_service_requests_DOT_d648a1
+artifacts\runs\2026-10-23_214051_forecast-only_service_requests_DOT_b2cf21
+experiments\2026-10-23_212612_agent_service_requests_DOT_d648a1
+experiments\03166f77f67545d4a146a1a36046bd35
+experiments\1acca98eccdb4e519ab98eba89ffdf83
+experiments\265a351c74534880aff5bb2c6ae7ee83
+experiments\27c872b2abd64d0cbc502b721de51f00
+experiments\2952c2336e1f4c70ab346ce2fa2a37ff
+experiments\344eb8b1435d4b5395f0d7394e4ae269
+experiments\3cfacafd22a24abd89c6d46489084c5e
+experiments\3f91ddcb6b314d0ab7cb0743f6eb544c
+experiments\5786abe44e044a51a2924cbaa417a26a
+experiments\649b00c750ed4a8a8f28ccf48787441b
+experiments\69810e2e12b04f499442830267aca468
+experiments\71487433e5b64bf190bcc50c8d944f1d
+experiments\8ec0da7dce4540e8b892108c507dcd64
+experiments\b7912fe557d64370904c5ed7f442cbe9
+experiments\be77916bc68044e5850d9a3b55da2598
+experiments\d28bdc4fed584fc9a99e2482e2fe289f
+experiments\d8c7e22f89554a5aafc746ea0ba9214a
+experiments\e18b362d044d44c4bbf5acce746a28ed
+experiments\ef0d8d0ef6cf45c58df75da8fdaa69f9

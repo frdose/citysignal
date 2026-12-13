@@ -1,0 +1,812 @@
+{
+ "note": "Editorial trivia bank. 'a' is the index of the correct option. 'tags' choose topics and occasions; questions tagged with today's occasion are mixed in first.",
+ "questions": [
+  {
+   "q": "When did the first New York City subway line open?",
+   "o": [
+    "1868",
+    "1904",
+    "1921",
+    "1932"
+   ],
+   "a": 1,
+   "x": "The first IRT subway line opened on 27 October 1904, running from City Hall to 145th Street.",
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "q": "In which year were the five boroughs consolidated into Greater New York?",
+   "o": [
+    "1776",
+    "1825",
+    "1898",
+    "1929"
+   ],
+   "a": 2,
+   "x": "Manhattan, Brooklyn, Queens, the Bronx and Staten Island became one city on 1 January 1898.",
+   "tags": [
+    "history",
+    "neighborhoods"
+   ]
+  },
+  {
+   "q": "Which borough is the only one mostly on the North American mainland?",
+   "o": [
+    "Queens",
+    "The Bronx",
+    "Brooklyn",
+    "Staten Island"
+   ],
+   "a": 1,
+   "x": "The Bronx is the only borough mainly on the mainland; the others are on islands (Brooklyn and Queens share Long Island).",
+   "tags": [
+    "neighborhoods"
+   ]
+  },
+  {
+   "q": "Which country gave the Statue of Liberty to the United States?",
+   "o": [
+    "Britain",
+    "Italy",
+    "France",
+    "Spain"
+   ],
+   "a": 2,
+   "x": "Liberty Enlightening the World was a gift from France, designed by Frédéric Auguste Bartholdi and dedicated in 1886.",
+   "tags": [
+    "landmarks",
+    "history"
+   ]
+  },
+  {
+   "q": "Which engineer designed the Statue of Liberty's internal iron framework?",
+   "o": [
+    "Gustave Eiffel",
+    "John Roebling",
+    "Isambard Brunel",
+    "Frederick Olmsted"
+   ],
+   "a": 0,
+   "x": "Gustave Eiffel, later famous for his Paris tower, engineered the statue's skeleton.",
+   "tags": [
+    "landmarks"
+   ]
+  },
+  {
+   "q": "Who designed Central Park?",
+   "o": [
+    "Robert Moses",
+    "Olmsted and Vaux",
+    "Stanford White",
+    "Daniel Burnham"
+   ],
+   "a": 1,
+   "x": "Frederick Law Olmsted and Calvert Vaux won the 1858 design competition with their 'Greensward Plan'.",
+   "tags": [
+    "landmarks",
+    "history"
+   ]
+  },
+  {
+   "q": "The High Line park was built on top of what?",
+   "o": [
+    "An old aqueduct",
+    "A former elevated freight railway",
+    "A closed highway",
+    "A subway viaduct"
+   ],
+   "a": 1,
+   "x": "The High Line reuses an elevated freight rail line on Manhattan's West Side; its first section opened in 2009.",
+   "tags": [
+    "landmarks"
+   ]
+  },
+  {
+   "q": "Which bridge opened in 1883 and was then the longest suspension bridge in the world?",
+   "o": [
+    "Manhattan Bridge",
+    "Williamsburg Bridge",
+    "Brooklyn Bridge",
+    "George Washington Bridge"
+   ],
+   "a": 2,
+   "x": "The Brooklyn Bridge opened on 24 May 1883 with a main span of 1,595.5 feet.",
+   "tags": [
+    "landmarks",
+    "history"
+   ]
+  },
+  {
+   "q": "Which building, completed in 1931, held the title of world's tallest for nearly 40 years?",
+   "o": [
+    "Chrysler Building",
+    "Woolworth Building",
+    "Empire State Building",
+    "30 Rockefeller Plaza"
+   ],
+   "a": 2,
+   "x": "The Empire State Building opened in 1931 and remained the world's tallest until the World Trade Center's North Tower in 1970.",
+   "tags": [
+    "landmarks",
+    "history"
+   ]
+  },
+  {
+   "q": "New York was the first capital of the United States. Where was George Washington inaugurated in 1789?",
+   "o": [
+    "Federal Hall",
+    "City Hall",
+    "Fraunces Tavern",
+    "Trinity Church"
+   ],
+   "a": 0,
+   "x": "Washington took the oath of office on the balcony of Federal Hall on Wall Street on 30 April 1789.",
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "q": "How much does a ride on the Staten Island Ferry cost?",
+   "o": [
+    "$1",
+    "$2.90",
+    "It's free",
+    "$5"
+   ],
+   "a": 2,
+   "x": "The Staten Island Ferry has been free since 1997.",
+   "tags": [
+    "landmarks",
+    "neighborhoods"
+   ]
+  },
+  {
+   "q": "Grand Central Terminal's current building opened in which year?",
+   "o": [
+    "1871",
+    "1913",
+    "1939",
+    "1964"
+   ],
+   "a": 1,
+   "x": "The Beaux-Arts terminal opened in February 1913. Look for the whispering gallery near the Oyster Bar.",
+   "tags": [
+    "landmarks",
+    "history"
+   ]
+  },
+  {
+   "q": "Which Coney Island roller coaster has been running since 1927?",
+   "o": [
+    "The Thunderbolt",
+    "The Cyclone",
+    "The Tornado",
+    "The Wonder Wheel"
+   ],
+   "a": 1,
+   "x": "The wooden Cyclone opened in 1927 and is a designated city landmark. (The Wonder Wheel is a Ferris wheel from 1920.)",
+   "tags": [
+    "landmarks",
+    "summer"
+   ]
+  },
+  {
+   "q": "Lombardi's in Little Italy is often called America's first licensed pizzeria. When did it get its license?",
+   "o": [
+    "1885",
+    "1905",
+    "1925",
+    "1945"
+   ],
+   "a": 1,
+   "x": "Gennaro Lombardi's grocery got its license to sell pizza in 1905, according to the restaurant's own history.",
+   "tags": [
+    "food",
+    "pizza"
+   ]
+  },
+  {
+   "q": "What is a classic New York 'slice' traditionally folded for?",
+   "o": [
+    "To keep it warm",
+    "To eat it on the go without the tip flopping",
+    "To share it",
+    "Tradition from Naples"
+   ],
+   "a": 1,
+   "x": "A thin, wide New York slice is folded lengthwise so it stays rigid while you walk and eat.",
+   "tags": [
+    "food",
+    "pizza"
+   ]
+  },
+  {
+   "q": "Before baking, a traditional New York bagel is...",
+   "o": [
+    "Fried",
+    "Steamed",
+    "Boiled",
+    "Frozen"
+   ],
+   "a": 2,
+   "x": "Boiling the dough briefly before baking gives the bagel its shiny, chewy crust.",
+   "tags": [
+    "food"
+   ]
+  },
+  {
+   "q": "Which Lower East Side deli, open since 1888, is famous for pastrami and a scene in When Harry Met Sally?",
+   "o": [
+    "Carnegie Deli",
+    "Katz's Delicatessen",
+    "Russ & Daughters",
+    "2nd Ave Deli"
+   ],
+   "a": 1,
+   "x": "Katz's on Houston Street hosted the film's famous 1989 lunch scene; a sign marks the table.",
+   "tags": [
+    "food",
+    "movies"
+   ]
+  },
+  {
+   "q": "The blue-and-white paper cup that says 'We Are Happy To Serve You' is called...",
+   "o": [
+    "The Parthenon",
+    "The Anthora",
+    "The Athena",
+    "The Acropolis"
+   ],
+   "a": 1,
+   "x": "Leslie Buck designed the Greek-themed Anthora coffee cup in 1963 for New York's diners and coffee carts.",
+   "tags": [
+    "food",
+    "coffee"
+   ]
+  },
+  {
+   "q": "In Ghostbusters (1984), the team's firehouse headquarters is in which neighborhood?",
+   "o": [
+    "Tribeca",
+    "SoHo",
+    "Chelsea",
+    "Harlem"
+   ],
+   "a": 0,
+   "x": "Hook & Ladder Company 8 on North Moore Street in Tribeca played the Ghostbusters' HQ.",
+   "tags": [
+    "movies",
+    "halloween"
+   ]
+  },
+  {
+   "q": "Which film ends with a meeting on the Empire State Building's observation deck on Valentine's Day?",
+   "o": [
+    "An Affair to Remember",
+    "Sleepless in Seattle",
+    "You've Got Mail",
+    "Serendipity"
+   ],
+   "a": 1,
+   "x": "Sleepless in Seattle (1993) ends at the top of the Empire State Building on Valentine's Day.",
+   "tags": [
+    "movies",
+    "valentine"
+   ]
+  },
+  {
+   "q": "In which film does Kevin McCallister stay at the Plaza Hotel?",
+   "o": [
+    "Elf",
+    "Home Alone 2: Lost in New York",
+    "Big",
+    "Miracle on 34th Street"
+   ],
+   "a": 1,
+   "x": "Home Alone 2 (1992) sends Kevin to the Plaza, and to the Rockefeller Center Christmas tree.",
+   "tags": [
+    "movies",
+    "christmas"
+   ]
+  },
+  {
+   "q": "Miracle on 34th Street is centered on which department store?",
+   "o": [
+    "Bloomingdale's",
+    "Macy's",
+    "Saks",
+    "Gimbels"
+   ],
+   "a": 1,
+   "x": "The 1947 film begins at Macy's Thanksgiving Day Parade and follows the store's Santa.",
+   "tags": [
+    "movies",
+    "christmas",
+    "thanksgiving"
+   ]
+  },
+  {
+   "q": "Saturday Night Fever (1977) is set in which Brooklyn neighborhood?",
+   "o": [
+    "Williamsburg",
+    "Bay Ridge",
+    "Park Slope",
+    "Coney Island"
+   ],
+   "a": 1,
+   "x": "Tony Manero lives and dances in Bay Ridge, under the Verrazzano-Narrows Bridge.",
+   "tags": [
+    "movies",
+    "music",
+    "neighborhoods"
+   ]
+  },
+  {
+   "q": "Spike Lee's Do the Right Thing (1989) was filmed on one block in which neighborhood?",
+   "o": [
+    "Harlem",
+    "Bedford-Stuyvesant",
+    "Crown Heights",
+    "the South Bronx"
+   ],
+   "a": 1,
+   "x": "It was filmed on Stuyvesant Avenue between Quincy Street and Lexington Avenue in Bed-Stuy.",
+   "tags": [
+    "movies",
+    "neighborhoods"
+   ]
+  },
+  {
+   "q": "Which giant ape climbed the Empire State Building in 1933?",
+   "o": [
+    "Mighty Joe Young",
+    "King Kong",
+    "Godzilla",
+    "Konga"
+   ],
+   "a": 1,
+   "x": "King Kong (1933) made the brand-new Empire State Building a movie icon.",
+   "tags": [
+    "movies",
+    "landmarks"
+   ]
+  },
+  {
+   "q": "When did New York City launch its 311 service?",
+   "o": [
+    "1995",
+    "2003",
+    "2010",
+    "2015"
+   ],
+   "a": 1,
+   "x": "NYC 311 launched in March 2003 as a single number for non-emergency city services.",
+   "tags": [
+    "311",
+    "history"
+   ]
+  },
+  {
+   "q": "Which agency handles 311 Heat/Hot Water complaints?",
+   "o": [
+    "DOT",
+    "HPD",
+    "DSNY",
+    "NYC Parks"
+   ],
+   "a": 1,
+   "x": "Housing Preservation and Development (HPD) inspects heat and hot water complaints in residential buildings.",
+   "tags": [
+    "311",
+    "winter"
+   ]
+  },
+  {
+   "q": "In New York City, 'heat season' (when landlords must provide heat) runs from...",
+   "o": [
+    "1 September to 1 May",
+    "1 October to 31 May",
+    "1 November to 31 March",
+    "1 December to 28 February"
+   ],
+   "a": 1,
+   "x": "Heat season runs from 1 October to 31 May, with minimum indoor temperatures set by law.",
+   "tags": [
+    "311",
+    "winter",
+    "autumn"
+   ]
+  },
+  {
+   "q": "Which 311 service in CitySignal's data is handled by the Department of Sanitation?",
+   "o": [
+    "Street Condition",
+    "Missed Collection",
+    "Damaged Tree",
+    "Illegal Parking"
+   ],
+   "a": 1,
+   "x": "DSNY handles missed garbage and recycling collection.",
+   "tags": [
+    "311"
+   ]
+  },
+  {
+   "q": "311 requests about potholes fall under which category in CitySignal's data?",
+   "o": [
+    "Street Condition",
+    "Damaged Tree",
+    "Missed Collection",
+    "Illegal Parking"
+   ],
+   "a": 0,
+   "x": "Potholes, cave-ins and other road problems are Street Condition requests, handled by DOT.",
+   "tags": [
+    "311"
+   ]
+  },
+  {
+   "q": "In what year did the Times Square ball drop first take place?",
+   "o": [
+    "1907",
+    "1925",
+    "1945",
+    "1972"
+   ],
+   "a": 0,
+   "x": "The first ball was lowered from One Times Square to welcome 1908, on New Year's Eve 1907.",
+   "tags": [
+    "newyear",
+    "history"
+   ]
+  },
+  {
+   "q": "Macy's Thanksgiving Day Parade began in which year?",
+   "o": [
+    "1910",
+    "1924",
+    "1936",
+    "1950"
+   ],
+   "a": 1,
+   "x": "The first parade marched in 1924; giant balloons arrived in 1927.",
+   "tags": [
+    "thanksgiving",
+    "history"
+   ]
+  },
+  {
+   "q": "The first New York City Marathon in 1970 was run entirely...",
+   "o": [
+    "Across all five boroughs",
+    "Inside Central Park",
+    "Along the Hudson",
+    "On Coney Island's boardwalk"
+   ],
+   "a": 1,
+   "x": "In 1970, 127 runners did loops of Central Park. The five-borough course began in 1976.",
+   "tags": [
+    "marathon",
+    "history"
+   ]
+  },
+  {
+   "q": "The NYC Marathon starts in which borough?",
+   "o": [
+    "Manhattan",
+    "Brooklyn",
+    "Staten Island",
+    "Queens"
+   ],
+   "a": 2,
+   "x": "Runners start on Staten Island and cross the Verrazzano-Narrows Bridge into Brooklyn.",
+   "tags": [
+    "marathon",
+    "neighborhoods"
+   ]
+  },
+  {
+   "q": "The Village Halloween Parade marches up which avenue?",
+   "o": [
+    "Fifth Avenue",
+    "Sixth Avenue",
+    "Broadway",
+    "Park Avenue"
+   ],
+   "a": 1,
+   "x": "The parade, which began in 1974, marches up Sixth Avenue in Greenwich Village.",
+   "tags": [
+    "halloween",
+    "culture"
+   ]
+  },
+  {
+   "q": "The Rockefeller Center Christmas tree tradition began with construction workers in which year?",
+   "o": [
+    "1912",
+    "1931",
+    "1950",
+    "1966"
+   ],
+   "a": 1,
+   "x": "Workers put up a small tree on the building site in 1931; the official tree lighting began in 1933.",
+   "tags": [
+    "christmas",
+    "history"
+   ]
+  },
+  {
+   "q": "On the first Earth Day in 1970, which New York avenue was closed to traffic?",
+   "o": [
+    "Park Avenue",
+    "Fifth Avenue",
+    "Broadway",
+    "Lexington Avenue"
+   ],
+   "a": 1,
+   "x": "Mayor John Lindsay closed Fifth Avenue so crowds could celebrate the first Earth Day.",
+   "tags": [
+    "earth",
+    "environment",
+    "history"
+   ]
+  },
+  {
+   "q": "Roughly how big is Central Park?",
+   "o": [
+    "84 acres",
+    "843 acres",
+    "2,700 acres",
+    "8,400 acres"
+   ],
+   "a": 1,
+   "x": "Central Park covers about 843 acres, about 6% of Manhattan.",
+   "tags": [
+    "landmarks",
+    "earth"
+   ]
+  },
+  {
+   "q": "Which borough has the most parkland, including the city's largest park?",
+   "o": [
+    "Staten Island",
+    "The Bronx",
+    "Queens",
+    "Brooklyn"
+   ],
+   "a": 1,
+   "x": "Pelham Bay Park in the Bronx is about three times the size of Central Park.",
+   "tags": [
+    "neighborhoods",
+    "earth"
+   ]
+  },
+  {
+   "q": "Which musical theater district gets its name from a single street?",
+   "o": [
+    "Off-Broadway",
+    "Broadway",
+    "The Bowery",
+    "Tin Pan Alley"
+   ],
+   "a": 1,
+   "x": "'Broadway' refers to the large theaters around Times Square, most of them on side streets off Broadway.",
+   "tags": [
+    "music",
+    "culture"
+   ]
+  },
+  {
+   "q": "Which Harlem theater is famous for its Amateur Night?",
+   "o": [
+    "The Cotton Club",
+    "The Apollo",
+    "Radio City",
+    "The Savoy"
+   ],
+   "a": 1,
+   "x": "The Apollo Theater's Amateur Night has launched careers since the 1930s.",
+   "tags": [
+    "music",
+    "culture",
+    "neighborhoods"
+   ]
+  },
+  {
+   "q": "Which New York library is guarded by two marble lions named Patience and Fortitude?",
+   "o": [
+    "Brooklyn Public Library",
+    "New York Public Library on Fifth Avenue",
+    "The Morgan Library",
+    "Queens Library"
+   ],
+   "a": 1,
+   "x": "Mayor Fiorello La Guardia named them in the 1930s for the qualities New Yorkers needed during the Depression.",
+   "tags": [
+    "book",
+    "landmarks"
+   ]
+  },
+  {
+   "q": "Which children's book character lives at the Plaza Hotel?",
+   "o": [
+    "Madeline",
+    "Eloise",
+    "Stuart Little",
+    "Harriet the Spy"
+   ],
+   "a": 1,
+   "x": "Kay Thompson's Eloise (1955) is a six-year-old who lives on the 'tippy-top floor' of the Plaza.",
+   "tags": [
+    "book"
+   ]
+  },
+  {
+   "q": "Which famous sled dog has a bronze statue in Central Park?",
+   "o": [
+    "Togo",
+    "Balto",
+    "Lassie",
+    "Buck"
+   ],
+   "a": 1,
+   "x": "Balto's statue near East 67th Street was unveiled in 1925, the year of the diphtheria serum run to Nome, Alaska.",
+   "tags": [
+    "pet",
+    "landmarks"
+   ]
+  },
+  {
+   "q": "A New York 'black and white' cookie has a texture closest to...",
+   "o": [
+    "Shortbread",
+    "A soft cake",
+    "A macaron",
+    "A wafer"
+   ],
+   "a": 1,
+   "x": "It is a soft, cake-like cookie iced half vanilla, half chocolate.",
+   "tags": [
+    "food"
+   ]
+  },
+  {
+   "q": "Cherry blossoms famously bloom each spring at which Brooklyn garden?",
+   "o": [
+    "Green-Wood Cemetery",
+    "Brooklyn Botanic Garden",
+    "Prospect Park Zoo",
+    "Fort Greene Park"
+   ],
+   "a": 1,
+   "x": "Brooklyn Botanic Garden's cherry walk and esplanade are among the city's best spring sights.",
+   "tags": [
+    "spring"
+   ]
+  },
+  {
+   "q": "How did New York's Fifth Avenue Easter Parade begin?",
+   "o": [
+    "Churchgoers showing off spring outfits in the 1870s",
+    "A Macy's promotion in 1950",
+    "A victory parade after World War II",
+    "A Dutch festival from 1626"
+   ],
+   "a": 0,
+   "x": "It grew from well-dressed churchgoers strolling Fifth Avenue after Easter services in the 1870s. Today it is famous for creative bonnets.",
+   "tags": [
+    "easter",
+    "spring",
+    "history"
+   ]
+  },
+  {
+   "q": "Which Brooklyn seaside spot is home to the Wonder Wheel and Nathan's hot dog contest?",
+   "o": [
+    "Rockaway",
+    "Coney Island",
+    "Brighton Beach",
+    "Manhattan Beach"
+   ],
+   "a": 1,
+   "x": "Coney Island hosts the Wonder Wheel (1920) and the Nathan's Famous hot dog eating contest every 4 July.",
+   "tags": [
+    "summer",
+    "food",
+    "landmarks"
+   ]
+  },
+  {
+   "q": "Which museum on Fifth Avenue is shaped like an inverted spiral?",
+   "o": [
+    "The Met",
+    "The Guggenheim",
+    "The Frick",
+    "The Whitney"
+   ],
+   "a": 1,
+   "x": "Frank Lloyd Wright's Solomon R. Guggenheim Museum opened in 1959.",
+   "tags": [
+    "landmarks",
+    "culture"
+   ]
+  },
+  {
+   "q": "Roughly how many languages are thought to be spoken in New York City?",
+   "o": [
+    "About 50",
+    "About 200",
+    "Hundreds - estimates go above 600",
+    "About 1,000"
+   ],
+   "a": 2,
+   "x": "Researchers such as the Endangered Language Alliance estimate that well over 600 languages are spoken in the city.",
+   "tags": [
+    "culture",
+    "neighborhoods"
+   ]
+  },
+  {
+   "q": "Brooklyn's Shirley Chisholm made history in 1968 as the first Black woman to...",
+   "o": [
+    "Be elected to the US Congress",
+    "Become a federal judge",
+    "Lead a city agency",
+    "Win a Pulitzer Prize"
+   ],
+   "a": 0,
+   "x": "Chisholm won a House seat in 1968, and in 1972 she ran for the Democratic presidential nomination.",
+   "tags": [
+    "women",
+    "history"
+   ]
+  },
+  {
+   "q": "Which New York concert hall did Andrew Carnegie build in 1891?",
+   "o": [
+    "Radio City Music Hall",
+    "Carnegie Hall",
+    "Lincoln Center",
+    "The Town Hall"
+   ],
+   "a": 1,
+   "x": "Carnegie Hall opened in 1891, with Tchaikovsky conducting on opening night.",
+   "tags": [
+    "music",
+    "landmarks"
+   ]
+  },
+  {
+   "q": "Which halal-cart dish became a New York street-food classic?",
+   "o": [
+    "Chicken over rice with white sauce",
+    "Fish tacos",
+    "Pad thai",
+    "Pierogi"
+   ],
+   "a": 0,
+   "x": "Chicken (or lamb) over rice with white and red sauce spread from Midtown food carts across the city.",
+   "tags": [
+    "food",
+    "uae"
+   ]
+  },
+  {
+   "q": "What does the Unisphere in Flushing Meadows Corona Park represent?",
+   "o": [
+    "The moon",
+    "The Earth",
+    "The sun",
+    "An atom"
+   ],
+   "a": 1,
+   "x": "The 12-story stainless-steel globe was built for the 1964 World's Fair.",
+   "tags": [
+    "landmarks",
+    "earth",
+    "neighborhoods"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# Phase 5b Human Approval app (Streamlit). The Action Agent and tracker use only the Python standard library.
+streamlit>=1.39,<2.0
+# Time-zone database for Dubai / New York display on Windows (Linux and macOS ship it). Optional: built-in rules are used without it.
+tzdata>=2024.1; sys_platform == "win32"
+# Executive Intelligence Report (PDF). Only needed for the Executive report page / python -m intelligence.report_pdf.
+reportlab>=4.0

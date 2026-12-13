@@ -1,0 +1,22 @@
+# Gmail settings and OAuth credentials must never be committed.
+gmail.env
+client_secret*.json
+*gmail_token*.json
+# Automatic database backups made before schema upgrades.
+*.backup-before-*
+
+# Virtual environments and Python caches.
+.venv*/
+__pycache__/
+*.pyc
+
+# Logs.
+logs/
+
+# Local databases (may contain reviewer emails and sign-in records).
+*.db
+*.db-shm
+*.db-wal
+
+# Local environment files (API tokens).
+.env

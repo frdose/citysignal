@@ -1,0 +1,10 @@
+Forecast summary: Service Requests (agency: HPD)
+Coverage: Jan 2024 to Nov 2026; 35 observations.
+Selected model: llm_generated.
+Selection basis: lowest average validation error (MAE) among the candidates tested on 2 validation window(s). This makes it the best of the tested candidates, not proof that it is the best possible model; see run_citysignal_model_study.py for tuning and sensitivity results.
+Recent trend: the latest three-period average increased 510.6% versus the prior three periods.
+Recent holdout accuracy: average absolute error 8,064.05 service requests per period (24.3% sMAPE).
+Rolling-validation MAE across 2 windows: mean 597.88, variation (standard deviation) 61.32.
+Caution: Final-test error was substantially higher than rolling validation error; treat this forecast cautiously.
+Forecast by period: Dec 2026: 74,340.07 (plausible range 61,616.77 to 87,063.38); Jan 2027: 92,983.84 (plausible range 77,069.66 to 108,898.03); Feb 2027: 68,673.42 (plausible range 56,919.96 to 80,426.88).
+Ranges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.

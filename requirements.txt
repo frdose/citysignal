@@ -1,0 +1,4 @@
+# Complete dependency set for all CivicPulse stages.
+-r requirements-ingestion.txt
+-r requirements-cleaning.txt
+-r requirements-analysis.txt

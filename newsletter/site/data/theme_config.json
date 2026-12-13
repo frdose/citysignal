@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "manual_theme": null,
+ "auto_schedule": true,
+ "conflict_mode": "priority",
+ "day_choices": {},
+ "schedule": [],
+ "hijri_adjust": {
+  "all": 0
+ },
+ "occasion_overrides": {},
+ "disabled_occasions": [],
+ "effects": {
+  "animations": true,
+  "particles": true,
+  "characters": true,
+  "garland": true,
+  "assets": true,
+  "density": 1,
+  "types": {}
+ },
+ "theme_overrides": {},
+ "custom_themes": [],
+ "assets": [],
+ "nyc_uae_edition": "auto",
+ "published_at": null
+}

@@ -1,0 +1,250 @@
+{
+  "run_id": "2026-10-28_213110_trends-anomalies_trend-anomaly_15514a",
+  "output_directory": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a",
+  "metrics": [
+    "request_volume",
+    "resolution_time",
+    "resolution_satisfaction",
+    "customer_satisfaction"
+  ],
+  "analyses": [
+    "trend",
+    "anomaly"
+  ],
+  "findings": {
+    "trend": [
+      {
+        "metric": "request_volume",
+        "group_id": "borough_analysis=QUEENS",
+        "classification": "emerging_decrease",
+        "meaning": "The last two months below expectation; watch whether it continues.",
+        "measured": "Last three months vs same months last year: +13%, +9%, +5% (normal growth +26%); vs seasonal expectation: -10%, -14%, -17%. About 11,085 requests fewer than expected over three months.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_01_request_volume.png"
+      },
+      {
+        "metric": "request_volume",
+        "group_id": "complaint_type=DAMAGED TREE | borough_analysis=BRONX",
+        "classification": "sustained_increase",
+        "meaning": "Above the seasonal expectation in each of the last three months (at least 10% on average).",
+        "measured": "Last three months vs same months last year: +80%, +118%, +92% (normal growth +7%); vs seasonal expectation: +68%, +104%, +79%. About 654 requests more than expected over three months.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_02_request_volume.png"
+      },
+      {
+        "metric": "request_volume",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS",
+        "classification": "sustained_decrease",
+        "meaning": "Below the seasonal expectation in each of the last three months (at least 10% on average).",
+        "measured": "Last three months vs same months last year: +1%, -1%, -7% (normal growth +12%); vs seasonal expectation: -10%, -11%, -17%. About 7,056 requests fewer than expected over three months.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_03_request_volume.png"
+      },
+      {
+        "metric": "request_volume",
+        "group_id": "complaint_type=MISSED COLLECTION | borough_analysis=BROOKLYN",
+        "classification": "sustained_increase",
+        "meaning": "Above the seasonal expectation in each of the last three months (at least 10% on average).",
+        "measured": "Last three months vs same months last year: -9%, -16%, +7% (normal growth -27%); vs seasonal expectation: +26%, +15%, +47%. About 811 requests more than expected over three months.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_04_request_volume.png"
+      },
+      {
+        "metric": "resolution_time",
+        "group_id": "complaint_type=HEAT/HOT WATER | borough_analysis=STATEN ISLAND",
+        "classification": "worsening_delay",
+        "meaning": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+        "measured": "Average resolution hours, last three mature months to 2026-07: 51.8, 51.2, 47.9; vs seasonal expectation: +31%, +59%, +29% (from 73, 68, 59 resolved requests).",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_05_resolution_time.png"
+      },
+      {
+        "metric": "resolution_time",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=BRONX",
+        "classification": "worsening_delay",
+        "meaning": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+        "measured": "Average resolution hours, last three mature months to 2026-07: 2.9, 3.3, 3.7; vs seasonal expectation: +42%, +139%, +96% (from 8,651, 8,253, 7,536 resolved requests).",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_06_resolution_time.png"
+      },
+      {
+        "metric": "resolution_time",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN",
+        "classification": "worsening_delay",
+        "meaning": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+        "measured": "Average resolution hours, last three mature months to 2026-07: 2.0, 1.9, 1.8; vs seasonal expectation: +36%, +64%, +48% (from 7,128, 6,779, 5,902 resolved requests).",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_07_resolution_time.png"
+      },
+      {
+        "metric": "resolution_time",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS",
+        "classification": "worsening_delay",
+        "meaning": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+        "measured": "Average resolution hours, last three mature months to 2026-07: 3.2, 3.5, 3.0; vs seasonal expectation: +57%, +110%, +33% (from 16,999, 17,842, 16,132 resolved requests).",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_08_resolution_time.png"
+      },
+      {
+        "metric": "resolution_satisfaction",
+        "group_id": "complaint_type=ILLEGAL PARKING",
+        "classification": "sustained_decline",
+        "meaning": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+        "measured": "Satisfied with resolution, last three months to 2026-08: 13%, 15%, 11% from 3,142, 2,793, 5,443 responses, vs a 12-month baseline of 17% (49,382 responses). Last six months vs the same six months a year earlier: -0.2 points.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_09_resolution_satisfaction.png"
+      },
+      {
+        "metric": "resolution_satisfaction",
+        "group_id": "borough_analysis=MANHATTAN",
+        "classification": "sustained_decline",
+        "meaning": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+        "measured": "Satisfied with resolution, last three months to 2026-08: 30%, 34%, 24% from 387, 319, 560 responses, vs a 12-month baseline of 38% (7,361 responses). Last six months vs the same six months a year earlier: -7.4 points.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_10_resolution_satisfaction.png"
+      },
+      {
+        "metric": "resolution_satisfaction",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=BRONX",
+        "classification": "sustained_decline",
+        "meaning": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+        "measured": "Satisfied with resolution, last three months to 2026-08: 26%, 33%, 29% from 180, 168, 301 responses, vs a 12-month baseline of 43% (2,914 responses). Last six months vs the same six months a year earlier: -2.5 points.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_11_resolution_satisfaction.png"
+      },
+      {
+        "metric": "resolution_satisfaction",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN",
+        "classification": "sustained_decline",
+        "meaning": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+        "measured": "Satisfied with resolution, last three months to 2026-08: 25%, 20%, 18% from 275, 208, 407 responses, vs a 12-month baseline of 39% (3,580 responses). Last six months vs the same six months a year earlier: -12.6 points.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Integrated_ML\\CitySignal_Full_Handoff_23_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-10-28_213110_trends-anomalies_trend-anomaly_15514a\\trend_12_resolution_satisfaction.png"
+      }
+    ],
+    "anomaly": [
+      {
+        "metric": "request_volume",
+        "group_id": "complaint_type=DAMAGED TREE | borough_analysis=QUEENS",
+        "classification": "one_month_spike",
+        "meaning": "Only the latest month far above the seasonal expectation, after normal months.",
+        "measured": "Last three months vs same months last year: +18%, +32%, +127% (normal growth +4%); vs seasonal expectation: +12%, +26%, +117%. About 1,853 requests more than expected over three months.",
+        "sample_caution": null
+      },
+      {
+        "metric": "request_volume",
+        "group_id": "complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND",
+        "classification": "one_month_spike",
+        "meaning": "Only the latest month far above the seasonal expectation, after normal months.",
+        "measured": "Last three months vs same months last year: -19%, -22%, +13% (normal growth -25%); vs seasonal expectation: +8%, +3%, +51%. About 224 requests more than expected over three months.",
+        "sample_caution": null
+      }
+    ]
+  },
+  "rules": {
+    "trend": {
+      "request_volume": {
+        "elevated_z": 1.5,
+        "sustained_deviation": 0.1,
+        "required": [
+          "sustained_increase",
+          "sustained_decrease"
+        ],
+        "meanings": {
+          "sustained_increase": "Above the seasonal expectation in each of the last three months (at least 10% on average).",
+          "sustained_decrease": "Below the seasonal expectation in each of the last three months (at least 10% on average).",
+          "emerging_increase": "The last two months above expectation; watch whether it continues.",
+          "emerging_decrease": "The last two months below expectation; watch whether it continues."
+        }
+      },
+      "resolution_time": {
+        "elevated_z": 1.5,
+        "sustained_deviation": 0.15,
+        "required": [
+          "worsening_delay"
+        ],
+        "meanings": {
+          "worsening_delay": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+          "emerging_delay": "The last two mature months slower than expected; watch whether it continues."
+        }
+      },
+      "resolution_satisfaction": {
+        "elevated_z": 1.5,
+        "sustained_pp": 5.0,
+        "gradual_z": 2.5,
+        "gradual_pp": 3.0,
+        "required": [
+          "sustained_decline",
+          "gradual_decline"
+        ],
+        "meanings": {
+          "sustained_decline": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+          "gradual_decline": "The last six months significantly less satisfied than the same six months a year earlier (at least 3 points).",
+          "sustained_improvement": "Satisfied share above baseline in each of the last three months."
+        }
+      },
+      "customer_satisfaction": {
+        "gradual_z": 2.5,
+        "gradual_points": 0.1,
+        "required": [
+          "gradual_deterioration"
+        ],
+        "meanings": {
+          "gradual_deterioration": "The last six assessable months scored significantly lower than the six before (at least 0.10 points on the 1-5 scale).",
+          "gradual_improvement": "The last six assessable months scored significantly higher than the six before."
+        }
+      }
+    },
+    "anomaly": {
+      "request_volume": {
+        "anomaly_z": 3.0,
+        "prior_normal_z": 1.5,
+        "required": [
+          "one_month_spike",
+          "one_month_drop"
+        ],
+        "meanings": {
+          "one_month_spike": "Only the latest month far above the seasonal expectation, after normal months.",
+          "one_month_drop": "Only the latest month far below the seasonal expectation, after normal months."
+        }
+      },
+      "resolution_time": {
+        "anomaly_z": 3.0,
+        "anomaly_deviation": 0.25,
+        "prior_normal_z": 1.5,
+        "required": [
+          "unusually_long"
+        ],
+        "meanings": {
+          "unusually_long": "The latest mature month's resolution times were unusually long (at least 25% over expectation), after normal months."
+        }
+      },
+      "resolution_satisfaction": {
+        "anomaly_z": 3.0,
+        "drop_pp": 10.0,
+        "prior_normal_z": 1.5,
+        "required": [
+          "unexpected_drop"
+        ],
+        "meanings": {
+          "unexpected_drop": "The latest month's satisfied share fell at least 10 points below its baseline, more than its sample size explains, after normal months."
+        }
+      },
+      "customer_satisfaction": {
+        "anomaly_z": 3.0,
+        "sudden_points": 0.2,
+        "required": [
+          "sudden_drop"
+        ],
+        "meanings": {
+          "sudden_drop": "The latest assessable month's average score fell at least 0.20 points below baseline, more than its sample size explains.",
+          "sudden_rise": "The latest assessable month's average score rose at least 0.20 points above baseline, more than its sample size explains."
+        }
+      }
+    }
+  },
+  "agent": {
+    "used": false
+  },
+  "summary": "CitySignal trends and anomalies\nSummary: Deterministic scan only; the LLM agent was not used.\n\n======================================================================\nTRENDS (sustained or gradual changes)\n======================================================================\n\nService request volume [Essential]\n  [emerging decrease] borough_analysis=QUEENS\n    Last three months vs same months last year: +13%, +9%, +5% (normal growth +26%); vs seasonal expectation: -10%, -14%, -17%. About 11,085 requests fewer than expected over three months.\n  [sustained increase] complaint_type=DAMAGED TREE | borough_analysis=BRONX\n    Last three months vs same months last year: +80%, +118%, +92% (normal growth +7%); vs seasonal expectation: +68%, +104%, +79%. About 654 requests more than expected over three months.\n  [sustained decrease] complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS\n    Last three months vs same months last year: +1%, -1%, -7% (normal growth +12%); vs seasonal expectation: -10%, -11%, -17%. About 7,056 requests fewer than expected over three months.\n  [sustained increase] complaint_type=MISSED COLLECTION | borough_analysis=BROOKLYN\n    Last three months vs same months last year: -9%, -16%, +7% (normal growth -27%); vs seasonal expectation: +26%, +15%, +47%. About 811 requests more than expected over three months.\n\nResolution time [High] - note: The latest two months are excluded because many of those requests are still open.\n  [worsening delay] complaint_type=HEAT/HOT WATER | borough_analysis=STATEN ISLAND\n    Average resolution hours, last three mature months to 2026-07: 51.8, 51.2, 47.9; vs seasonal expectation: +31%, +59%, +29% (from 73, 68, 59 resolved requests).\n  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX\n    Average resolution hours, last three mature months to 2026-07: 2.9, 3.3, 3.7; vs seasonal expectation: +42%, +139%, +96% (from 8,651, 8,253, 7,536 resolved requests).\n  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN\n    Average resolution hours, last three mature months to 2026-07: 2.0, 1.9, 1.8; vs seasonal expectation: +36%, +64%, +48% (from 7,128, 6,779, 5,902 resolved requests).\n  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS\n    Average resolution hours, last three mature months to 2026-07: 3.2, 3.5, 3.0; vs seasonal expectation: +57%, +110%, +33% (from 16,999, 17,842, 16,132 resolved requests).\n\nResolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.\n  [sustained decline] complaint_type=ILLEGAL PARKING\n    Satisfied with resolution, last three months to 2026-08: 13%, 15%, 11% from 3,142, 2,793, 5,443 responses, vs a 12-month baseline of 17% (49,382 responses). Last six months vs the same six months a year earlier: -0.2 points.\n  [sustained decline] borough_analysis=MANHATTAN\n    Satisfied with resolution, last three months to 2026-08: 30%, 34%, 24% from 387, 319, 560 responses, vs a 12-month baseline of 38% (7,361 responses). Last six months vs the same six months a year earlier: -7.4 points.\n  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX\n    Satisfied with resolution, last three months to 2026-08: 26%, 33%, 29% from 180, 168, 301 responses, vs a 12-month baseline of 43% (2,914 responses). Last six months vs the same six months a year earlier: -2.5 points.\n  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN\n    Satisfied with resolution, last three months to 2026-08: 25%, 20%, 18% from 275, 208, 407 responses, vs a 12-month baseline of 39% (3,580 responses). Last six months vs the same six months a year earlier: -12.6 points.\n\nCustomer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.\n  No flagged groups.\n  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift.\n\n======================================================================\nANOMALIES (one unusual month)\n======================================================================\n\nService request volume [Essential]\n  [one month spike] complaint_type=DAMAGED TREE | borough_analysis=QUEENS\n    Last three months vs same months last year: +18%, +32%, +127% (normal growth +4%); vs seasonal expectation: +12%, +26%, +117%. About 1,853 requests more than expected over three months.\n  [one month spike] complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND\n    Last three months vs same months last year: -19%, -22%, +13% (normal growth -25%); vs seasonal expectation: +8%, +3%, +51%. About 224 requests more than expected over three months.\n\nResolution time [High] - note: The latest two months are excluded because many of those requests are still open.\n  No flagged groups.\n  Citywide status: Average resolution hours, last three mature months to 2026-07: 38.4, 37.4, 40.9; vs seasonal expectation: -37%, -47%, -47% (from 83,498, 80,734, 72,454 resolved requests).\n\nResolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.\n  No flagged groups.\n  Citywide status: Satisfied with resolution, last three months to 2026-08: 24%, 26%, 18% from 4,119, 3,762, 6,574 responses, vs a 12-month baseline of 25% (68,405 responses). Last six months vs the same six months a year earlier: +1.0 points.\n\nCustomer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.\n  No flagged groups.\n  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift."
+}

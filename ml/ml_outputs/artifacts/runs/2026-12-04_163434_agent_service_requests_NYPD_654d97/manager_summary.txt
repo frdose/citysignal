@@ -1,0 +1,10 @@
+Forecast summary: Service Requests (agency: NYPD)
+Coverage: Jan 2024 to Nov 2026; 35 observations.
+Selected model: ets.
+Selection basis: lowest average validation error (MAE) among the candidates tested on 2 validation window(s). This makes it the best of the tested candidates, not proof that it is the best possible model; see run_citysignal_model_study.py for tuning and sensitivity results.
+Recent trend: the latest three-period average increased 8.5% versus the prior three periods.
+Recent holdout accuracy: average absolute error 5,164.61 service requests per period (9.3% sMAPE).
+Rolling-validation MAE across 2 windows: mean 1,668.86, variation (standard deviation) 160.29.
+Caution: Final-test error was substantially higher than rolling validation error; treat this forecast cautiously.
+Forecast by period: Dec 2026: 50,202.71 (plausible range 47,867.03 to 52,538.39); Jan 2027: 55,169.68 (plausible range 52,602.91 to 57,736.45); Feb 2027: 53,790.32 (plausible range 51,287.72 to 56,292.91).
+Ranges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.

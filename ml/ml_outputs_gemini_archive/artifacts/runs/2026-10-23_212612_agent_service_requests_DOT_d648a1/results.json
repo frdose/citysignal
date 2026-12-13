@@ -1,0 +1,2339 @@
+{
+  "selected_model": "gemini_generated",
+  "selection_metric": "mae",
+  "validation_windows": 2,
+  "validation_origins": [
+    "2026-01-01T00:00:00",
+    "2026-04-01T00:00:00"
+  ],
+  "test_period": {
+    "start": "2026-07-01T00:00:00",
+    "end": "2026-09-01T00:00:00",
+    "observations": 3
+  },
+  "test_metrics": {
+    "mae": 671.9261603560857,
+    "rmse": 730.9164909831769,
+    "smape": 7.3377624161617065
+  },
+  "test_forecasts": [
+    {
+      "timestamp": "2026-07-01T00:00:00",
+      "actual": 10145.0,
+      "prediction": 9405.920481748146
+    },
+    {
+      "timestamp": "2026-08-01T00:00:00",
+      "actual": 9552.0,
+      "prediction": 8566.16088187881
+    },
+    {
+      "timestamp": "2026-09-01T00:00:00",
+      "actual": 8001.0,
+      "prediction": 8291.859844695213
+    }
+  ],
+  "rationale": "The model with the lowest MAE (5178.33) and the lowest SMAPE (35.44) across the validation windows is the best-performing candidate. This model suggests a consistent trend with moderate uncertainty. The manager should review the forecasted values for the next 3 MS periods and consider any external factors that may affect service requests.",
+  "reliable": true,
+  "models": {
+    "naive": {
+      "status": "evaluated",
+      "windows": [
+        {
+          "window": 1,
+          "training_observations": 24,
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-03-01T00:00:00",
+          "mae": 8731.0,
+          "rmse": 13794.056824106048,
+          "smape": 61.32407767812613
+        },
+        {
+          "window": 2,
+          "training_observations": 27,
+          "start": "2026-04-01T00:00:00",
+          "end": "2026-06-01T00:00:00",
+          "mae": 15884.666666666666,
+          "rmse": 16017.305828384498,
+          "smape": 77.45315993836536
+        }
+      ],
+      "validation": {
+        "mae": {
+          "mean": 12307.833333333332,
+          "std": 3576.8333333333335
+        },
+        "rmse": {
+          "mean": 14905.681326245274,
+          "std": 1111.6245021392251
+        },
+        "smape": {
+          "mean": 69.38861880824575,
+          "std": 8.064541130119615
+        },
+        "relative_errors": [
+          -0.0605,
+          -0.3013,
+          -0.8313,
+          0.8347,
+          1.4309,
+          1.6381
+        ]
+      }
+    },
+    "seasonal_naive": {
+      "status": "evaluated",
+      "windows": [
+        {
+          "window": 1,
+          "training_observations": 24,
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-03-01T00:00:00",
+          "mae": 7739.0,
+          "rmse": 12491.007765588813,
+          "smape": 49.317257437881466
+        },
+        {
+          "window": 2,
+          "training_observations": 27,
+          "start": "2026-04-01T00:00:00",
+          "end": "2026-06-01T00:00:00",
+          "mae": 5627.333333333333,
+          "rmse": 6103.810012333826,
+          "smape": 55.0897938944947
+        }
+      ],
+      "validation": {
+        "mae": {
+          "mean": 6683.166666666666,
+          "std": 1055.8333333333335
+        },
+        "rmse": {
+          "mean": 9297.40888896132,
+          "std": 3193.598876627493
+        },
+        "smape": {
+          "mean": 52.203525666188085,
+          "std": 2.8862682283066157
+        },
+        "relative_errors": [
+          0.0648,
+          -0.1866,
+          -0.7543,
+          -0.5733,
+          -0.3675,
+          -0.3326
+        ]
+      }
+    },
+    "gemini_generated": {
+      "status": "evaluated",
+      "windows": [
+        {
+          "window": 1,
+          "training_observations": 24,
+          "start": "2026-01-01T00:00:00",
+          "end": "2026-03-01T00:00:00",
+          "mae": 7699.165779605522,
+          "rmse": 12421.377324774112,
+          "smape": 48.97187907138888
+        },
+        {
+          "window": 2,
+          "training_observations": 27,
+          "start": "2026-04-01T00:00:00",
+          "end": "2026-06-01T00:00:00",
+          "mae": 2657.490974407461,
+          "rmse": 3644.8365293235856,
+          "smape": 21.908285819562092
+        }
+      ],
+      "validation": {
+        "mae": {
+          "mean": 5178.328377006492,
+          "std": 2520.8374025990306
+        },
+        "rmse": {
+          "mean": 8033.106927048849,
+          "std": 4388.270397725263
+        },
+        "smape": {
+          "mean": 35.44008244547548,
+          "std": 13.531796625913392
+        },
+        "relative_errors": [
+          0.0825,
+          -0.1731,
+          -0.7502,
+          -0.3952,
+          -0.1036,
+          -0.0541
+        ]
+      }
+    }
+  },
+  "comparison": [
+    {
+      "model": "naive",
+      "status": "evaluated",
+      "selected": false,
+      "error": null,
+      "validation_mae_mean": 12307.833333333332,
+      "validation_mae_std": 3576.8333333333335,
+      "validation_rmse_mean": 14905.681326245274,
+      "validation_rmse_std": 1111.6245021392251,
+      "validation_smape_mean": 69.38861880824575,
+      "validation_smape_std": 8.064541130119615
+    },
+    {
+      "model": "seasonal_naive",
+      "status": "evaluated",
+      "selected": false,
+      "error": null,
+      "validation_mae_mean": 6683.166666666666,
+      "validation_mae_std": 1055.8333333333335,
+      "validation_rmse_mean": 9297.40888896132,
+      "validation_rmse_std": 3193.598876627493,
+      "validation_smape_mean": 52.203525666188085,
+      "validation_smape_std": 2.8862682283066157
+    },
+    {
+      "model": "gemini_generated",
+      "status": "evaluated",
+      "selected": true,
+      "error": null,
+      "validation_mae_mean": 5178.328377006492,
+      "validation_mae_std": 2520.8374025990306,
+      "validation_rmse_mean": 8033.106927048849,
+      "validation_rmse_std": 4388.270397725263,
+      "validation_smape_mean": 35.44008244547548,
+      "validation_smape_std": 13.531796625913392,
+      "test_mae": 671.9261603560857,
+      "test_rmse": 730.9164909831769,
+      "test_smape": 7.3377624161617065
+    }
+  ],
+  "deployed_validation_metrics": {
+    "mae": {
+      "mean": 5178.328377006492,
+      "std": 2520.8374025990306
+    },
+    "rmse": {
+      "mean": 8033.106927048849,
+      "std": 4388.270397725263
+    },
+    "smape": {
+      "mean": 35.44008244547548,
+      "std": 13.531796625913392
+    },
+    "relative_errors": [
+      0.0825,
+      -0.1731,
+      -0.7502,
+      -0.3952,
+      -0.1036,
+      -0.0541
+    ]
+  },
+  "agent_decisions": {
+    "model": "qwen3:8b",
+    "request": "Forecast service_requests for agency=DOT for the next 3 MS periods.",
+    "tool_calls": 10,
+    "tool_trace": [
+      {
+        "name": "inspect_prepared_data",
+        "arguments": {},
+        "result": {
+          "tool": "inspect_prepared_data"
+        }
+      },
+      {
+        "name": "evaluate_baseline_models",
+        "arguments": {},
+        "result": {
+          "tool": "evaluate_baseline_models"
+        }
+      },
+      {
+        "name": "evaluate_existing_candidate",
+        "arguments": {
+          "candidate_id": "generated:2026-10-23_203646_agent_service_requests_DOT_a9b5a3:attempt_01_linear_regression_trend.py"
+        },
+        "result": {
+          "tool": "evaluate_existing_candidate",
+          "experiment_id": "generated:1",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "evaluate_existing_candidate",
+        "arguments": {
+          "candidate_id": "generated:2026-10-23_203646_agent_service_requests_DOT_a9b5a3:attempt_02_ridge_regression_trend.py"
+        },
+        "result": {
+          "tool": "evaluate_existing_candidate",
+          "experiment_id": "generated:2",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "evaluate_existing_candidate",
+        "arguments": {
+          "candidate_id": "generated:2026-10-23_203646_agent_service_requests_DOT_a9b5a3:attempt_03_elastic_net_regression_trend.py"
+        },
+        "result": {
+          "tool": "evaluate_existing_candidate",
+          "experiment_id": "generated:3",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "evaluate_existing_candidate",
+        "arguments": {
+          "candidate_id": "generated:2026-10-23_203646_agent_service_requests_DOT_a9b5a3:attempt_04_lasso_regression_trend.py"
+        },
+        "result": {
+          "tool": "evaluate_existing_candidate",
+          "experiment_id": "generated:4",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "evaluate_existing_candidate",
+        "arguments": {
+          "candidate_id": "generated:2026-10-23_203646_agent_service_requests_DOT_a9b5a3:attempt_06_ridge_regression_with_lag_3_fixed.py"
+        },
+        "result": {
+          "tool": "evaluate_existing_candidate",
+          "experiment_id": "generated:5",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "evaluate_existing_candidate",
+        "arguments": {
+          "candidate_id": "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_01.py"
+        },
+        "result": {
+          "tool": "evaluate_existing_candidate",
+          "experiment_id": "generated:6",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "evaluate_existing_candidate",
+        "arguments": {
+          "candidate_id": "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_02.py"
+        },
+        "result": {
+          "tool": "evaluate_existing_candidate",
+          "error": "RuntimeError: The run is limited to 6 generated experiments."
+        }
+      },
+      {
+        "name": "finish",
+        "arguments": {
+          "rationale": "The model with the lowest MAE (5178.33) and the lowest SMAPE (35.44) across the validation windows is the best-performing candidate. This model suggests a consistent trend with moderate uncertainty. The manager should review the forecasted values for the next 3 MS periods and consider any external factors that may affect service requests.",
+          "experiment_id": "generated:6",
+          "deployment_action": "deploy_initial"
+        },
+        "result": {
+          "tool": "finish",
+          "experiment_id": "generated:6",
+          "model_name": "gemini_generated",
+          "deployment_action": "deploy_initial"
+        }
+      }
+    ],
+    "interaction_id": "ollama-7241b798c71d4cdd827bdfde9e6ec8a1",
+    "selected_experiment_id": "generated:6",
+    "deployment": {
+      "action": "deploy_initial",
+      "rationale": "The model with the lowest MAE (5178.33) and the lowest SMAPE (35.44) across the validation windows is the best-performing candidate. This model suggests a consistent trend with moderate uncertainty. The manager should review the forecasted values for the next 3 MS periods and consider any external factors that may affect service requests."
+    },
+    "experiments": {
+      "builtin:naive": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 29145.661343732278,
+                "std": 21656.66813524339
+              },
+              "rmse": {
+                "mean": 32662.92764509572,
+                "std": 20421.366914116057
+              },
+              "smape": {
+                "mean": 88.0304085603108,
+                "std": 41.99247022360757
+              },
+              "relative_errors": [
+                -0.0034,
+                -0.186,
+                -0.7393,
+                2.0094,
+                4.419,
+                6.3591
+              ]
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 53369.51383670996,
+                "std": 44873.48402364932
+              },
+              "rmse": {
+                "mean": 59588.49264436883,
+                "std": 45940.8885196348
+              },
+              "smape": {
+                "mean": 105.30663401225067,
+                "std": 47.89384923246112
+              },
+              "relative_errors": [
+                0.0014,
+                -0.2778,
+                -0.8229,
+                3.2903,
+                8.2929,
+                13.4281
+              ]
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 317193.663993649,
+                "std": 309276.6024494345
+              },
+              "rmse": {
+                "mean": 429966.2895119135,
+                "std": 417229.43366312893
+              },
+              "smape": {
+                "mean": 114.4998800412732,
+                "std": 63.204883657961155
+              },
+              "relative_errors": [
+                -0.0126,
+                -0.2445,
+                -0.7683,
+                5.6866,
+                31.8179,
+                130.4789
+              ]
+            },
+            "error": null
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7875.1463450061965,
+                "std": 364.2048263859856
+              },
+              "rmse": {
+                "mean": 11038.457225815115,
+                "std": 1184.9290451643374
+              },
+              "smape": {
+                "mean": 73.7639230970052,
+                "std": 27.208336753970055
+              },
+              "relative_errors": [
+                0.0134,
+                -0.1931,
+                -0.738,
+                -1.0,
+                -0.5371,
+                -0.2569
+              ]
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7872.937662760416,
+                "std": 756.3064778645835
+              },
+              "rmse": {
+                "mean": 10498.115736342368,
+                "std": 3236.90474899774
+              },
+              "smape": {
+                "mean": 68.25525359222488,
+                "std": 8.675418802685932
+              },
+              "relative_errors": [
+                -0.0374,
+                -0.2878,
+                -0.828,
+                -0.5865,
+                -0.5278,
+                -0.5513
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:ets": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 29145.661343732278,
+                "std": 21656.66813524339
+              },
+              "rmse": {
+                "mean": 32662.92764509572,
+                "std": 20421.366914116057
+              },
+              "smape": {
+                "mean": 88.0304085603108,
+                "std": 41.99247022360757
+              },
+              "relative_errors": [
+                -0.0034,
+                -0.186,
+                -0.7393,
+                2.0094,
+                4.419,
+                6.3591
+              ]
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 53369.51383670996,
+                "std": 44873.48402364932
+              },
+              "rmse": {
+                "mean": 59588.49264436883,
+                "std": 45940.8885196348
+              },
+              "smape": {
+                "mean": 105.30663401225067,
+                "std": 47.89384923246112
+              },
+              "relative_errors": [
+                0.0014,
+                -0.2778,
+                -0.8229,
+                3.2903,
+                8.2929,
+                13.4281
+              ]
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 317193.663993649,
+                "std": 309276.6024494345
+              },
+              "rmse": {
+                "mean": 429966.2895119135,
+                "std": 417229.43366312893
+              },
+              "smape": {
+                "mean": 114.4998800412732,
+                "std": 63.204883657961155
+              },
+              "relative_errors": [
+                -0.0126,
+                -0.2445,
+                -0.7683,
+                5.6866,
+                31.8179,
+                130.4789
+              ]
+            },
+            "error": null
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7875.1463450061965,
+                "std": 364.2048263859856
+              },
+              "rmse": {
+                "mean": 11038.457225815115,
+                "std": 1184.9290451643374
+              },
+              "smape": {
+                "mean": 73.7639230970052,
+                "std": 27.208336753970055
+              },
+              "relative_errors": [
+                0.0134,
+                -0.1931,
+                -0.738,
+                -1.0,
+                -0.5371,
+                -0.2569
+              ]
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7872.937662760416,
+                "std": 756.3064778645835
+              },
+              "rmse": {
+                "mean": 10498.115736342368,
+                "std": 3236.90474899774
+              },
+              "smape": {
+                "mean": 68.25525359222488,
+                "std": 8.675418802685932
+              },
+              "relative_errors": [
+                -0.0374,
+                -0.2878,
+                -0.828,
+                -0.5865,
+                -0.5278,
+                -0.5513
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:arima": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 29145.661343732278,
+                "std": 21656.66813524339
+              },
+              "rmse": {
+                "mean": 32662.92764509572,
+                "std": 20421.366914116057
+              },
+              "smape": {
+                "mean": 88.0304085603108,
+                "std": 41.99247022360757
+              },
+              "relative_errors": [
+                -0.0034,
+                -0.186,
+                -0.7393,
+                2.0094,
+                4.419,
+                6.3591
+              ]
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 53369.51383670996,
+                "std": 44873.48402364932
+              },
+              "rmse": {
+                "mean": 59588.49264436883,
+                "std": 45940.8885196348
+              },
+              "smape": {
+                "mean": 105.30663401225067,
+                "std": 47.89384923246112
+              },
+              "relative_errors": [
+                0.0014,
+                -0.2778,
+                -0.8229,
+                3.2903,
+                8.2929,
+                13.4281
+              ]
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 317193.663993649,
+                "std": 309276.6024494345
+              },
+              "rmse": {
+                "mean": 429966.2895119135,
+                "std": 417229.43366312893
+              },
+              "smape": {
+                "mean": 114.4998800412732,
+                "std": 63.204883657961155
+              },
+              "relative_errors": [
+                -0.0126,
+                -0.2445,
+                -0.7683,
+                5.6866,
+                31.8179,
+                130.4789
+              ]
+            },
+            "error": null
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7875.1463450061965,
+                "std": 364.2048263859856
+              },
+              "rmse": {
+                "mean": 11038.457225815115,
+                "std": 1184.9290451643374
+              },
+              "smape": {
+                "mean": 73.7639230970052,
+                "std": 27.208336753970055
+              },
+              "relative_errors": [
+                0.0134,
+                -0.1931,
+                -0.738,
+                -1.0,
+                -0.5371,
+                -0.2569
+              ]
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7872.937662760416,
+                "std": 756.3064778645835
+              },
+              "rmse": {
+                "mean": 10498.115736342368,
+                "std": 3236.90474899774
+              },
+              "smape": {
+                "mean": 68.25525359222488,
+                "std": 8.675418802685932
+              },
+              "relative_errors": [
+                -0.0374,
+                -0.2878,
+                -0.828,
+                -0.5865,
+                -0.5278,
+                -0.5513
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:sarima": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 29145.661343732278,
+                "std": 21656.66813524339
+              },
+              "rmse": {
+                "mean": 32662.92764509572,
+                "std": 20421.366914116057
+              },
+              "smape": {
+                "mean": 88.0304085603108,
+                "std": 41.99247022360757
+              },
+              "relative_errors": [
+                -0.0034,
+                -0.186,
+                -0.7393,
+                2.0094,
+                4.419,
+                6.3591
+              ]
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 53369.51383670996,
+                "std": 44873.48402364932
+              },
+              "rmse": {
+                "mean": 59588.49264436883,
+                "std": 45940.8885196348
+              },
+              "smape": {
+                "mean": 105.30663401225067,
+                "std": 47.89384923246112
+              },
+              "relative_errors": [
+                0.0014,
+                -0.2778,
+                -0.8229,
+                3.2903,
+                8.2929,
+                13.4281
+              ]
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 317193.663993649,
+                "std": 309276.6024494345
+              },
+              "rmse": {
+                "mean": 429966.2895119135,
+                "std": 417229.43366312893
+              },
+              "smape": {
+                "mean": 114.4998800412732,
+                "std": 63.204883657961155
+              },
+              "relative_errors": [
+                -0.0126,
+                -0.2445,
+                -0.7683,
+                5.6866,
+                31.8179,
+                130.4789
+              ]
+            },
+            "error": null
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7875.1463450061965,
+                "std": 364.2048263859856
+              },
+              "rmse": {
+                "mean": 11038.457225815115,
+                "std": 1184.9290451643374
+              },
+              "smape": {
+                "mean": 73.7639230970052,
+                "std": 27.208336753970055
+              },
+              "relative_errors": [
+                0.0134,
+                -0.1931,
+                -0.738,
+                -1.0,
+                -0.5371,
+                -0.2569
+              ]
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7872.937662760416,
+                "std": 756.3064778645835
+              },
+              "rmse": {
+                "mean": 10498.115736342368,
+                "std": 3236.90474899774
+              },
+              "smape": {
+                "mean": 68.25525359222488,
+                "std": 8.675418802685932
+              },
+              "relative_errors": [
+                -0.0374,
+                -0.2878,
+                -0.828,
+                -0.5865,
+                -0.5278,
+                -0.5513
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:prophet": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 29145.661343732278,
+                "std": 21656.66813524339
+              },
+              "rmse": {
+                "mean": 32662.92764509572,
+                "std": 20421.366914116057
+              },
+              "smape": {
+                "mean": 88.0304085603108,
+                "std": 41.99247022360757
+              },
+              "relative_errors": [
+                -0.0034,
+                -0.186,
+                -0.7393,
+                2.0094,
+                4.419,
+                6.3591
+              ]
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 53369.51383670996,
+                "std": 44873.48402364932
+              },
+              "rmse": {
+                "mean": 59588.49264436883,
+                "std": 45940.8885196348
+              },
+              "smape": {
+                "mean": 105.30663401225067,
+                "std": 47.89384923246112
+              },
+              "relative_errors": [
+                0.0014,
+                -0.2778,
+                -0.8229,
+                3.2903,
+                8.2929,
+                13.4281
+              ]
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 317193.663993649,
+                "std": 309276.6024494345
+              },
+              "rmse": {
+                "mean": 429966.2895119135,
+                "std": 417229.43366312893
+              },
+              "smape": {
+                "mean": 114.4998800412732,
+                "std": 63.204883657961155
+              },
+              "relative_errors": [
+                -0.0126,
+                -0.2445,
+                -0.7683,
+                5.6866,
+                31.8179,
+                130.4789
+              ]
+            },
+            "error": null
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7875.1463450061965,
+                "std": 364.2048263859856
+              },
+              "rmse": {
+                "mean": 11038.457225815115,
+                "std": 1184.9290451643374
+              },
+              "smape": {
+                "mean": 73.7639230970052,
+                "std": 27.208336753970055
+              },
+              "relative_errors": [
+                0.0134,
+                -0.1931,
+                -0.738,
+                -1.0,
+                -0.5371,
+                -0.2569
+              ]
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7872.937662760416,
+                "std": 756.3064778645835
+              },
+              "rmse": {
+                "mean": 10498.115736342368,
+                "std": 3236.90474899774
+              },
+              "smape": {
+                "mean": 68.25525359222488,
+                "std": 8.675418802685932
+              },
+              "relative_errors": [
+                -0.0374,
+                -0.2878,
+                -0.828,
+                -0.5865,
+                -0.5278,
+                -0.5513
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:xgboost": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 29145.661343732278,
+                "std": 21656.66813524339
+              },
+              "rmse": {
+                "mean": 32662.92764509572,
+                "std": 20421.366914116057
+              },
+              "smape": {
+                "mean": 88.0304085603108,
+                "std": 41.99247022360757
+              },
+              "relative_errors": [
+                -0.0034,
+                -0.186,
+                -0.7393,
+                2.0094,
+                4.419,
+                6.3591
+              ]
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 53369.51383670996,
+                "std": 44873.48402364932
+              },
+              "rmse": {
+                "mean": 59588.49264436883,
+                "std": 45940.8885196348
+              },
+              "smape": {
+                "mean": 105.30663401225067,
+                "std": 47.89384923246112
+              },
+              "relative_errors": [
+                0.0014,
+                -0.2778,
+                -0.8229,
+                3.2903,
+                8.2929,
+                13.4281
+              ]
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 317193.663993649,
+                "std": 309276.6024494345
+              },
+              "rmse": {
+                "mean": 429966.2895119135,
+                "std": 417229.43366312893
+              },
+              "smape": {
+                "mean": 114.4998800412732,
+                "std": 63.204883657961155
+              },
+              "relative_errors": [
+                -0.0126,
+                -0.2445,
+                -0.7683,
+                5.6866,
+                31.8179,
+                130.4789
+              ]
+            },
+            "error": null
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7875.1463450061965,
+                "std": 364.2048263859856
+              },
+              "rmse": {
+                "mean": 11038.457225815115,
+                "std": 1184.9290451643374
+              },
+              "smape": {
+                "mean": 73.7639230970052,
+                "std": 27.208336753970055
+              },
+              "relative_errors": [
+                0.0134,
+                -0.1931,
+                -0.738,
+                -1.0,
+                -0.5371,
+                -0.2569
+              ]
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7872.937662760416,
+                "std": 756.3064778645835
+              },
+              "rmse": {
+                "mean": 10498.115736342368,
+                "std": 3236.90474899774
+              },
+              "smape": {
+                "mean": 68.25525359222488,
+                "std": 8.675418802685932
+              },
+              "relative_errors": [
+                -0.0374,
+                -0.2878,
+                -0.828,
+                -0.5865,
+                -0.5278,
+                -0.5513
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:seasonal_naive": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 29145.661343732278,
+                "std": 21656.66813524339
+              },
+              "rmse": {
+                "mean": 32662.92764509572,
+                "std": 20421.366914116057
+              },
+              "smape": {
+                "mean": 88.0304085603108,
+                "std": 41.99247022360757
+              },
+              "relative_errors": [
+                -0.0034,
+                -0.186,
+                -0.7393,
+                2.0094,
+                4.419,
+                6.3591
+              ]
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 53369.51383670996,
+                "std": 44873.48402364932
+              },
+              "rmse": {
+                "mean": 59588.49264436883,
+                "std": 45940.8885196348
+              },
+              "smape": {
+                "mean": 105.30663401225067,
+                "std": 47.89384923246112
+              },
+              "relative_errors": [
+                0.0014,
+                -0.2778,
+                -0.8229,
+                3.2903,
+                8.2929,
+                13.4281
+              ]
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 317193.663993649,
+                "std": 309276.6024494345
+              },
+              "rmse": {
+                "mean": 429966.2895119135,
+                "std": 417229.43366312893
+              },
+              "smape": {
+                "mean": 114.4998800412732,
+                "std": 63.204883657961155
+              },
+              "relative_errors": [
+                -0.0126,
+                -0.2445,
+                -0.7683,
+                5.6866,
+                31.8179,
+                130.4789
+              ]
+            },
+            "error": null
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7875.1463450061965,
+                "std": 364.2048263859856
+              },
+              "rmse": {
+                "mean": 11038.457225815115,
+                "std": 1184.9290451643374
+              },
+              "smape": {
+                "mean": 73.7639230970052,
+                "std": 27.208336753970055
+              },
+              "relative_errors": [
+                0.0134,
+                -0.1931,
+                -0.738,
+                -1.0,
+                -0.5371,
+                -0.2569
+              ]
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7872.937662760416,
+                "std": 756.3064778645835
+              },
+              "rmse": {
+                "mean": 10498.115736342368,
+                "std": 3236.90474899774
+              },
+              "smape": {
+                "mean": 68.25525359222488,
+                "std": 8.675418802685932
+              },
+              "relative_errors": [
+                -0.0374,
+                -0.2878,
+                -0.828,
+                -0.5865,
+                -0.5278,
+                -0.5513
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:1": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 21403.356956399602,
+                "std": 13145.613738723767
+              },
+              "rmse": {
+                "mean": 24875.499993566416,
+                "std": 11476.57264016379
+              },
+              "smape": {
+                "mean": 83.18622180834257,
+                "std": 29.068879240567977
+              },
+              "relative_errors": [
+                -0.0056,
+                -0.2302,
+                -0.8087,
+                1.3275,
+                2.9314,
+                4.4609
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:2": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 21403.355779861286,
+                "std": 13145.612594965056
+              },
+              "rmse": {
+                "mean": 24875.49866880539,
+                "std": 11476.571339476955
+              },
+              "smape": {
+                "mean": 83.1862201676295,
+                "std": 29.068878100861102
+              },
+              "relative_errors": [
+                -0.0056,
+                -0.2302,
+                -0.8087,
+                1.3275,
+                2.9314,
+                4.4609
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:3": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 21403.329814997167,
+                "std": 13145.587483614407
+              },
+              "rmse": {
+                "mean": 24875.469458668733,
+                "std": 11476.542756182447
+              },
+              "smape": {
+                "mean": 83.18618304261105,
+                "std": 29.068854021012232
+              },
+              "relative_errors": [
+                -0.0056,
+                -0.2302,
+                -0.8087,
+                1.3275,
+                2.9314,
+                4.4609
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:4": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 21403.333214389175,
+                "std": 13145.591015369348
+              },
+              "rmse": {
+                "mean": 24875.47333140658,
+                "std": 11476.54672613099
+              },
+              "smape": {
+                "mean": 83.18618618390452,
+                "std": 29.068859185351624
+              },
+              "relative_errors": [
+                -0.0056,
+                -0.2302,
+                -0.8087,
+                1.3275,
+                2.9314,
+                4.4609
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:5": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 21476.290706676198,
+                "std": 13865.562211674674
+              },
+              "rmse": {
+                "mean": 24906.214402133155,
+                "std": 12343.363579363904
+              },
+              "smape": {
+                "mean": 79.99470516839747,
+                "std": 33.19772779957583
+              },
+              "relative_errors": [
+                0.0757,
+                -0.101,
+                -0.7595,
+                1.3448,
+                2.9917,
+                4.5898
+              ]
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:6": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 12307.833333333332,
+                "std": 3576.8333333333335
+              },
+              "rmse": {
+                "mean": 14905.681326245274,
+                "std": 1111.6245021392251
+              },
+              "smape": {
+                "mean": 69.38861880824575,
+                "std": 8.064541130119615
+              },
+              "relative_errors": [
+                -0.0605,
+                -0.3013,
+                -0.8313,
+                0.8347,
+                1.4309,
+                1.6381
+              ]
+            },
+            "error": null
+          },
+          "seasonal_naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6683.166666666666,
+                "std": 1055.8333333333335
+              },
+              "rmse": {
+                "mean": 9297.40888896132,
+                "std": 3193.598876627493
+              },
+              "smape": {
+                "mean": 52.203525666188085,
+                "std": 2.8862682283066157
+              },
+              "relative_errors": [
+                0.0648,
+                -0.1866,
+                -0.7543,
+                -0.5733,
+                -0.3675,
+                -0.3326
+              ]
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 5178.328377006492,
+                "std": 2520.8374025990306
+              },
+              "rmse": {
+                "mean": 8033.106927048849,
+                "std": 4388.270397725263
+              },
+              "smape": {
+                "mean": 35.44008244547548,
+                "std": 13.531796625913392
+              },
+              "relative_errors": [
+                0.0825,
+                -0.1731,
+                -0.7502,
+                -0.3952,
+                -0.1036,
+                -0.0541
+              ]
+            },
+            "error": null
+          }
+        }
+      }
+    },
+    "execution": {
+      "worker_process": true,
+      "memory_limit_bytes": 536870912,
+      "cpu_time_limit_seconds": 20,
+      "wall_time_limit_seconds": 30,
+      "process_limit": 2,
+      "code_policy": "restricted Python AST and safe builtins"
+    }
+  },
+  "deployment_action": "deploy_initial",
+  "test_model": "gemini_generated",
+  "run_id": "2026-10-23_212612_agent_service_requests_DOT_d648a1",
+  "created_at_utc": "2026-10-23T17:40:38.389451+00:00",
+  "configuration": {
+    "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+    "date_column": "year_month",
+    "target_column": "service_requests",
+    "filters": {
+      "agency": "DOT"
+    },
+    "aggregation": "sum",
+    "weight_column": null,
+    "frequency": "MS",
+    "horizon": 3,
+    "prediction_interval_alpha": 0.05,
+    "test_horizon": 3,
+    "validation_windows": 2,
+    "selection_metric": "mae",
+    "max_validation_mae": null,
+    "max_rolling_mae": null,
+    "rolling_performance_window": 6,
+    "deterioration_consecutive_windows": 3,
+    "promotion_improvement_margin": 0.02,
+    "exclude_current_period": true,
+    "non_negative_target": true,
+    "minimum_training_observations": 12,
+    "seasonal_period": 12,
+    "arima_p": 1,
+    "arima_q": 1,
+    "sarima_seasonal_p": 1,
+    "sarima_seasonal_q": 1,
+    "xgboost_n_estimators": 100,
+    "xgboost_max_depth": 3,
+    "xgboost_learning_rate": 0.05,
+    "candidate_models": [
+      "naive",
+      "seasonal_naive",
+      "ets",
+      "arima",
+      "sarima",
+      "prophet",
+      "xgboost"
+    ],
+    "monitoring_interval_minutes": 1440
+  },
+  "data_quality": {
+    "observations": 33,
+    "first_timestamp": "2024-01-01T00:00:00",
+    "last_timestamp": "2026-09-01T00:00:00",
+    "frequency": "MS",
+    "missing_values": 0
+  },
+  "forecast_monitoring": {
+    "newly_evaluated": [],
+    "rolling_performance_by_horizon": {},
+    "max_rolling_mae": null,
+    "deterioration_consecutive_windows": 3
+  },
+  "retraining_signal": false,
+  "retraining_signal_reason": "No sustained configured performance deterioration was detected.",
+  "possible_level_shift": {
+    "possible_shift": false,
+    "baseline_median": 5864.0,
+    "recent_median": 9552.0,
+    "robust_scale": 1544.8691999999999,
+    "shift_in_robust_scales": 2.387257121832709,
+    "reason": "No level shift exceeded the conservative screening threshold."
+  },
+  "monitoring_status": "Scheduled interval: 1440 minutes; start with --serve",
+  "deployed_model": "gemini_generated",
+  "deployment_decision": "The model with the lowest MAE (5178.33) and the lowest SMAPE (35.44) across the validation windows is the best-performing candidate. This model suggests a consistent trend with moderate uncertainty. The manager should review the forecasted values for the next 3 MS periods and consider any external factors that may affect service requests.",
+  "promotion_status": "initial model promoted",
+  "model_version": "2026-10-23_214038_llm-generated_service_requests_DOT_717abb",
+  "forecast_origin": "2026-09-01T00:00:00",
+  "forecast_horizon": 3,
+  "forecasts": [
+    {
+      "timestamp": "2026-10-01T00:00:00",
+      "prediction": 7509.800500603594,
+      "lower_95": 2542.442959479347,
+      "upper_95": 12477.15804172784,
+      "interval_method": "validation_errors"
+    },
+    {
+      "timestamp": "2026-11-01T00:00:00",
+      "prediction": 6296.7865452358565,
+      "lower_95": 2131.7770848895993,
+      "upper_95": 10461.796005582113,
+      "interval_method": "validation_errors"
+    },
+    {
+      "timestamp": "2026-12-01T00:00:00",
+      "prediction": 7511.355646700219,
+      "lower_95": 2542.969454190359,
+      "upper_95": 12479.741839210077,
+      "interval_method": "validation_errors"
+    }
+  ],
+  "manager_summary": "Forecast summary: Service Requests (agency: DOT)\nCoverage: Jan 2024 to Sep 2026; 33 observations.\nSelected model: gemini_generated.\nRecent trend: the latest three-period average decreased 27.6% versus the prior three periods.\nRecent holdout accuracy: average absolute error 671.93 service requests per period (7.3% sMAPE).\nRolling-validation MAE across 2 windows: mean 5,178.33, variation (standard deviation) 2,520.84.\nForecast by period: Oct 2026: 7,509.80 (plausible range 2,542.44 to 12,477.16); Nov 2026: 6,296.79 (plausible range 2,131.78 to 10,461.80); Dec 2026: 7,511.36 (plausible range 2,542.97 to 12,479.74).\nRanges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.",
+  "forecast_chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Full_Handoff_17_Oct_2026 (2)\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\artifacts\\runs\\2026-10-23_212612_agent_service_requests_DOT_d648a1\\forecast_chart.png",
+  "artifact_directory": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Full_Handoff_17_Oct_2026 (2)\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\artifacts\\models\\2026-10-23_214038_llm-generated_service_requests_DOT_717abb"
+}

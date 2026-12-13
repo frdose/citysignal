@@ -1,0 +1,7 @@
+{
+  "attempt": 10,
+  "name": "ols_multiplicative_decomp",
+  "status": "rejected",
+  "error": "ValueError: Generated code contains a prohibited function call.",
+  "source": "C:\\Users\\Zeina\\Downloads\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\generated\\265a351c74534880aff5bb2c6ae7ee83\\attempt_10.py"
+}

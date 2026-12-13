@@ -1,0 +1,173 @@
+{
+  "run_id": "2026-11-02_080655_forecast-only_service_requests_DOT_d715db",
+  "created_at_utc": "2026-11-02T04:07:03.032373+00:00",
+  "selected_model": "llm_generated",
+  "deployed_model": "llm_generated",
+  "model_version": "2026-10-28_230208_llm-generated_service_requests_DOT_56f70a",
+  "forecast_only": true,
+  "reliable": true,
+  "deployment_status": "existing winning model reused; no promotion",
+  "deployment_decision": "Used the already selected active model; agent selection was not rerun.",
+  "rationale": "The custom_trend_model_lasso model achieved the lowest MAE (6196.23) and sMAPE (46.12) among all evaluated models. This indicates it provides the most accurate and reliable forecasts for service_requests for the DOT agency. The model's performance suggests a consistent trend in service request patterns, with moderate uncertainty. The manager should review the forecasted values and consider external factors that might affect future service requests.",
+  "configuration": {
+    "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+    "date_column": "year_month",
+    "target_column": "service_requests",
+    "filters": {
+      "agency": "DOT"
+    },
+    "aggregation": "sum",
+    "weight_column": null,
+    "frequency": "MS",
+    "horizon": 3,
+    "prediction_interval_alpha": 0.05,
+    "test_horizon": 3,
+    "validation_windows": 2,
+    "selection_metric": "mae",
+    "max_validation_mae": null,
+    "max_rolling_mae": 3300,
+    "rolling_performance_window": 6,
+    "deterioration_consecutive_windows": 3,
+    "promotion_improvement_margin": 0.02,
+    "exclude_current_period": true,
+    "non_negative_target": true,
+    "minimum_training_observations": 12,
+    "seasonal_period": 12,
+    "arima_p": 1,
+    "arima_q": 1,
+    "sarima_seasonal_p": 1,
+    "sarima_seasonal_q": 1,
+    "xgboost_n_estimators": 100,
+    "xgboost_max_depth": 3,
+    "xgboost_learning_rate": 0.05,
+    "candidate_models": [
+      "naive",
+      "seasonal_naive",
+      "ets",
+      "arima",
+      "sarima",
+      "prophet",
+      "xgboost"
+    ],
+    "monitoring_interval_minutes": 1440
+  },
+  "data_quality": {
+    "observations": 34,
+    "first_timestamp": "2024-01-01T00:00:00",
+    "last_timestamp": "2026-10-01T00:00:00",
+    "frequency": "MS",
+    "missing_values": 0
+  },
+  "deployed_validation_metrics": {
+    "mae": {
+      "mean": 6196.23105266714,
+      "std": 2376.7630184791064
+    },
+    "rmse": {
+      "mean": 9064.451235379223,
+      "std": 4671.859486898799
+    },
+    "smape": {
+      "mean": 46.1213303820747,
+      "std": 12.315351002500517
+    },
+    "relative_errors": [
+      -0.0156,
+      -0.2785,
+      -0.8283,
+      -0.4374,
+      -0.2422,
+      -0.1642
+    ]
+  },
+  "models": {
+    "llm_generated": {
+      "status": "evaluated in the model-selection run",
+      "validation": {
+        "mae": {
+          "mean": 6196.23105266714,
+          "std": 2376.7630184791064
+        },
+        "rmse": {
+          "mean": 9064.451235379223,
+          "std": 4671.859486898799
+        },
+        "smape": {
+          "mean": 46.1213303820747,
+          "std": 12.315351002500517
+        },
+        "relative_errors": [
+          -0.0156,
+          -0.2785,
+          -0.8283,
+          -0.4374,
+          -0.2422,
+          -0.1642
+        ]
+      }
+    }
+  },
+  "forecast_monitoring": {
+    "newly_evaluated": [],
+    "rolling_performance_by_horizon": {
+      "1": [
+        {
+          "model_name": "llm_generated",
+          "matched_forecasts": 1,
+          "window_end": "2026-10-01T00:00:00",
+          "mae": 10704.274193548386,
+          "rmse": 10704.274193548386,
+          "smape": 199.55258414229507,
+          "deterioration_alert": false
+        }
+      ]
+    },
+    "max_rolling_mae": 3300,
+    "deterioration_consecutive_windows": 3
+  },
+  "possible_level_shift": {
+    "possible_shift": false,
+    "baseline_median": 6251.5,
+    "recent_median": 8001.0,
+    "robust_scale": 2687.2124999999996,
+    "shift_in_robust_scales": 0.6510463910092709,
+    "reason": "No level shift exceeded the conservative screening threshold."
+  },
+  "forecast_origin": "2026-10-01T00:00:00",
+  "forecast_horizon": 3,
+  "forecasts": [
+    {
+      "timestamp": "2026-11-01T00:00:00",
+      "prediction": 9607.79356060606,
+      "lower_95": 2588.579780066288,
+      "upper_95": 16627.007341145832,
+      "interval_method": "validation_errors"
+    },
+    {
+      "timestamp": "2026-12-01T00:00:00",
+      "prediction": 9739.563948306597,
+      "lower_95": 2624.082016772505,
+      "upper_95": 16855.045879840687,
+      "interval_method": "validation_errors"
+    },
+    {
+      "timestamp": "2027-01-01T00:00:00",
+      "prediction": 9871.33433600713,
+      "lower_95": 2659.584253478721,
+      "upper_95": 17083.084418535538,
+      "interval_method": "validation_errors"
+    }
+  ],
+  "agent_decisions": {
+    "mode": "forecast_only",
+    "llm_called": false,
+    "model_version_id": "2026-10-28_230208_llm-generated_service_requests_DOT_56f70a",
+    "selection_rationale": "The custom_trend_model_lasso model achieved the lowest MAE (6196.23) and sMAPE (46.12) among all evaluated models. This indicates it provides the most accurate and reliable forecasts for service_requests for the DOT agency. The model's performance suggests a consistent trend in service request patterns, with moderate uncertainty. The manager should review the forecasted values and consider external factors that might affect future service requests."
+  },
+  "retraining_signal": false,
+  "retraining_signal_reason": "No sustained configured performance deterioration was detected.",
+  "monitoring_status": "Scheduled interval: 1440 minutes; start with --serve",
+  "manager_summary": "Forecast summary: Service Requests (agency: DOT)\nCoverage: Jan 2024 to Oct 2026; 34 observations.\nSelected model: llm_generated.\nRecent trend: the latest three-period average decreased 46.4% versus the prior three periods.\nRolling-validation MAE across 2 windows: mean 6,196.23, variation (standard deviation) 2,376.76.\nForecast by period: Nov 2026: 9,607.79 (plausible range 2,588.58 to 16,627.01); Dec 2026: 9,739.56 (plausible range 2,624.08 to 16,855.05); Jan 2027: 9,871.33 (plausible range 2,659.58 to 17,083.08).\nRanges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.\nThis forecast reused the saved winning model. The LLM agent did not rerun model selection, and no new final holdout evaluation was run.",
+  "forecast_chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_v5\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\artifacts\\runs\\2026-11-02_080655_forecast-only_service_requests_DOT_d715db\\forecast_chart.png",
+  "artifact_directory": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_v5\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\artifacts\\runs\\2026-11-02_080655_forecast-only_service_requests_DOT_d715db"
+}

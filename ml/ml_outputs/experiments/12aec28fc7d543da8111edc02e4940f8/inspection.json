@@ -1,0 +1,199 @@
+{
+  "manager_request": "Forecast service_requests for agency=DOT for the next 3 MS periods.",
+  "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+  "schema_columns": [
+    "year",
+    "month",
+    "year_month",
+    "agency",
+    "complaint_type",
+    "borough_analysis",
+    "service_requests",
+    "closed_status_requests",
+    "requests_with_closed_date",
+    "valid_resolution_time_requests",
+    "closure_rate_pct",
+    "closed_date_rate_pct",
+    "avg_resolution_hours"
+  ],
+  "date_column": "year_month",
+  "target_column": "service_requests",
+  "filters": {
+    "agency": "DOT"
+  },
+  "aggregation": "sum",
+  "data_profile": {
+    "observations": 30,
+    "start": "2024-01-01T00:00:00",
+    "end": "2026-06-01T00:00:00",
+    "frequency": "MS",
+    "minimum": 3630.0,
+    "maximum": 28629.0,
+    "mean": 7346.8,
+    "recent_observations": [
+      {
+        "timestamp": "2024-01-01T00:00:00",
+        "value": 4980.0
+      },
+      {
+        "timestamp": "2024-02-01T00:00:00",
+        "value": 5839.0
+      },
+      {
+        "timestamp": "2024-03-01T00:00:00",
+        "value": 8102.0
+      },
+      {
+        "timestamp": "2024-04-01T00:00:00",
+        "value": 8428.0
+      },
+      {
+        "timestamp": "2024-05-01T00:00:00",
+        "value": 7147.0
+      },
+      {
+        "timestamp": "2024-06-01T00:00:00",
+        "value": 6747.0
+      },
+      {
+        "timestamp": "2024-07-01T00:00:00",
+        "value": 6091.0
+      },
+      {
+        "timestamp": "2024-08-01T00:00:00",
+        "value": 5608.0
+      },
+      {
+        "timestamp": "2024-09-01T00:00:00",
+        "value": 5101.0
+      },
+      {
+        "timestamp": "2024-10-01T00:00:00",
+        "value": 4260.0
+      },
+      {
+        "timestamp": "2024-11-01T00:00:00",
+        "value": 3630.0
+      },
+      {
+        "timestamp": "2024-12-01T00:00:00",
+        "value": 5225.0
+      },
+      {
+        "timestamp": "2025-01-01T00:00:00",
+        "value": 5474.0
+      },
+      {
+        "timestamp": "2025-02-01T00:00:00",
+        "value": 5623.0
+      },
+      {
+        "timestamp": "2025-03-01T00:00:00",
+        "value": 7035.0
+      },
+      {
+        "timestamp": "2025-04-01T00:00:00",
+        "value": 6659.0
+      },
+      {
+        "timestamp": "2025-05-01T00:00:00",
+        "value": 7449.0
+      },
+      {
+        "timestamp": "2025-06-01T00:00:00",
+        "value": 7243.0
+      },
+      {
+        "timestamp": "2025-07-01T00:00:00",
+        "value": 6138.0
+      },
+      {
+        "timestamp": "2025-08-01T00:00:00",
+        "value": 5590.0
+      },
+      {
+        "timestamp": "2025-09-01T00:00:00",
+        "value": 5411.0
+      },
+      {
+        "timestamp": "2025-10-01T00:00:00",
+        "value": 4829.0
+      },
+      {
+        "timestamp": "2025-11-01T00:00:00",
+        "value": 4049.0
+      },
+      {
+        "timestamp": "2025-12-01T00:00:00",
+        "value": 4830.0
+      },
+      {
+        "timestamp": "2026-01-01T00:00:00",
+        "value": 5141.0
+      },
+      {
+        "timestamp": "2026-02-01T00:00:00",
+        "value": 6913.0
+      },
+      {
+        "timestamp": "2026-03-01T00:00:00",
+        "value": 28629.0
+      },
+      {
+        "timestamp": "2026-04-01T00:00:00",
+        "value": 15604.0
+      },
+      {
+        "timestamp": "2026-05-01T00:00:00",
+        "value": 11777.0
+      },
+      {
+        "timestamp": "2026-06-01T00:00:00",
+        "value": 10852.0
+      }
+    ]
+  },
+  "validation": {
+    "forecast_horizon": 3,
+    "final_test_horizon": 3,
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-01-01T00:00:00",
+      "2026-04-01T00:00:00"
+    ]
+  },
+  "available_existing_candidates": [
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_01.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_02.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_03.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_04.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_05.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_06.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_07.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_08.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_09.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_10.py",
+    "generated:265a351c74534880aff5bb2c6ae7ee83:attempt_11.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_01.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_02.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_03.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_04.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_05.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_06.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_07.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_08.py",
+    "generated:649b00c750ed4a8a8f28ccf48787441b:attempt_01.py",
+    "generated:649b00c750ed4a8a8f28ccf48787441b:attempt_02.py",
+    "generated:649b00c750ed4a8a8f28ccf48787441b:attempt_03.py",
+    "generated:649b00c750ed4a8a8f28ccf48787441b:attempt_04.py",
+    "generated:649b00c750ed4a8a8f28ccf48787441b:attempt_05.py",
+    "generated:649b00c750ed4a8a8f28ccf48787441b:attempt_06.py",
+    "generated:649b00c750ed4a8a8f28ccf48787441b:attempt_07.py",
+    "generated:649b00c750ed4a8a8f28ccf48787441b:attempt_08.py",
+    "generated:649b00c750ed4a8a8f28ccf48787441b:attempt_09.py",
+    "generated:d28bdc4fed584fc9a99e2482e2fe289f:attempt_01.py",
+    "generated:d28bdc4fed584fc9a99e2482e2fe289f:attempt_02.py",
+    "generated:d28bdc4fed584fc9a99e2482e2fe289f:attempt_03.py"
+  ],
+  "active_model": null
+}

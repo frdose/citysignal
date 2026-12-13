@@ -1,0 +1,6 @@
+Multi-level forecast: service requests
+Groups forecast: 40 of 41 (levels: citywide, borough_analysis, agency, borough_analysis x agency).
+Each group's model was chosen automatically by lowest rolling-validation error; the LLM agent was not used and no saved models were changed.
+Citywide: Oct 2026 117,266 (range 112,595 to 121,904); Nov 2026 117,964 (range 113,024 to 122,770); Dec 2026 121,238 (range 116,369 to 126,059).
+Subgroup forecasts were scaled so every level adds up to the citywide forecast (agency x borough cells by iterative proportional fitting). `prediction` is each group's own forecast; `reconciled_prediction` is the adjusted value to use when totals must match.
+Skipped groups: borough_analysis=UNSPECIFIED, agency=HPD (ValueError: Insufficient history: need at least 18 complete observations for a training window, validation, and final test; found 9.).

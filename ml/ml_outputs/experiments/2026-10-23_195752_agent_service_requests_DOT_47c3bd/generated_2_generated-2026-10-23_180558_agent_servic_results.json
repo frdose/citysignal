@@ -1,0 +1,81 @@
+{
+  "experiment_id": "generated:2",
+  "model_name": "llm_generated",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-01-01T00:00:00",
+      "2026-04-01T00:00:00"
+    ],
+    "models": {
+      "naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 12307.833333333332,
+            "std": 3576.8333333333335
+          },
+          "rmse": {
+            "mean": 14905.681326245274,
+            "std": 1111.6245021392251
+          },
+          "smape": {
+            "mean": 69.38861880824575,
+            "std": 8.064541130119615
+          },
+          "relative_errors": [
+            -0.0605,
+            -0.3013,
+            -0.8313,
+            0.8347,
+            1.4309,
+            1.6381
+          ]
+        },
+        "error": null
+      },
+      "seasonal_naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 6683.166666666666,
+            "std": 1055.8333333333335
+          },
+          "rmse": {
+            "mean": 9297.40888896132,
+            "std": 3193.598876627493
+          },
+          "smape": {
+            "mean": 52.203525666188085,
+            "std": 2.8862682283066157
+          },
+          "relative_errors": [
+            0.0648,
+            -0.1866,
+            -0.7543,
+            -0.5733,
+            -0.3675,
+            -0.3326
+          ]
+        },
+        "error": null
+      },
+      "llm_generated": {
+        "status": "failed",
+        "validation": {},
+        "error": [
+          {
+            "window": 1,
+            "error": "ValueError: ValueError: Expected 2D array, got 1D array instead:\narray=[4980. 5839. 8102. 8428. 7147. 6747. 6091. 5608. 5101. 4260. 3630. 5225.\n 5474. 5623. 7035. 6659. 7449. 7243.].\nReshape your data either using array.reshape(-1, 1) if your data has a single feature or array.reshape(1, -1) if it contains a single sample."
+          },
+          {
+            "window": 2,
+            "error": "ValueError: ValueError: Expected 2D array, got 1D array instead:\narray=[4980. 5839. 8102. 8428. 7147. 6747. 6091. 5608. 5101. 4260. 3630. 5225.\n 5474. 5623. 7035. 6659. 7449. 7243. 6138. 5590. 5411.].\nReshape your data either using array.reshape(-1, 1) if your data has a single feature or array.reshape(1, -1) if it contains a single sample."
+          }
+        ]
+      }
+    }
+  },
+  "source": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Full_Handoff_17_Oct_2026 (2)\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\generated\\2026-10-23_195752_agent_service_requests_DOT_47c3bd\\attempt_03_generated-2026-10-23_180558_agent_servic.py"
+}

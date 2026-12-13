@@ -1,0 +1,149 @@
+{
+  "version_id": "72f314019edc43e68567163e469cfb7f",
+  "model_name": "gemini_generated",
+  "created_at_utc": "2026-10-17T09:01:48.723122+00:00",
+  "forecast_origin": "2026-09-01T00:00:00",
+  "training_observations": 33,
+  "training_start": "2024-01-01T00:00:00",
+  "training_end": "2026-09-01T00:00:00",
+  "forecast_horizon": 3,
+  "configuration": {
+    "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+    "date_column": "year_month",
+    "target_column": "service_requests",
+    "filters": {},
+    "aggregation": "sum",
+    "weight_column": null,
+    "frequency": "MS",
+    "horizon": 3,
+    "prediction_interval_alpha": 0.05,
+    "test_horizon": 3,
+    "validation_windows": 2,
+    "selection_metric": "mae",
+    "max_validation_mae": null,
+    "max_rolling_mae": null,
+    "rolling_performance_window": 6,
+    "deterioration_consecutive_windows": 3,
+    "promotion_improvement_margin": 0.02,
+    "exclude_current_period": true,
+    "non_negative_target": true,
+    "minimum_training_observations": 12,
+    "seasonal_period": 12,
+    "arima_p": 1,
+    "arima_q": 1,
+    "sarima_seasonal_p": 1,
+    "sarima_seasonal_q": 1,
+    "xgboost_n_estimators": 100,
+    "xgboost_max_depth": 3,
+    "xgboost_learning_rate": 0.05,
+    "candidate_models": [
+      "naive",
+      "ets",
+      "arima",
+      "sarima",
+      "prophet",
+      "xgboost"
+    ],
+    "monitoring_interval_minutes": 1440
+  },
+  "agent_decisions": {
+    "model": "gemini-3.8-flash",
+    "code_generation": {
+      "rationale": "The previous failure was caused by the presence of non-numeric/non-boolean constants (namely `None` and potential docstring/string constants). The repaired code completely eliminates `None` and any string literals, using exclusively integer, float, and boolean constants and explicit list operations. The forecasting method uses classical multiplicative seasonal decomposition with linear OLS trend on deseasonalized observations, accurately matching the annual 12-month seasonality and upward year-over-year drift present in the series.",
+      "source_path": "C:\\Users\\Zeina\\Downloads\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\generated\\3afb753f257643d6a4fced844de8afb6_forecast.py",
+      "execution_sandbox": "restricted Python AST and safe builtins"
+    },
+    "selection": {
+      "selected_model": "gemini_generated",
+      "rationale": "gemini_generated achieved the lowest validation MAE of 7744.83, vastly outperforming all competing models including ets (13722.56) and the naive baseline (18764.67), while maintaining solid stability across windows with a validation standard deviation of 4723.05.",
+      "selection_metric": "mae",
+      "validation_evidence": {
+        "naive": {
+          "validation_mean": 18764.666666666668,
+          "validation_std": 12357.0,
+          "validation_mae": 18764.666666666668
+        },
+        "ets": {
+          "validation_mean": 13722.555099392994,
+          "validation_std": 3688.248834086534,
+          "validation_mae": 13722.555099392994
+        },
+        "arima": {
+          "validation_mean": 16705.777070718912,
+          "validation_std": 5786.506485890315,
+          "validation_mae": 16705.777070718912
+        },
+        "xgboost": {
+          "validation_mean": 14047.588541666666,
+          "validation_std": 9649.088541666666,
+          "validation_mae": 14047.588541666666
+        },
+        "gemini_generated": {
+          "validation_mean": 7744.827547019439,
+          "validation_std": 4723.050543402593,
+          "validation_mae": 7744.827547019439
+        }
+      }
+    },
+    "deployment": {
+      "action": "deploy_initial",
+      "deployed_model": "gemini_generated",
+      "promote": true,
+      "rationale": "There is no existing incumbent, and gemini_generated achieved the best rolling-validation performance with a validation mean MAE of 7744.83, warranting an initial deployment.",
+      "validation_metric": "mae",
+      "validation_evidence": {
+        "naive": {
+          "validation_mean": 18764.666666666668,
+          "validation_std": 12357.0,
+          "validation_mae": 18764.666666666668
+        },
+        "ets": {
+          "validation_mean": 13722.555099392994,
+          "validation_std": 3688.248834086534,
+          "validation_mae": 13722.555099392994
+        },
+        "arima": {
+          "validation_mean": 16705.777070718912,
+          "validation_std": 5786.506485890315,
+          "validation_mae": 16705.777070718912
+        },
+        "xgboost": {
+          "validation_mean": 14047.588541666666,
+          "validation_std": 9649.088541666666,
+          "validation_mae": 14047.588541666666
+        },
+        "gemini_generated": {
+          "validation_mean": 7744.827547019439,
+          "validation_std": 4723.050543402593,
+          "validation_mae": 7744.827547019439
+        }
+      }
+    }
+  },
+  "model_parameters": {
+    "generated_source": "def forecast(series, horizon, seasonal_period):\n    n = len(series)\n    if n == 0:\n        return [0.0] * horizon\n    if horizon <= 0:\n        return []\n    if n == 1:\n        return [float(series[0])] * horizon\n\n    s = seasonal_period\n    if s <= 1 or n < s:\n        mean_x = (n - 1) / 2.0\n        mean_y = sum(series) / float(n)\n        denom = sum([(i - mean_x) ** 2 for i in range(n)])\n        slope = sum([(i - mean_x) * (series[i] - mean_y) for i in range(n)]) / denom if denom != 0.0 else 0.0\n        intercept = mean_y - slope * mean_x\n        preds = []\n        for h in range(1, horizon + 1):\n            val = intercept + slope * (n - 1 + h)\n            if min(series) >= 0.0 and val < 0.0:\n                val = 0.0\n            preds.append(float(val))\n        return preds\n\n    mean_x = (n - 1) / 2.0\n    mean_y = sum(series) / float(n)\n    denom = sum([(i - mean_x) ** 2 for i in range(n)])\n    c1 = sum([(i - mean_x) * (series[i] - mean_y) for i in range(n)]) / denom if denom != 0.0 else 0.0\n    c0 = mean_y - c1 * mean_x\n\n    floor_val = 0.01 * mean_y\n    if floor_val < 0.000001:\n        floor_val = 0.000001\n\n    ratios = []\n    for i in range(n):\n        trend_val = c0 + c1 * float(i)\n        if trend_val < floor_val:\n            trend_val = floor_val\n        ratios.append(series[i] / trend_val)\n\n    season_sums = [0.0] * s\n    season_counts = [0] * s\n    for i in range(n):\n        idx = i % s\n        season_sums[idx] = season_sums[idx] + ratios[i]\n        season_counts[idx] = season_counts[idx] + 1\n\n    seasonal_factors = [0.0] * s\n    for m in range(s):\n        if season_counts[m] > 0:\n            seasonal_factors[m] = season_sums[m] / float(season_counts[m])\n        else:\n            seasonal_factors[m] = 1.0\n\n    mean_factor = sum(seasonal_factors) / float(s)\n    if mean_factor > 0.0:\n        seasonal_factors = [f / mean_factor for f in seasonal_factors]\n\n    deseasonalized = []\n    for i in range(n):\n        sf = seasonal_factors[i % s]\n        if sf <= 0.000001:\n            sf = 0.000001\n        deseasonalized.append(series[i] / sf)\n\n    mean_d = sum(deseasonalized) / float(n)\n    denom_d = sum([(i - mean_x) ** 2 for i in range(n)])\n    b = sum([(i - mean_x) * (deseasonalized[i] - mean_d) for i in range(n)]) / denom_d if denom_d != 0.0 else 0.0\n    a = mean_d - b * mean_x\n\n    min_hist = min(series)\n    preds = []\n    for h in range(1, horizon + 1):\n        target_idx = n - 1 + h\n        sf = seasonal_factors[target_idx % s]\n        pred = (a + b * float(target_idx)) * sf\n        if min_hist >= 0.0 and pred < 0.0:\n            pred = 0.0\n        preds.append(float(pred))\n\n    return preds",
+    "forecasting_method": "Gemini-generated and sandbox-validated Python"
+  },
+  "selection_rationale": "gemini_generated achieved the lowest validation MAE of 7744.83, vastly outperforming all competing models including ets (13722.56) and the naive baseline (18764.67), while maintaining solid stability across windows with a validation standard deviation of 4723.05.",
+  "promotion_reason": "There is no existing incumbent, and gemini_generated achieved the best rolling-validation performance with a validation mean MAE of 7744.83, warranting an initial deployment.",
+  "deployment_event": "promoted",
+  "validation_metrics": {
+    "mae": {
+      "mean": 7744.827547019439,
+      "std": 4723.050543402593
+    },
+    "rmse": {
+      "mean": 8449.531491109065,
+      "std": 5070.925551204753
+    },
+    "smape": {
+      "mean": 7.21117930749448,
+      "std": 3.850058231318905
+    }
+  },
+  "final_test_metrics": {
+    "mae": 1449.3225612987492,
+    "rmse": 2054.6604476895027,
+    "smape": 1.8913351637141005
+  }
+}

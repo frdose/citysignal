@@ -1,0 +1,205 @@
+{
+  "version": "1.1",
+  "description": "Operational inputs for the Action Agent's budget, facilities and resource verification and for the risk-based approval policy. Values marked null are NOT known and must be supplied by a manager from an approved source; the Action Agent never estimates them. Interventions that genuinely cost nothing are configured with effort_person_days 0 and other_costs_usd 0 plus a 'basis' explaining why; they need no allocation. Where a value is null the action is flagged for human review with the specific missing items.",
+  "cost_basis": {
+    "working_days_per_year": null,
+    "staff_cost_method": "personal_service_budget_per_budgeted_position",
+    "_help": "Staff day cost = (agency personal-service budget / budgeted positions, both read from the NYC expense budget dataset) / working_days_per_year. Set working_days_per_year to your organisation's figure."
+  },
+  "allocations": {
+    "_help": "Money and staff time actually set aside for CitySignal follow-up actions, per agency and period. The NYC budget dataset only shows appropriations, so these figures must come from the agency or finance office.",
+    "NYPD": {
+      "intervention_budget_usd": null,
+      "staff_days_available": null,
+      "period_label": null,
+      "source": null
+    },
+    "HPD": {
+      "intervention_budget_usd": null,
+      "staff_days_available": null,
+      "period_label": null,
+      "source": null
+    },
+    "DSNY": {
+      "intervention_budget_usd": null,
+      "staff_days_available": null,
+      "period_label": null,
+      "source": null
+    },
+    "DOT": {
+      "intervention_budget_usd": null,
+      "staff_days_available": null,
+      "period_label": null,
+      "source": null
+    },
+    "DPR": {
+      "intervention_budget_usd": null,
+      "staff_days_available": null,
+      "period_label": null,
+      "source": null
+    }
+  },
+  "interventions": {
+    "_help": "One entry per Action Agent template. effort_person_days and other_costs_usd: manager estimates of what the intervention needs. required_facilities: null = not yet specified (blocks automatic approval); [] = no facility needed; or a list of {\"type\": \"agency_facility_in_scope\", \"min_count\": 1} / {\"type\": \"facility_type\", \"value\": \"<FacDB facgroup, facsubgrp or factype>\", \"min_count\": 1}. variants: cheaper ways to address the same problem, defined by managers (see OPERATIONS.md). substitute_templates: other templates that may replace this one; they must address the same signal and belong to the same category. 'basis' (optional text) records why an intervention is configured as zero-cost or needs no facility.",
+    "escalation_brief": {
+      "effort_person_days": 0,
+      "other_costs_usd": 0,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "the template states the brief supports a management decision and does not commit resources or contact any agency"
+    },
+    "investigate_demand": {
+      "effort_person_days": null,
+      "other_costs_usd": null,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "the template describes desk analysis of CitySignal data and names no facility; effort and other costs are not known and must be supplied by a manager"
+    },
+    "review_workload": {
+      "effort_person_days": null,
+      "other_costs_usd": null,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "the template describes desk analysis of CitySignal data and names no facility; effort and other costs are not known and must be supplied by a manager"
+    },
+    "plan_capacity": {
+      "effort_person_days": null,
+      "other_costs_usd": null,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "the template describes desk analysis of CitySignal data and names no facility; effort and other costs are not known and must be supplied by a manager"
+    },
+    "investigate_delay": {
+      "effort_person_days": null,
+      "other_costs_usd": null,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "the template describes desk analysis of CitySignal data and names no facility; effort and other costs are not known and must be supplied by a manager"
+    },
+    "review_dissatisfaction": {
+      "effort_person_days": null,
+      "other_costs_usd": null,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "the template describes desk analysis of CitySignal data and names no facility; effort and other costs are not known and must be supplied by a manager"
+    },
+    "review_call_center": {
+      "effort_person_days": null,
+      "other_costs_usd": null,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "the template describes desk analysis of CitySignal data and names no facility; effort and other costs are not known and must be supplied by a manager"
+    },
+    "assign_owner": {
+      "effort_person_days": 0,
+      "other_costs_usd": 0,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "naming an owner is an administrative entry in the Action Tracker; no spend or new staff time is committed by the action itself"
+    },
+    "recheck_kpis": {
+      "effort_person_days": 0,
+      "other_costs_usd": 0,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "re-running Phase 4 and Phase 5 is performed by CitySignal's own pipeline and tracker; no agency staff time or spend is committed"
+    },
+    "monitor_watch": {
+      "effort_person_days": 0,
+      "other_costs_usd": 0,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "the template states no intervention is proposed and no resources are committed"
+    },
+    "refresh_metric": {
+      "effort_person_days": 0,
+      "other_costs_usd": 0,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "refreshing data and re-running Phase 4 is performed by CitySignal's own pipeline and tracker; no agency staff time or spend is committed"
+    },
+    "refresh_rerun": {
+      "effort_person_days": 0,
+      "other_costs_usd": 0,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "re-running Phase 5 is performed by CitySignal's own pipeline and tracker; no agency staff time or spend is committed"
+    },
+    "data_integrity": {
+      "effort_person_days": null,
+      "other_costs_usd": null,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "the template describes desk analysis of CitySignal data and names no facility; effort and other costs are not known and must be supplied by a manager"
+    },
+    "decision_required": {
+      "effort_person_days": 0,
+      "other_costs_usd": 0,
+      "required_facilities": [],
+      "expected_outcome": null,
+      "safety_critical": false,
+      "variants": [],
+      "substitute_templates": [],
+      "basis": "re-running the Decision Agent is performed by CitySignal's own pipeline and tracker; no agency staff time or spend is committed"
+    }
+  },
+  "approval_policy": {
+    "_help": "LOW risk: automatic approval when every essential check passes (cost known, budget, facilities, staff, feasibility, safety, no missing information); eligible_templates ['*'] means any template that is not in never_automatic_categories. MEDIUM risk: always a human decision in the app and by Gmail (no automatic rules are allowed). HIGH risk: always a human decision, shown to managers first. None of this can be changed here.",
+    "automatic_approval_enabled": true,
+    "low_risk": {
+      "eligible_templates": [
+        "*"
+      ],
+      "max_cost_usd": null
+    },
+    "medium_risk": {
+      "rules": [],
+      "_help": "Intentionally empty and must stay empty: MEDIUM risk always requires human approval."
+    },
+    "never_automatic_categories": [
+      "ESCALATION",
+      "DATA_INTEGRITY",
+      "DECISION_REQUIRED"
+    ],
+    "required_evidence_quality": "sufficient_for_review"
+  }
+}

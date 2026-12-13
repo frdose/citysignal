@@ -1,0 +1,46 @@
+{
+  "scope": "Automated integration checks only; not a measurement of detection precision, recall or semantic correctness.",
+  "status": "pass",
+  "checks": [
+    {
+      "requirement": "Saved trend/anomaly coverage",
+      "status": "pass",
+      "detail": "Requires assessable saved scans for both analyses and all four metrics; per-group excluded rows remain visible in coverage."
+    },
+    {
+      "requirement": "Saved forecast coverage",
+      "status": "pass",
+      "detail": "Latest valid saved forecasts selected per configuration; no forecasting pipeline invoked."
+    },
+    {
+      "requirement": "Evidence references resolve",
+      "status": "pass",
+      "detail": "Every case evidence ID and evidence source ID must resolve in this report."
+    },
+    {
+      "requirement": "Selected source files unchanged",
+      "status": "pass",
+      "detail": "SHA-256 of every selected source rechecked after assessment. Separate regression tests cover read-only behavior."
+    },
+    {
+      "requirement": "Operational and customer evidence attached",
+      "status": "pass",
+      "detail": "Every detected case should have both evidence types; missing support is preserved as a limitation."
+    },
+    {
+      "requirement": "Local Qwen3 8B explanations completed",
+      "status": "pass",
+      "detail": "Evidence-only mode cannot pass this check. Transport restricts requests to loopback; AI prose still requires review."
+    },
+    {
+      "requirement": "Phase 5 handoff fields",
+      "status": "pass",
+      "detail": "Structured cases include signals, evidence, limitations and risk indicators; action and final priority belong to Phase 5."
+    }
+  ],
+  "human_review": [
+    "Validate detection thresholds with the project team.",
+    "Review Qwen interpretation against cited evidence.",
+    "Review stale observations, excluded groups and forecast uncertainty before decisions."
+  ]
+}

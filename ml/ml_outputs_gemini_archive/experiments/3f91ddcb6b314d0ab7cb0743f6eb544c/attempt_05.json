@@ -1,0 +1,7 @@
+{
+  "attempt": 5,
+  "name": "weighted_seasonal_ratio_decay95",
+  "status": "rejected",
+  "error": "ValueError: Generated forecasting code uses prohibited syntax: GeneratorExp.",
+  "source": "C:\\Users\\Zeina\\Downloads\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml_outputs\\generated\\3f91ddcb6b314d0ab7cb0743f6eb544c\\attempt_05.py"
+}

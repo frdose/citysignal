@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "default_city": "nyc",
+  "cities": {
+    "nyc": {
+      "name": "New York City",
+      "short_name": "NYC",
+      "status": "available",
+      "timezone": "America/New_York",
+      "area_level": "Borough",
+      "local_area_level": "ZIP code",
+      "source_label": "NYC 311 service requests and resolution satisfaction survey (CitySignal Stage 1 processed data)",
+      "sources": {
+        "monthly_flow": "processed/service_requests/service_requests_backlog_monthly.csv",
+        "monthly_service": "processed/service_requests/service_requests_monthly_aggregate.csv",
+        "monthly_satisfaction": "processed/resolution_satisfaction/resolution_satisfaction_monthly_aggregate.csv",
+        "recent_requests_glob": "processed/service_requests_incremental/*_processed.csv"
+      }
+    }
+  },
+  "note": "CitySignal covers New York City only. The city key is kept so another city could be configured later."
+}

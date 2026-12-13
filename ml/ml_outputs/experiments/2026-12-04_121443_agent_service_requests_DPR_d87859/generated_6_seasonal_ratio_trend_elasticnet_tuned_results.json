@@ -1,0 +1,93 @@
+{
+  "experiment_id": "generated:6",
+  "model_name": "llm_generated",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-03-01T00:00:00",
+      "2026-06-01T00:00:00"
+    ],
+    "models": {
+      "naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 1785.8333333333333,
+            "std": 579.8333333333333
+          },
+          "rmse": {
+            "mean": 2005.3074677911195,
+            "std": 750.0927451241172
+          },
+          "smape": {
+            "mean": 41.49441844083543,
+            "std": 2.1458178269394317
+          },
+          "relative_errors": [
+            0.3166,
+            0.9418,
+            -0.3303,
+            -0.4161,
+            -0.4452,
+            -0.0791
+          ]
+        },
+        "error": null
+      },
+      "seasonal_naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 1930.3333333333335,
+            "std": 1113.0
+          },
+          "rmse": {
+            "mean": 2106.0985084475183,
+            "std": 1124.9726245773595
+          },
+          "smape": {
+            "mean": 43.12560153104832,
+            "std": 12.574093568285424
+          },
+          "relative_errors": [
+            -0.3016,
+            0.1517,
+            -0.3474,
+            -0.5165,
+            -0.4625,
+            -0.3145
+          ]
+        },
+        "error": null
+      },
+      "llm_generated": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 1509.684818802227,
+            "std": 787.7570843938935
+          },
+          "rmse": {
+            "mean": 1637.919642354379,
+            "std": 881.9546449625341
+          },
+          "smape": {
+            "mean": 33.72942629392375,
+            "std": 4.961929476353422
+          },
+          "relative_errors": [
+            -0.2533,
+            0.3634,
+            -0.2344,
+            -0.4231,
+            -0.3542,
+            -0.1766
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "source": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\generated\\2026-12-04_121443_agent_service_requests_DPR_d87859\\attempt_06_seasonal_ratio_trend_elasticnet_tuned.py"
+}

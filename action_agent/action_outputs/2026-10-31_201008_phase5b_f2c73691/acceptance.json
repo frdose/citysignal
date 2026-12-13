@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "requirement": "Every Phase 5 decision record was planned",
+      "pass": true
+    },
+    {
+      "requirement": "Every action links to a decision in the input report",
+      "pass": true
+    },
+    {
+      "requirement": "Decisions, risk levels and evidence gates were preserved",
+      "pass": true
+    },
+    {
+      "requirement": "Escalation actions only come from ESCALATE_FOR_REVIEW decisions",
+      "pass": true
+    },
+    {
+      "requirement": "Operational actions only come from current, sufficient evidence",
+      "pass": true
+    },
+    {
+      "requirement": "HIGH-risk and escalation actions require strategic_manager approval",
+      "pass": true
+    },
+    {
+      "requirement": "Every action awaits human review",
+      "pass": true
+    },
+    {
+      "requirement": "Action execution remains unconfigured",
+      "pass": true
+    },
+    {
+      "requirement": "Phase 5 input unchanged during the run",
+      "pass": true
+    }
+  ],
+  "scope": "Engineering integration checks, not validation of action wording, priorities or outcomes."
+}

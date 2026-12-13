@@ -1,0 +1,7 @@
+{
+  "attempt": 5,
+  "name": "pure_python_seasonal_diff",
+  "status": "rejected",
+  "error": "ValueError: Generated code must define only forecast(series, horizon, seasonal_period), with no decorators or default arguments.",
+  "source": "C:\\Users\\Zeina\\Downloads\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\generated\\649b00c750ed4a8a8f28ccf48787441b\\attempt_05.py"
+}

@@ -1,0 +1,8 @@
+Forecast summary: Service Requests (agency: DOT)
+Coverage: Jan 2024 to Oct 2026; 34 observations.
+Selected model: llm_generated.
+Recent trend: the latest three-period average decreased 46.4% versus the prior three periods.
+Rolling-validation MAE across 2 windows: mean 6,196.23, variation (standard deviation) 2,376.76.
+Forecast by period: Nov 2026: 9,607.79 (plausible range 2,588.58 to 16,627.01); Dec 2026: 9,739.56 (plausible range 2,624.08 to 16,855.05); Jan 2027: 9,871.33 (plausible range 2,659.58 to 17,083.08).
+Ranges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.
+This forecast reused the saved winning model. The LLM agent did not rerun model selection, and no new final holdout evaluation was run.

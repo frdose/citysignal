@@ -1,0 +1,161 @@
+{
+  "run_id": "2026-10-23_214051_forecast-only_service_requests_DOT_b2cf21",
+  "created_at_utc": "2026-10-23T17:40:52.461836+00:00",
+  "selected_model": "gemini_generated",
+  "deployed_model": "gemini_generated",
+  "model_version": "2026-10-23_214038_llm-generated_service_requests_DOT_717abb",
+  "forecast_only": true,
+  "reliable": true,
+  "deployment_status": "existing winning model reused; no promotion",
+  "deployment_decision": "Used the already selected active model; agent selection was not rerun.",
+  "rationale": "The model with the lowest MAE (5178.33) and the lowest SMAPE (35.44) across the validation windows is the best-performing candidate. This model suggests a consistent trend with moderate uncertainty. The manager should review the forecasted values for the next 3 MS periods and consider any external factors that may affect service requests.",
+  "configuration": {
+    "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+    "date_column": "year_month",
+    "target_column": "service_requests",
+    "filters": {
+      "agency": "DOT"
+    },
+    "aggregation": "sum",
+    "weight_column": null,
+    "frequency": "MS",
+    "horizon": 3,
+    "prediction_interval_alpha": 0.05,
+    "test_horizon": 3,
+    "validation_windows": 2,
+    "selection_metric": "mae",
+    "max_validation_mae": null,
+    "max_rolling_mae": null,
+    "rolling_performance_window": 6,
+    "deterioration_consecutive_windows": 3,
+    "promotion_improvement_margin": 0.02,
+    "exclude_current_period": true,
+    "non_negative_target": true,
+    "minimum_training_observations": 12,
+    "seasonal_period": 12,
+    "arima_p": 1,
+    "arima_q": 1,
+    "sarima_seasonal_p": 1,
+    "sarima_seasonal_q": 1,
+    "xgboost_n_estimators": 100,
+    "xgboost_max_depth": 3,
+    "xgboost_learning_rate": 0.05,
+    "candidate_models": [
+      "naive",
+      "seasonal_naive",
+      "ets",
+      "arima",
+      "sarima",
+      "prophet",
+      "xgboost"
+    ],
+    "monitoring_interval_minutes": 1440
+  },
+  "data_quality": {
+    "observations": 33,
+    "first_timestamp": "2024-01-01T00:00:00",
+    "last_timestamp": "2026-09-01T00:00:00",
+    "frequency": "MS",
+    "missing_values": 0
+  },
+  "deployed_validation_metrics": {
+    "mae": {
+      "mean": 5178.328377006492,
+      "std": 2520.8374025990306
+    },
+    "rmse": {
+      "mean": 8033.106927048849,
+      "std": 4388.270397725263
+    },
+    "smape": {
+      "mean": 35.44008244547548,
+      "std": 13.531796625913392
+    },
+    "relative_errors": [
+      0.0825,
+      -0.1731,
+      -0.7502,
+      -0.3952,
+      -0.1036,
+      -0.0541
+    ]
+  },
+  "models": {
+    "gemini_generated": {
+      "status": "evaluated in the model-selection run",
+      "validation": {
+        "mae": {
+          "mean": 5178.328377006492,
+          "std": 2520.8374025990306
+        },
+        "rmse": {
+          "mean": 8033.106927048849,
+          "std": 4388.270397725263
+        },
+        "smape": {
+          "mean": 35.44008244547548,
+          "std": 13.531796625913392
+        },
+        "relative_errors": [
+          0.0825,
+          -0.1731,
+          -0.7502,
+          -0.3952,
+          -0.1036,
+          -0.0541
+        ]
+      }
+    }
+  },
+  "forecast_monitoring": {
+    "newly_evaluated": [],
+    "rolling_performance_by_horizon": {},
+    "max_rolling_mae": null,
+    "deterioration_consecutive_windows": 3
+  },
+  "possible_level_shift": {
+    "possible_shift": false,
+    "baseline_median": 5864.0,
+    "recent_median": 9552.0,
+    "robust_scale": 1544.8691999999999,
+    "shift_in_robust_scales": 2.387257121832709,
+    "reason": "No level shift exceeded the conservative screening threshold."
+  },
+  "forecast_origin": "2026-09-01T00:00:00",
+  "forecast_horizon": 3,
+  "forecasts": [
+    {
+      "timestamp": "2026-10-01T00:00:00",
+      "prediction": 7509.800500603594,
+      "lower_95": 2542.442959479347,
+      "upper_95": 12477.15804172784,
+      "interval_method": "validation_errors"
+    },
+    {
+      "timestamp": "2026-11-01T00:00:00",
+      "prediction": 6296.7865452358565,
+      "lower_95": 2131.7770848895993,
+      "upper_95": 10461.796005582113,
+      "interval_method": "validation_errors"
+    },
+    {
+      "timestamp": "2026-12-01T00:00:00",
+      "prediction": 7511.355646700219,
+      "lower_95": 2542.969454190359,
+      "upper_95": 12479.741839210077,
+      "interval_method": "validation_errors"
+    }
+  ],
+  "agent_decisions": {
+    "mode": "forecast_only",
+    "gemini_called": false,
+    "model_version_id": "2026-10-23_214038_llm-generated_service_requests_DOT_717abb",
+    "selection_rationale": "The model with the lowest MAE (5178.33) and the lowest SMAPE (35.44) across the validation windows is the best-performing candidate. This model suggests a consistent trend with moderate uncertainty. The manager should review the forecasted values for the next 3 MS periods and consider any external factors that may affect service requests."
+  },
+  "retraining_signal": false,
+  "retraining_signal_reason": "No sustained configured performance deterioration was detected.",
+  "monitoring_status": "Scheduled interval: 1440 minutes; start with --serve",
+  "manager_summary": "Forecast summary: Service Requests (agency: DOT)\nCoverage: Jan 2024 to Sep 2026; 33 observations.\nSelected model: gemini_generated.\nRecent trend: the latest three-period average decreased 27.6% versus the prior three periods.\nRolling-validation MAE across 2 windows: mean 5,178.33, variation (standard deviation) 2,520.84.\nForecast by period: Oct 2026: 7,509.80 (plausible range 2,542.44 to 12,477.16); Nov 2026: 6,296.79 (plausible range 2,131.78 to 10,461.80); Dec 2026: 7,511.36 (plausible range 2,542.97 to 12,479.74).\nRanges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.\nThis forecast reused the saved winning model. The LLM agent did not rerun model selection, and no new final holdout evaluation was run.",
+  "forecast_chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Full_Handoff_17_Oct_2026 (2)\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\artifacts\\runs\\2026-10-23_214051_forecast-only_service_requests_DOT_b2cf21\\forecast_chart.png",
+  "artifact_directory": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Full_Handoff_17_Oct_2026 (2)\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\artifacts\\runs\\2026-10-23_214051_forecast-only_service_requests_DOT_b2cf21"
+}

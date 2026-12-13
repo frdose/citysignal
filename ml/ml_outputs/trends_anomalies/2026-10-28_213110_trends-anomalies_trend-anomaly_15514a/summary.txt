@@ -1,0 +1,62 @@
+CitySignal trends and anomalies
+Summary: Deterministic scan only; the LLM agent was not used.
+
+======================================================================
+TRENDS (sustained or gradual changes)
+======================================================================
+
+Service request volume [Essential]
+  [emerging decrease] borough_analysis=QUEENS
+    Last three months vs same months last year: +13%, +9%, +5% (normal growth +26%); vs seasonal expectation: -10%, -14%, -17%. About 11,085 requests fewer than expected over three months.
+  [sustained increase] complaint_type=DAMAGED TREE | borough_analysis=BRONX
+    Last three months vs same months last year: +80%, +118%, +92% (normal growth +7%); vs seasonal expectation: +68%, +104%, +79%. About 654 requests more than expected over three months.
+  [sustained decrease] complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS
+    Last three months vs same months last year: +1%, -1%, -7% (normal growth +12%); vs seasonal expectation: -10%, -11%, -17%. About 7,056 requests fewer than expected over three months.
+  [sustained increase] complaint_type=MISSED COLLECTION | borough_analysis=BROOKLYN
+    Last three months vs same months last year: -9%, -16%, +7% (normal growth -27%); vs seasonal expectation: +26%, +15%, +47%. About 811 requests more than expected over three months.
+
+Resolution time [High] - note: The latest two months are excluded because many of those requests are still open.
+  [worsening delay] complaint_type=HEAT/HOT WATER | borough_analysis=STATEN ISLAND
+    Average resolution hours, last three mature months to 2026-07: 51.8, 51.2, 47.9; vs seasonal expectation: +31%, +59%, +29% (from 73, 68, 59 resolved requests).
+  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX
+    Average resolution hours, last three mature months to 2026-07: 2.9, 3.3, 3.7; vs seasonal expectation: +42%, +139%, +96% (from 8,651, 8,253, 7,536 resolved requests).
+  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN
+    Average resolution hours, last three mature months to 2026-07: 2.0, 1.9, 1.8; vs seasonal expectation: +36%, +64%, +48% (from 7,128, 6,779, 5,902 resolved requests).
+  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS
+    Average resolution hours, last three mature months to 2026-07: 3.2, 3.5, 3.0; vs seasonal expectation: +57%, +110%, +33% (from 16,999, 17,842, 16,132 resolved requests).
+
+Resolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.
+  [sustained decline] complaint_type=ILLEGAL PARKING
+    Satisfied with resolution, last three months to 2026-08: 13%, 15%, 11% from 3,142, 2,793, 5,443 responses, vs a 12-month baseline of 17% (49,382 responses). Last six months vs the same six months a year earlier: -0.2 points.
+  [sustained decline] borough_analysis=MANHATTAN
+    Satisfied with resolution, last three months to 2026-08: 30%, 34%, 24% from 387, 319, 560 responses, vs a 12-month baseline of 38% (7,361 responses). Last six months vs the same six months a year earlier: -7.4 points.
+  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX
+    Satisfied with resolution, last three months to 2026-08: 26%, 33%, 29% from 180, 168, 301 responses, vs a 12-month baseline of 43% (2,914 responses). Last six months vs the same six months a year earlier: -2.5 points.
+  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN
+    Satisfied with resolution, last three months to 2026-08: 25%, 20%, 18% from 275, 208, 407 responses, vs a 12-month baseline of 39% (3,580 responses). Last six months vs the same six months a year earlier: -12.6 points.
+
+Customer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.
+  No flagged groups.
+  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift.
+
+======================================================================
+ANOMALIES (one unusual month)
+======================================================================
+
+Service request volume [Essential]
+  [one month spike] complaint_type=DAMAGED TREE | borough_analysis=QUEENS
+    Last three months vs same months last year: +18%, +32%, +127% (normal growth +4%); vs seasonal expectation: +12%, +26%, +117%. About 1,853 requests more than expected over three months.
+  [one month spike] complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND
+    Last three months vs same months last year: -19%, -22%, +13% (normal growth -25%); vs seasonal expectation: +8%, +3%, +51%. About 224 requests more than expected over three months.
+
+Resolution time [High] - note: The latest two months are excluded because many of those requests are still open.
+  No flagged groups.
+  Citywide status: Average resolution hours, last three mature months to 2026-07: 38.4, 37.4, 40.9; vs seasonal expectation: -37%, -47%, -47% (from 83,498, 80,734, 72,454 resolved requests).
+
+Resolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.
+  No flagged groups.
+  Citywide status: Satisfied with resolution, last three months to 2026-08: 24%, 26%, 18% from 4,119, 3,762, 6,574 responses, vs a 12-month baseline of 25% (68,405 responses). Last six months vs the same six months a year earlier: +1.0 points.
+
+Customer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.
+  No flagged groups.
+  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift.

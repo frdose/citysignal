@@ -1,0 +1,7 @@
+Forecast summary: Service Requests (all groups)
+Coverage: Jan 2024 to Sep 2026; 33 observations.
+Selected model: gemini_generated.
+Recent trend: the latest three-period average decreased 13.8% versus the prior three periods.
+Rolling-validation MAE across 2 windows: mean 5,174.07, variation (standard deviation) 3,310.44.
+Forecast by period: Oct 2026: 110,298.30; Nov 2026: 120,490.94; Dec 2026: 137,554.06.
+This forecast reused the saved winning model. Gemini did not rerun model selection, and no new final holdout evaluation was run.

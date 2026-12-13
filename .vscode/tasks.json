@@ -1,0 +1,216 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Phase 4: Evidence report (no Qwen)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "run_citysignal_problem_detection.py",
+        "--evidence-only"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Phase 4: Full local Qwen run",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "run_citysignal_problem_detection.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Phase 4: Run regression tests",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_problem_detection.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Phase 5: Decision agent (local Qwen)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "run_citysignal_decision_agent.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Phase 5: Assess saved cases (no Qwen)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "run_citysignal_decision_agent.py",
+        "--rules-only"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Phase 5: Run tests",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_decision_agent.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Agents: Phase 4 then Phase 5 (saved ML outputs only)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "run_citysignal_agents.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Agents: Validate integration (no Qwen or ML run)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "run_citysignal_agents.py",
+        "--diagnostics"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Phase 5b: Action agent (proposals only, no execution)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "run_citysignal_action_agent.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Phase 5b: Human approval app (Streamlit)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-m",
+        "streamlit",
+        "run",
+        "action_agent/approval_app.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Phase 5b: Export Power BI tables",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "run_citysignal_action_review.py",
+        "export-powerbi"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Phase 5b: Run tests",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_action_*.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Agents: Phase 4, Phase 5 and Phase 5b actions",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "run_citysignal_agents.py",
+        "--with-actions"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

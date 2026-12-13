@@ -1,0 +1,7 @@
+{
+  "attempt": 1,
+  "name": "gradient_boosting_with_scaling",
+  "status": "rejected",
+  "error": "ValueError: Generated code cannot import from module 'sklearn.metrics'.",
+  "source": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Full_Handoff_17_Oct_2026 (2)\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\generated\\2026-10-23_180558_agent_service_requests_DOT_6e957d\\attempt_01_gradient_boosting_with_scaling.py"
+}

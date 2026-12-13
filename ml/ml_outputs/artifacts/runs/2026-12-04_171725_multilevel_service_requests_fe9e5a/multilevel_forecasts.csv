@@ -1,0 +1,121 @@
+level,group,model,timestamp,prediction,reconciled_prediction,lower_95,upper_95,interval_method
+citywide,citywide,sarima,2026-12-01,126064.45310201155,126064.45310201155,112721.7660320852,139407.1401719379,model
+citywide,citywide,sarima,2027-01-01,146576.94732114256,146576.94732114256,131462.33781365273,161691.5568286324,model
+citywide,citywide,sarima,2027-02-01,129986.30284449716,129986.30284449716,114088.7408367334,145883.86485226091,model
+borough_analysis,borough_analysis=BRONX,sarima,2026-12-01,32412.782762170777,31644.755769948653,30349.498635958276,32940.01290393903,model
+borough_analysis,borough_analysis=BRONX,sarima,2027-01-01,34198.60005136417,34993.10406500933,32404.104201062088,37582.10392895657,model
+borough_analysis,borough_analysis=BRONX,sarima,2027-02-01,25491.0429159855,27291.128155272534,23930.60133391506,30651.654976630012,model
+borough_analysis,borough_analysis=BROOKLYN,ets,2026-12-01,44187.27905050114,43140.25315110061,39856.20137997307,46424.30492222814,validation_errors
+borough_analysis,borough_analysis=BROOKLYN,ets,2027-01-01,47200.1571600791,48296.714161010175,44620.12679550327,51973.301526517076,validation_errors
+borough_analysis,borough_analysis=BROOKLYN,ets,2027-02-01,40313.59261291333,43160.39269262402,39874.807798898015,46445.97758635002,validation_errors
+borough_analysis,borough_analysis=MANHATTAN,sarima,2026-12-01,21091.186963802564,20591.427316349236,19368.78408111278,21814.070551585693,model
+borough_analysis,borough_analysis=MANHATTAN,sarima,2027-01-01,24923.536043384975,25502.561190348828,22684.511052739006,28320.61132795865,model
+borough_analysis,borough_analysis=MANHATTAN,sarima,2027-02-01,21603.78015721671,23129.360962285333,19181.163849884757,27077.55807468591,model
+borough_analysis,borough_analysis=QUEENS,sarima,2026-12-01,27615.369383413312,26961.018004752932,24187.080324401148,29734.955685104716,model
+borough_analysis,borough_analysis=QUEENS,sarima,2027-01-01,32892.82725187179,33656.99547023448,30505.3761994915,36808.614740977464,model
+borough_analysis,borough_analysis=QUEENS,sarima,2027-02-01,29917.362617520153,32030.018542336154,28669.04999601063,35390.98708866168,model
+borough_analysis,borough_analysis=STATEN ISLAND,ets,2026-12-01,3780.528859636795,3690.9485162771825,2686.5491512852545,4695.347881269111,validation_errors
+borough_analysis,borough_analysis=STATEN ISLAND,ets,2027-01-01,4002.03698349161,4095.0125568006006,2980.6572647812372,5209.367848819964,validation_errors
+borough_analysis,borough_analysis=STATEN ISLAND,ets,2027-02-01,4060.377272559628,4347.106427516549,3164.1500909286087,5530.06276410449,validation_errors
+borough_analysis,borough_analysis=UNSPECIFIED,sarima,2026-12-01,36.92529541230219,36.05034358294175,12.481230978015377,59.619456187868124,model
+borough_analysis,borough_analysis=UNSPECIFIED,sarima,2027-01-01,31.820619126943313,32.55987773913969,6.796841298738556,58.322914179540824,model
+borough_analysis,borough_analysis=UNSPECIFIED,sarima,2027-02-01,26.429695008027117,28.296064462568854,0.28294954343976336,56.309179381697945,model
+agency,agency=DOT,ets,2026-12-01,8599.523353379347,8432.46307242497,2731.274789158447,14133.651355691489,validation_errors
+agency,agency=DOT,ets,2027-01-01,9953.348959256076,9735.435562588167,3153.307578722307,16317.563546454028,validation_errors
+agency,agency=DOT,ets,2027-02-01,10882.230855501639,11009.635610287023,3566.0209741719664,18453.25024640208,validation_errors
+agency,agency=DPR,ets,2026-12-01,2617.2717366199495,2566.4268079319127,1522.9176678267968,3609.9359480370285,validation_errors
+agency,agency=DPR,ets,2027-01-01,2461.303382466708,2407.416898379887,1428.5611874986246,3386.2726092611492,validation_errors
+agency,agency=DPR,ets,2027-02-01,3155.941886911911,3192.8903773049133,1894.6611498927352,4491.119604717091,validation_errors
+agency,agency=DSNY,ets,2026-12-01,3240.482735510097,3177.530879462239,2442.567987042623,3912.493771881855,validation_errors
+agency,agency=DSNY,ets,2027-01-01,2345.5223174641405,2294.1706832301493,1763.5290041990156,2824.812362261283,validation_errors
+agency,agency=DSNY,ets,2027-02-01,1622.59763051958,1641.5943469076706,1261.8935744679263,2021.2951193474148,validation_errors
+agency,agency=HPD,seasonal_naive,2026-12-01,63902.0,62660.59560642376,44539.151357046,80782.03985580151,validation_errors
+agency,agency=HPD,seasonal_naive,2027-01-01,79928.0,78178.09832970084,55568.992292751354,100787.20436665033,validation_errors
+agency,agency=HPD,seasonal_naive,2027-02-01,59031.0,59722.11105798071,42450.476540012685,76993.74557594873,validation_errors
+agency,agency=NYPD,ets,2026-12-01,50202.70924406277,49227.43673576866,46937.130241637016,51517.74322990029,validation_errors
+agency,agency=NYPD,ets,2027-01-01,55169.681899001815,53961.82584724352,51451.25189970051,56472.39979478653,validation_errors
+agency,agency=NYPD,ets,2027-02-01,53790.316199057415,54420.07145201683,51888.177627711746,56951.96527632191,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=DOT",naive,2026-12-01,494.0,600.2559805277389,134.99757002068847,1065.5143910347892,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=DOT",naive,2027-01-01,494.0,555.6174565626952,124.95836598095016,986.2765471444403,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=DOT",naive,2027-02-01,494.0,595.7075145699179,133.97462002677452,1057.4404091130612,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=DPR",sarima,2026-12-01,187.33340994333253,199.48234412472135,0.0,581.4512121049626,model
+borough_analysis x agency,"borough_analysis=BRONX, agency=DPR",sarima,2027-01-01,96.64566632907443,106.52214039071237,0.0,455.6112360349641,model
+borough_analysis x agency,"borough_analysis=BRONX, agency=DPR",sarima,2027-02-01,126.9163169058343,116.62580914611543,0.0,404.77023503675036,model
+borough_analysis x agency,"borough_analysis=BRONX, agency=DSNY",ets,2026-12-01,391.1482211061261,405.64696407630595,265.52636151024797,545.7675666423639,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=DSNY",ets,2027-01-01,262.6517824148086,208.61749617111943,136.5557975562105,280.6791947860284,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=DSNY",ets,2027-02-01,151.6788124716233,116.2726685001326,76.1091819834743,156.4361550167909,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=HPD",seasonal_naive,2026-12-01,22787.0,23021.84415889796,15553.55791375146,30490.130404044456,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=HPD",seasonal_naive,2027-01-01,27176.0,27159.701228889367,18349.094150237655,35970.308307541076,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=HPD",seasonal_naive,2027-02-01,20348.0,18867.970903737485,12747.201142565045,24988.740664909925,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=NYPD",ets,2026-12-01,7773.845924614078,7417.526318858315,6677.442630394226,8157.610007322402,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=NYPD",ets,2027-01-01,8346.054433827014,6962.645751053284,6267.947771241942,7657.343730864624,validation_errors
+borough_analysis x agency,"borough_analysis=BRONX, agency=NYPD",ets,2027-02-01,8318.565737524303,7594.551248516342,6836.804897695624,8352.29759933706,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=DOT",ets,2026-12-01,2387.762415358069,3019.613072273935,1117.8607593558108,4921.365385192059,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=DOT",ets,2027-01-01,2398.6114761624667,3243.2498308398713,1200.6510873769205,5285.848574302821,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=DOT",ets,2027-02-01,2602.561196423024,3227.6178398896877,1194.8641243271627,5260.371555452212,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=DPR",sarima,2026-12-01,741.7518662880416,822.0505236567293,0.0,2561.2942699962978,model
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=DPR",sarima,2027-01-01,340.4345068218888,451.0894162893676,0.0,2471.0007198521403,model
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=DPR",sarima,2027-02-01,1321.6776478084726,1249.0441281885132,0.0,2660.982507503078,model
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=DSNY",ets,2026-12-01,1043.4814567958542,1126.2692954405625,807.4224579013393,1445.1161329797858,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=DSNY",ets,2027-01-01,739.1462133395701,705.7847924638968,505.9771177173676,905.5924672104261,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=DSNY",ets,2027-02-01,486.9855752994992,383.9227473778157,275.23421759515605,492.61127716047537,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=HPD",xgboost,2026-12-01,16654.451171875,17511.926311306343,11927.37301063075,23096.479611981937,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=HPD",xgboost,2027-01-01,17046.201171875,20480.40910051309,13949.206638359468,27011.611562666716,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=HPD",xgboost,2027-02-01,18228.259765625,17382.958975212838,11839.533358017465,22926.384592408212,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=NYPD",ets,2026-12-01,20804.85977935182,20660.393950049656,18951.262860531802,22369.52503956751,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=NYPD",ets,2027-01-01,23348.09310119607,23416.18101662282,21479.0774420227,25353.284591222942,validation_errors
+borough_analysis x agency,"borough_analysis=BROOKLYN, agency=NYPD",ets,2027-02-01,22277.557323436857,20916.84900527934,19186.502671317605,22647.195339241072,validation_errors
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=DOT",ets,2026-12-01,1138.6701376872422,1212.307164279894,467.3444118298991,1957.2699167298892,validation_errors
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=DOT",ets,2027-01-01,1399.5436802127888,1534.3890527140802,591.5069798212778,2477.2711256068824,validation_errors
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=DOT",ets,2027-02-01,1583.930204693526,2162.086175356552,833.4842205999505,3490.6881301131525,validation_errors
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=DPR",prophet,2026-12-01,164.04763405676096,153.0609446930357,26.37374317170521,276.8512998565665,model
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=DPR",prophet,2027-01-01,209.09375451870278,224.64598510032363,72.22719507916082,377.73538192751994,model
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=DPR",prophet,2027-02-01,371.5838502072272,386.5136798037809,248.01724207341582,532.8793198131141,model
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=DSNY",sarima,2026-12-01,277.59638672299593,252.2469206058973,147.27335482794274,357.22048638385183,model
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=DSNY",sarima,2027-01-01,195.40611872225958,151.28944705411533,44.247493452456546,258.3314006557741,model
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=DSNY",sarima,2027-02-01,48.240778464992886,41.85986823904884,0.0,173.28750817851886,model
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=HPD",seasonal_naive,2026-12-01,15586.0,13797.259194395583,11202.339671409634,16392.178717381532,validation_errors
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=HPD",seasonal_naive,2027-01-01,19252.0,18754.92829108699,15227.595152740805,22282.261429433176,validation_errors
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=HPD",seasonal_naive,2027-02-01,13773.0,14456.489528068598,11737.585260077094,17175.3937960601,validation_errors
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=NYPD",ets,2026-12-01,6191.734300395605,5176.553090730937,4511.107190917475,5841.998990544398,validation_errors
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=NYPD",ets,2027-01-01,5948.542803260168,4837.308419075161,4215.472421803049,5459.144416347272,validation_errors
+borough_analysis x agency,"borough_analysis=MANHATTAN, agency=NYPD",ets,2027-02-01,5885.607812612121,6082.411704810129,5300.517680156788,6864.30572946347,validation_errors
+borough_analysis x agency,"borough_analysis=QUEENS, agency=DOT",arima,2026-12-01,2452.998496787789,2895.3372473969944,0.0,6879.914409846604,model
+borough_analysis x agency,"borough_analysis=QUEENS, agency=DOT",arima,2027-01-01,2630.7906294629174,3574.406048703167,0.0,8684.529878117666,model
+borough_analysis x agency,"borough_analysis=QUEENS, agency=DOT",arima,2027-02-01,2735.3292656095678,3890.7090143552564,0.0,9417.281149571581,model
+borough_analysis x agency,"borough_analysis=QUEENS, agency=DPR",ets,2026-12-01,909.0471625678583,940.3033180785769,520.4108713905885,1360.1957647665656,validation_errors
+borough_analysis x agency,"borough_analysis=QUEENS, agency=DPR",ets,2027-01-01,798.747660486941,1063.4957670841711,588.5917322927345,1538.3998018756076,validation_errors
+borough_analysis x agency,"borough_analysis=QUEENS, agency=DPR",ets,2027-02-01,819.0860600446578,887.8094301365772,491.3581291090887,1284.2607311640656,validation_errors
+borough_analysis x agency,"borough_analysis=QUEENS, agency=DSNY",arima,2026-12-01,778.3303776759867,784.0850620895378,344.3183932137639,1223.8517309653116,model
+borough_analysis x agency,"borough_analysis=QUEENS, agency=DSNY",arima,2027-01-01,881.4595952585967,845.7489220760992,358.96137961542695,1332.5364645367715,model
+borough_analysis x agency,"borough_analysis=QUEENS, agency=DSNY",arima,2027-02-01,925.0062011313393,836.3929696550703,367.15550546321646,1305.6304338469242,model
+borough_analysis x agency,"borough_analysis=QUEENS, agency=HPD",xgboost,2026-12-01,7914.59619140625,7767.370971293936,6591.196821965752,8943.54512062212,validation_errors
+borough_analysis x agency,"borough_analysis=QUEENS, agency=HPD",xgboost,2027-01-01,8966.9794921875,10825.657870954403,9186.382627845134,12464.933114063673,validation_errors
+borough_analysis x agency,"borough_analysis=QUEENS, agency=HPD",xgboost,2027-02-01,7450.029296875,8148.439755110737,6914.562265193094,9382.31724502838,validation_errors
+borough_analysis x agency,"borough_analysis=QUEENS, agency=NYPD",ets,2026-12-01,15723.92369244387,14573.92140852769,13597.833022191548,15550.00979486383,validation_errors
+borough_analysis x agency,"borough_analysis=QUEENS, agency=NYPD",ets,2027-01-01,17213.921595035205,17347.686854590094,16185.825527503921,18509.548181676262,validation_errors
+borough_analysis x agency,"borough_analysis=QUEENS, agency=NYPD",ets,2027-02-01,16962.608835850147,18266.66738388196,17043.257335846465,19490.077431917452,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=DOT",seasonal_naive,2026-12-01,531.0,690.4539570079027,202.56192963719343,1178.345984378612,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=DOT",seasonal_naive,2027-01-01,616.0,815.3799783344191,239.21210114386017,1391.5478555249779,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=DOT",seasonal_naive,2027-02-01,776.0,1119.328459922834,328.38298692986143,1910.2739329158069,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=DPR",prophet,2026-12-01,378.84344895861875,431.6976268798463,267.00869117571017,596.1045852703421,model
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=DPR",prophet,2027-01-01,418.3584876424019,542.6708350989627,348.7289309309437,748.392086387562,model
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=DPR",prophet,2027-02-01,490.76512464497074,539.4368337456416,358.3708886228426,697.639172808634,model
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=DSNY",xgboost,2026-12-01,549.0112915039062,609.2826372499353,396.7496213112267,821.815653188644,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=DSNY",xgboost,2027-01-01,409.44140625,382.7300254649182,249.22422433211813,516.2358265977183,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=DSNY",xgboost,2027-02-01,286.9819030761719,263.14609313560334,171.3541571975765,354.93802907363016,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=HPD",seasonal_naive,2026-12-01,520.0,562.1949705299377,79.43814933588017,1044.951791723995,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=HPD",seasonal_naive,2027-01-01,814.0,957.4018382570011,135.28087974571423,1779.5227967682881,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=HPD",seasonal_naive,2027-02-01,781.0,866.2518958510494,122.40139288375327,1610.1023988183458,validation_errors
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=NYPD",arima,2026-12-01,1368.4906779817065,1397.3193254411715,1109.0612024462826,1685.5774484360606,model
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=NYPD",arima,2027-01-01,1422.7219487927744,1396.8298780422292,1071.5089742980017,1722.1507817864567,model
+borough_analysis x agency,"borough_analysis=STATEN ISLAND, agency=NYPD",arima,2027-02-01,1427.5355026304394,1558.9431475088202,1196.6999395860978,1921.1863554315428,model
+borough_analysis x agency,"borough_analysis=UNSPECIFIED, agency=DOT",arima,2026-12-01,13.21558116437837,14.495650938505156,0.0,58.15896731124129,model
+borough_analysis x agency,"borough_analysis=UNSPECIFIED, agency=DOT",arima,2027-01-01,15.660875531346637,12.393195433932066,0.0,46.27225358979881,model
+borough_analysis x agency,"borough_analysis=UNSPECIFIED, agency=DOT",arima,2027-02-01,16.5503341592472,14.186606192776823,0.0,51.211362985523856,model
+borough_analysis x agency,"borough_analysis=UNSPECIFIED, agency=DPR",sarima,2026-12-01,20.6317699069559,19.832050499003287,0.0,44.64266971413018,model
+borough_analysis x agency,"borough_analysis=UNSPECIFIED, agency=DPR",sarima,2027-01-01,24.49131622284434,18.992754416349424,0.0,43.068816431789465,model
+borough_analysis x agency,"borough_analysis=UNSPECIFIED, agency=DPR",sarima,2027-02-01,20.60716489238696,13.460496284285433,0.0,38.34125356856831,model
+borough_analysis x agency,"borough_analysis=UNSPECIFIED, agency=NYPD",seasonal_naive,2026-12-01,2.0,1.7226421608823428,0.8613210804411714,2.5839632413235143,validation_errors
+borough_analysis x agency,"borough_analysis=UNSPECIFIED, agency=NYPD",seasonal_naive,2027-01-01,2.0,1.1739278599305185,0.5869639299652593,1.7608917898957777,validation_errors
+borough_analysis x agency,"borough_analysis=UNSPECIFIED, agency=NYPD",seasonal_naive,2027-02-01,1.0,0.6489620202474723,0.32448101012373615,0.9734430303712085,validation_errors

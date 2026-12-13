@@ -1,0 +1,1136 @@
+{
+  "version_id": "31d4d47d84774b7383da400add02b60a",
+  "model_name": "gemini_generated",
+  "created_at_utc": "2026-10-17T09:36:21.885465+00:00",
+  "forecast_origin": "2026-09-01T00:00:00",
+  "training_observations": 33,
+  "training_start": "2024-01-01T00:00:00",
+  "training_end": "2026-09-01T00:00:00",
+  "forecast_horizon": 3,
+  "configuration": {
+    "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+    "date_column": "year_month",
+    "target_column": "service_requests",
+    "filters": {},
+    "aggregation": "sum",
+    "weight_column": null,
+    "frequency": "MS",
+    "horizon": 3,
+    "prediction_interval_alpha": 0.05,
+    "test_horizon": 3,
+    "validation_windows": 2,
+    "selection_metric": "mae",
+    "max_validation_mae": null,
+    "max_rolling_mae": null,
+    "rolling_performance_window": 6,
+    "deterioration_consecutive_windows": 3,
+    "promotion_improvement_margin": 0.02,
+    "exclude_current_period": true,
+    "non_negative_target": true,
+    "minimum_training_observations": 12,
+    "seasonal_period": 12,
+    "arima_p": 1,
+    "arima_q": 1,
+    "sarima_seasonal_p": 1,
+    "sarima_seasonal_q": 1,
+    "xgboost_n_estimators": 100,
+    "xgboost_max_depth": 3,
+    "xgboost_learning_rate": 0.05,
+    "candidate_models": [
+      "naive",
+      "ets",
+      "arima",
+      "sarima",
+      "prophet",
+      "xgboost"
+    ],
+    "monitoring_interval_minutes": 1440
+  },
+  "agent_decisions": {
+    "model": "gemini-3.8-flash",
+    "request": "Forecast service_requests for the next 3 MS periods.",
+    "tool_calls": 13,
+    "tool_trace": [
+      {
+        "name": "inspect_prepared_data",
+        "arguments": {},
+        "result": {
+          "tool": "inspect_prepared_data"
+        }
+      },
+      {
+        "name": "evaluate_incumbent_model",
+        "arguments": {},
+        "result": {
+          "tool": "evaluate_incumbent_model",
+          "error": null
+        }
+      },
+      {
+        "name": "evaluate_baseline_models",
+        "arguments": {},
+        "result": {
+          "tool": "evaluate_baseline_models"
+        }
+      },
+      {
+        "name": "evaluate_existing_candidate",
+        "arguments": {
+          "candidate_id": "legacy:3afb753f257643d6a4fced844de8afb6_forecast.py"
+        },
+        "result": {
+          "tool": "evaluate_existing_candidate",
+          "experiment_id": "generated:1",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "run_experiment",
+        "arguments": {
+          "name": "seasonal_ratio_trend"
+        },
+        "result": {
+          "tool": "run_experiment",
+          "error": "ValueError: Generated code may use only numeric and boolean constants."
+        }
+      },
+      {
+        "name": "run_experiment",
+        "arguments": {
+          "name": "seasonal_ratio_test"
+        },
+        "result": {
+          "tool": "run_experiment",
+          "experiment_id": "generated:2",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "run_experiment",
+        "arguments": {
+          "name": "seasonal_additive_diff"
+        },
+        "result": {
+          "tool": "run_experiment",
+          "experiment_id": "generated:3",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "run_experiment",
+        "arguments": {
+          "name": "weighted_seasonal_ratio_decay95"
+        },
+        "result": {
+          "tool": "run_experiment",
+          "error": "ValueError: Generated forecasting code uses prohibited syntax: GeneratorExp."
+        }
+      },
+      {
+        "name": "run_experiment",
+        "arguments": {
+          "name": "weighted_ratio_forloop"
+        },
+        "result": {
+          "tool": "run_experiment",
+          "experiment_id": "generated:4",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "run_experiment",
+        "arguments": {
+          "name": "weighted_ratio_decay90"
+        },
+        "result": {
+          "tool": "run_experiment",
+          "experiment_id": "generated:5",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "run_experiment",
+        "arguments": {
+          "name": "weighted_ratio_decay97"
+        },
+        "result": {
+          "tool": "run_experiment",
+          "experiment_id": "generated:6",
+          "model_name": "gemini_generated"
+        }
+      },
+      {
+        "name": "run_experiment",
+        "arguments": {
+          "name": "weighted_ratio_decay93"
+        },
+        "result": {
+          "tool": "run_experiment",
+          "error": "RuntimeError: The run is limited to 6 generated experiments."
+        }
+      },
+      {
+        "name": "finish",
+        "arguments": {
+          "experiment_id": "generated:4",
+          "rationale": "Data Inspection & Profile:\nThe dataset contains 33 monthly observations of 311 service requests from 2024-01-01 to 2026-09-01 (target: service_requests). The series exhibits strong annual seasonality (seasonal_period=12) with winter peaks and summer troughs, accompanied by consistent year-over-year growth. Validation was configured with 2 rolling-origin windows (origins: 2026-01-01 and 2026-04-01) with forecast horizon h=3, reserving the final 3 months as an unseen holdout.\n\nBaseline and Incumbent Evaluation:\n- Active Incumbent (version_id: 72f314019edc43e68567163e469cfb7f, gemini_generated): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21%.\n- Built-in Naive: MAE = 18764.67, RMSE = 21048.70, SMAPE = 17.79%.\n- Built-in ETS: MAE = 13722.56, RMSE = 13897.29, SMAPE = 13.17%.\n- Built-in ARIMA: MAE = 16705.78, RMSE = 16758.40, SMAPE = 15.85%.\n- Built-in SARIMA: Ineligible (<36 training observations available in the first window).\n- Built-in Prophet: MAE = 23675.06, RMSE = 24668.42, SMAPE = 22.78%.\n- Built-in XGBoost: MAE = 14047.59, RMSE = 14251.47, SMAPE = 13.39%.\n\nExperimental Iterations:\n- generated:1 (legacy candidate): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21% (matches incumbent).\n- generated:2 (unweighted multiplicative seasonal YoY ratio): MAE = 5271.56, RMSE = 6500.50, SMAPE = 5.03%.\n- generated:3 (additive seasonal YoY difference): MAE = 6732.17, RMSE = 7236.39, SMAPE = 6.15%.\n- generated:4 (exponentially recency-weighted seasonal YoY ratio with decay=0.95): MAE = 5174.07, RMSE = 6332.15, SMAPE = 4.91%.\n- generated:5 (decay=0.90): MAE = 5198.87, RMSE = 6196.52, SMAPE = 4.92%.\n- generated:6 (decay=0.97): MAE = 5215.31, RMSE = 6398.55, SMAPE = 4.96%.\n\nRecommendation:\nPromote challenger model generated:4. Across the shared rolling-validation windows, generated:4 achieves the lowest MAE of 5174.07, representing a 33.2% error reduction compared to the incumbent (7744.83), while simultaneously reducing RMSE by 25.1% (6332.15 vs 8449.53) and SMAPE to 4.91% (vs 7.21%).",
+          "deployment_action": "promote_challenger"
+        },
+        "result": {
+          "tool": "finish",
+          "experiment_id": "generated:4",
+          "model_name": "gemini_generated",
+          "deployment_action": "promote_challenger"
+        }
+      }
+    ],
+    "interaction_id": "v1_Chc4a0RUYXBYUkE4ZmN4czBQclB2ZC1RbxIXZ2tIVGF0M1dPTUxRdmRJUG92Nm5tQVk",
+    "selected_experiment_id": "generated:4",
+    "deployment": {
+      "action": "promote_challenger",
+      "rationale": "Data Inspection & Profile:\nThe dataset contains 33 monthly observations of 311 service requests from 2024-01-01 to 2026-09-01 (target: service_requests). The series exhibits strong annual seasonality (seasonal_period=12) with winter peaks and summer troughs, accompanied by consistent year-over-year growth. Validation was configured with 2 rolling-origin windows (origins: 2026-01-01 and 2026-04-01) with forecast horizon h=3, reserving the final 3 months as an unseen holdout.\n\nBaseline and Incumbent Evaluation:\n- Active Incumbent (version_id: 72f314019edc43e68567163e469cfb7f, gemini_generated): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21%.\n- Built-in Naive: MAE = 18764.67, RMSE = 21048.70, SMAPE = 17.79%.\n- Built-in ETS: MAE = 13722.56, RMSE = 13897.29, SMAPE = 13.17%.\n- Built-in ARIMA: MAE = 16705.78, RMSE = 16758.40, SMAPE = 15.85%.\n- Built-in SARIMA: Ineligible (<36 training observations available in the first window).\n- Built-in Prophet: MAE = 23675.06, RMSE = 24668.42, SMAPE = 22.78%.\n- Built-in XGBoost: MAE = 14047.59, RMSE = 14251.47, SMAPE = 13.39%.\n\nExperimental Iterations:\n- generated:1 (legacy candidate): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21% (matches incumbent).\n- generated:2 (unweighted multiplicative seasonal YoY ratio): MAE = 5271.56, RMSE = 6500.50, SMAPE = 5.03%.\n- generated:3 (additive seasonal YoY difference): MAE = 6732.17, RMSE = 7236.39, SMAPE = 6.15%.\n- generated:4 (exponentially recency-weighted seasonal YoY ratio with decay=0.95): MAE = 5174.07, RMSE = 6332.15, SMAPE = 4.91%.\n- generated:5 (decay=0.90): MAE = 5198.87, RMSE = 6196.52, SMAPE = 4.92%.\n- generated:6 (decay=0.97): MAE = 5215.31, RMSE = 6398.55, SMAPE = 4.96%.\n\nRecommendation:\nPromote challenger model generated:4. Across the shared rolling-validation windows, generated:4 achieves the lowest MAE of 5174.07, representing a 33.2% error reduction compared to the incumbent (7744.83), while simultaneously reducing RMSE by 25.1% (6332.15 vs 8449.53) and SMAPE to 4.91% (vs 7.21%)."
+    },
+    "experiments": {
+      "builtin:naive": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 13722.555099392994,
+                "std": 3688.248834086534
+              },
+              "rmse": {
+                "mean": 13897.290863609895,
+                "std": 3765.0696276121735
+              },
+              "smape": {
+                "mean": 13.17027502600735,
+                "std": 2.2255758249877724
+              }
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 16705.777070718912,
+                "std": 5786.506485890315
+              },
+              "rmse": {
+                "mean": 16758.402675232246,
+                "std": 5749.1115946963
+              },
+              "smape": {
+                "mean": 15.846873897654628,
+                "std": 7.164433210850809
+              }
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "ineligible",
+            "validation": {},
+            "error": "SARIMA requires at least 36 training observations (three seasonal cycles); the first shared validation window has 24."
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 23675.056964661737,
+                "std": 10022.227680568622
+              },
+              "rmse": {
+                "mean": 24668.422262592,
+                "std": 10295.268122272255
+              },
+              "smape": {
+                "mean": 22.779462045597008,
+                "std": 8.330145598995253
+              }
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 14047.588541666666,
+                "std": 9649.088541666666
+              },
+              "rmse": {
+                "mean": 14251.46783433839,
+                "std": 9659.122477820092
+              },
+              "smape": {
+                "mean": 13.392958862884754,
+                "std": 8.117903304388129
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:ets": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 13722.555099392994,
+                "std": 3688.248834086534
+              },
+              "rmse": {
+                "mean": 13897.290863609895,
+                "std": 3765.0696276121735
+              },
+              "smape": {
+                "mean": 13.17027502600735,
+                "std": 2.2255758249877724
+              }
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 16705.777070718912,
+                "std": 5786.506485890315
+              },
+              "rmse": {
+                "mean": 16758.402675232246,
+                "std": 5749.1115946963
+              },
+              "smape": {
+                "mean": 15.846873897654628,
+                "std": 7.164433210850809
+              }
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "ineligible",
+            "validation": {},
+            "error": "SARIMA requires at least 36 training observations (three seasonal cycles); the first shared validation window has 24."
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 23675.056964661737,
+                "std": 10022.227680568622
+              },
+              "rmse": {
+                "mean": 24668.422262592,
+                "std": 10295.268122272255
+              },
+              "smape": {
+                "mean": 22.779462045597008,
+                "std": 8.330145598995253
+              }
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 14047.588541666666,
+                "std": 9649.088541666666
+              },
+              "rmse": {
+                "mean": 14251.46783433839,
+                "std": 9659.122477820092
+              },
+              "smape": {
+                "mean": 13.392958862884754,
+                "std": 8.117903304388129
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:arima": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 13722.555099392994,
+                "std": 3688.248834086534
+              },
+              "rmse": {
+                "mean": 13897.290863609895,
+                "std": 3765.0696276121735
+              },
+              "smape": {
+                "mean": 13.17027502600735,
+                "std": 2.2255758249877724
+              }
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 16705.777070718912,
+                "std": 5786.506485890315
+              },
+              "rmse": {
+                "mean": 16758.402675232246,
+                "std": 5749.1115946963
+              },
+              "smape": {
+                "mean": 15.846873897654628,
+                "std": 7.164433210850809
+              }
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "ineligible",
+            "validation": {},
+            "error": "SARIMA requires at least 36 training observations (three seasonal cycles); the first shared validation window has 24."
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 23675.056964661737,
+                "std": 10022.227680568622
+              },
+              "rmse": {
+                "mean": 24668.422262592,
+                "std": 10295.268122272255
+              },
+              "smape": {
+                "mean": 22.779462045597008,
+                "std": 8.330145598995253
+              }
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 14047.588541666666,
+                "std": 9649.088541666666
+              },
+              "rmse": {
+                "mean": 14251.46783433839,
+                "std": 9659.122477820092
+              },
+              "smape": {
+                "mean": 13.392958862884754,
+                "std": 8.117903304388129
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:sarima": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 13722.555099392994,
+                "std": 3688.248834086534
+              },
+              "rmse": {
+                "mean": 13897.290863609895,
+                "std": 3765.0696276121735
+              },
+              "smape": {
+                "mean": 13.17027502600735,
+                "std": 2.2255758249877724
+              }
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 16705.777070718912,
+                "std": 5786.506485890315
+              },
+              "rmse": {
+                "mean": 16758.402675232246,
+                "std": 5749.1115946963
+              },
+              "smape": {
+                "mean": 15.846873897654628,
+                "std": 7.164433210850809
+              }
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "ineligible",
+            "validation": {},
+            "error": "SARIMA requires at least 36 training observations (three seasonal cycles); the first shared validation window has 24."
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 23675.056964661737,
+                "std": 10022.227680568622
+              },
+              "rmse": {
+                "mean": 24668.422262592,
+                "std": 10295.268122272255
+              },
+              "smape": {
+                "mean": 22.779462045597008,
+                "std": 8.330145598995253
+              }
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 14047.588541666666,
+                "std": 9649.088541666666
+              },
+              "rmse": {
+                "mean": 14251.46783433839,
+                "std": 9659.122477820092
+              },
+              "smape": {
+                "mean": 13.392958862884754,
+                "std": 8.117903304388129
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:prophet": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 13722.555099392994,
+                "std": 3688.248834086534
+              },
+              "rmse": {
+                "mean": 13897.290863609895,
+                "std": 3765.0696276121735
+              },
+              "smape": {
+                "mean": 13.17027502600735,
+                "std": 2.2255758249877724
+              }
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 16705.777070718912,
+                "std": 5786.506485890315
+              },
+              "rmse": {
+                "mean": 16758.402675232246,
+                "std": 5749.1115946963
+              },
+              "smape": {
+                "mean": 15.846873897654628,
+                "std": 7.164433210850809
+              }
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "ineligible",
+            "validation": {},
+            "error": "SARIMA requires at least 36 training observations (three seasonal cycles); the first shared validation window has 24."
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 23675.056964661737,
+                "std": 10022.227680568622
+              },
+              "rmse": {
+                "mean": 24668.422262592,
+                "std": 10295.268122272255
+              },
+              "smape": {
+                "mean": 22.779462045597008,
+                "std": 8.330145598995253
+              }
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 14047.588541666666,
+                "std": 9649.088541666666
+              },
+              "rmse": {
+                "mean": 14251.46783433839,
+                "std": 9659.122477820092
+              },
+              "smape": {
+                "mean": 13.392958862884754,
+                "std": 8.117903304388129
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "builtin:xgboost": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "ets": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 13722.555099392994,
+                "std": 3688.248834086534
+              },
+              "rmse": {
+                "mean": 13897.290863609895,
+                "std": 3765.0696276121735
+              },
+              "smape": {
+                "mean": 13.17027502600735,
+                "std": 2.2255758249877724
+              }
+            },
+            "error": null
+          },
+          "arima": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 16705.777070718912,
+                "std": 5786.506485890315
+              },
+              "rmse": {
+                "mean": 16758.402675232246,
+                "std": 5749.1115946963
+              },
+              "smape": {
+                "mean": 15.846873897654628,
+                "std": 7.164433210850809
+              }
+            },
+            "error": null
+          },
+          "sarima": {
+            "status": "ineligible",
+            "validation": {},
+            "error": "SARIMA requires at least 36 training observations (three seasonal cycles); the first shared validation window has 24."
+          },
+          "prophet": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 23675.056964661737,
+                "std": 10022.227680568622
+              },
+              "rmse": {
+                "mean": 24668.422262592,
+                "std": 10295.268122272255
+              },
+              "smape": {
+                "mean": 22.779462045597008,
+                "std": 8.330145598995253
+              }
+            },
+            "error": null
+          },
+          "xgboost": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 14047.588541666666,
+                "std": 9649.088541666666
+              },
+              "rmse": {
+                "mean": 14251.46783433839,
+                "std": 9659.122477820092
+              },
+              "smape": {
+                "mean": 13.392958862884754,
+                "std": 8.117903304388129
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:1": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 7744.827547019439,
+                "std": 4723.050543402593
+              },
+              "rmse": {
+                "mean": 8449.531491109065,
+                "std": 5070.925551204753
+              },
+              "smape": {
+                "mean": 7.21117930749448,
+                "std": 3.850058231318905
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:2": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 5271.55762193108,
+                "std": 3236.4571903139245
+              },
+              "rmse": {
+                "mean": 6500.502807208472,
+                "std": 3687.2033956426994
+              },
+              "smape": {
+                "mean": 5.028487246303012,
+                "std": 2.55297189253707
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:3": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 6732.172222222223,
+                "std": 5245.994444444448
+              },
+              "rmse": {
+                "mean": 7236.392074307132,
+                "std": 5482.521061692783
+              },
+              "smape": {
+                "mean": 6.151274727684479,
+                "std": 4.379887447989499
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:4": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 5174.068427462528,
+                "std": 3310.439400424681
+              },
+              "rmse": {
+                "mean": 6332.146155911962,
+                "std": 3776.206877980283
+              },
+              "smape": {
+                "mean": 4.909501398639417,
+                "std": 2.6402865971523344
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:5": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 5198.869909477934,
+                "std": 3259.361545883347
+              },
+              "rmse": {
+                "mean": 6196.515480984568,
+                "std": 3823.8725782672686
+              },
+              "smape": {
+                "mean": 4.923013316508183,
+                "std": 2.5914040558706084
+              }
+            },
+            "error": null
+          }
+        }
+      },
+      "generated:6": {
+        "selection_metric": "mae",
+        "validation_windows": 2,
+        "validation_origins": [
+          "2026-01-01T00:00:00",
+          "2026-04-01T00:00:00"
+        ],
+        "models": {
+          "naive": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 18764.666666666668,
+                "std": 12357.0
+              },
+              "rmse": {
+                "mean": 21048.69921845039,
+                "std": 10272.260520995653
+              },
+              "smape": {
+                "mean": 17.79425952135422,
+                "std": 12.750413283368436
+              }
+            },
+            "error": null
+          },
+          "gemini_generated": {
+            "status": "evaluated",
+            "validation": {
+              "mae": {
+                "mean": 5215.3129054051315,
+                "std": 3279.243588353432
+              },
+              "rmse": {
+                "mean": 6398.551045913785,
+                "std": 3743.648279409478
+              },
+              "smape": {
+                "mean": 4.959771084571228,
+                "std": 2.6035522736971397
+              }
+            },
+            "error": null
+          }
+        }
+      }
+    },
+    "execution": {
+      "worker_process": true,
+      "memory_limit_bytes": 536870912,
+      "cpu_time_limit_seconds": 20,
+      "wall_time_limit_seconds": 30,
+      "process_limit": 2,
+      "code_policy": "restricted Python AST and safe builtins"
+    }
+  },
+  "model_parameters": {
+    "generated_source": "def forecast(series, horizon, seasonal_period):\n    n = len(series)\n    sp = 12\n    decay = 0.95\n    weighted_sum = 0.0\n    total_w = 0.0\n    for i in range(sp, n):\n        r = series[i] / series[i - sp]\n        dist = n - 1 - i\n        w = decay ** dist\n        weighted_sum = weighted_sum + r * w\n        total_w = total_w + w\n    \n    weighted_ratio = weighted_sum / total_w\n    \n    preds = []\n    for h in range(1, horizon + 1):\n        idx = n + h - 1 - sp\n        preds.append(float(series[idx] * weighted_ratio))\n    return preds\n",
+    "forecasting_method": "Gemini-generated and sandbox-validated Python"
+  },
+  "selection_rationale": "Data Inspection & Profile:\nThe dataset contains 33 monthly observations of 311 service requests from 2024-01-01 to 2026-09-01 (target: service_requests). The series exhibits strong annual seasonality (seasonal_period=12) with winter peaks and summer troughs, accompanied by consistent year-over-year growth. Validation was configured with 2 rolling-origin windows (origins: 2026-01-01 and 2026-04-01) with forecast horizon h=3, reserving the final 3 months as an unseen holdout.\n\nBaseline and Incumbent Evaluation:\n- Active Incumbent (version_id: 72f314019edc43e68567163e469cfb7f, gemini_generated): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21%.\n- Built-in Naive: MAE = 18764.67, RMSE = 21048.70, SMAPE = 17.79%.\n- Built-in ETS: MAE = 13722.56, RMSE = 13897.29, SMAPE = 13.17%.\n- Built-in ARIMA: MAE = 16705.78, RMSE = 16758.40, SMAPE = 15.85%.\n- Built-in SARIMA: Ineligible (<36 training observations available in the first window).\n- Built-in Prophet: MAE = 23675.06, RMSE = 24668.42, SMAPE = 22.78%.\n- Built-in XGBoost: MAE = 14047.59, RMSE = 14251.47, SMAPE = 13.39%.\n\nExperimental Iterations:\n- generated:1 (legacy candidate): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21% (matches incumbent).\n- generated:2 (unweighted multiplicative seasonal YoY ratio): MAE = 5271.56, RMSE = 6500.50, SMAPE = 5.03%.\n- generated:3 (additive seasonal YoY difference): MAE = 6732.17, RMSE = 7236.39, SMAPE = 6.15%.\n- generated:4 (exponentially recency-weighted seasonal YoY ratio with decay=0.95): MAE = 5174.07, RMSE = 6332.15, SMAPE = 4.91%.\n- generated:5 (decay=0.90): MAE = 5198.87, RMSE = 6196.52, SMAPE = 4.92%.\n- generated:6 (decay=0.97): MAE = 5215.31, RMSE = 6398.55, SMAPE = 4.96%.\n\nRecommendation:\nPromote challenger model generated:4. Across the shared rolling-validation windows, generated:4 achieves the lowest MAE of 5174.07, representing a 33.2% error reduction compared to the incumbent (7744.83), while simultaneously reducing RMSE by 25.1% (6332.15 vs 8449.53) and SMAPE to 4.91% (vs 7.21%).",
+  "promotion_reason": "Data Inspection & Profile:\nThe dataset contains 33 monthly observations of 311 service requests from 2024-01-01 to 2026-09-01 (target: service_requests). The series exhibits strong annual seasonality (seasonal_period=12) with winter peaks and summer troughs, accompanied by consistent year-over-year growth. Validation was configured with 2 rolling-origin windows (origins: 2026-01-01 and 2026-04-01) with forecast horizon h=3, reserving the final 3 months as an unseen holdout.\n\nBaseline and Incumbent Evaluation:\n- Active Incumbent (version_id: 72f314019edc43e68567163e469cfb7f, gemini_generated): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21%.\n- Built-in Naive: MAE = 18764.67, RMSE = 21048.70, SMAPE = 17.79%.\n- Built-in ETS: MAE = 13722.56, RMSE = 13897.29, SMAPE = 13.17%.\n- Built-in ARIMA: MAE = 16705.78, RMSE = 16758.40, SMAPE = 15.85%.\n- Built-in SARIMA: Ineligible (<36 training observations available in the first window).\n- Built-in Prophet: MAE = 23675.06, RMSE = 24668.42, SMAPE = 22.78%.\n- Built-in XGBoost: MAE = 14047.59, RMSE = 14251.47, SMAPE = 13.39%.\n\nExperimental Iterations:\n- generated:1 (legacy candidate): MAE = 7744.83, RMSE = 8449.53, SMAPE = 7.21% (matches incumbent).\n- generated:2 (unweighted multiplicative seasonal YoY ratio): MAE = 5271.56, RMSE = 6500.50, SMAPE = 5.03%.\n- generated:3 (additive seasonal YoY difference): MAE = 6732.17, RMSE = 7236.39, SMAPE = 6.15%.\n- generated:4 (exponentially recency-weighted seasonal YoY ratio with decay=0.95): MAE = 5174.07, RMSE = 6332.15, SMAPE = 4.91%.\n- generated:5 (decay=0.90): MAE = 5198.87, RMSE = 6196.52, SMAPE = 4.92%.\n- generated:6 (decay=0.97): MAE = 5215.31, RMSE = 6398.55, SMAPE = 4.96%.\n\nRecommendation:\nPromote challenger model generated:4. Across the shared rolling-validation windows, generated:4 achieves the lowest MAE of 5174.07, representing a 33.2% error reduction compared to the incumbent (7744.83), while simultaneously reducing RMSE by 25.1% (6332.15 vs 8449.53) and SMAPE to 4.91% (vs 7.21%).",
+  "deployment_event": "retrained_incumbent",
+  "validation_metrics": {
+    "mae": {
+      "mean": 5174.068427462528,
+      "std": 3310.439400424681
+    },
+    "rmse": {
+      "mean": 6332.146155911962,
+      "std": 3776.206877980283
+    },
+    "smape": {
+      "mean": 4.909501398639417,
+      "std": 2.6402865971523344
+    }
+  },
+  "final_test_metrics": {
+    "mae": 2735.665514032827,
+    "rmse": 3627.0710315085594,
+    "smape": 3.5346597813673504
+  }
+}

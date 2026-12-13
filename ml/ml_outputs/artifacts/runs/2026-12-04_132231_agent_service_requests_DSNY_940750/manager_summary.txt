@@ -1,0 +1,9 @@
+Forecast summary: Service Requests (agency: DSNY)
+Coverage: Jan 2024 to Nov 2026; 35 observations.
+Selected model: ets.
+Selection basis: lowest average validation error (MAE) among the candidates tested on 2 validation window(s). This makes it the best of the tested candidates, not proof that it is the best possible model; see run_citysignal_model_study.py for tuning and sensitivity results.
+Recent trend: the latest three-period average decreased 23.0% versus the prior three periods.
+Recent holdout accuracy: average absolute error 274.70 service requests per period (9.9% sMAPE).
+Rolling-validation MAE across 2 windows: mean 490.38, variation (standard deviation) 236.73.
+Forecast by period: Dec 2026: 3,240.48 (plausible range 2,490.96 to 3,990.01); Jan 2027: 2,345.52 (plausible range 1,803.00 to 2,888.04); Feb 2027: 1,622.60 (plausible range 1,247.29 to 1,997.90).
+Ranges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.

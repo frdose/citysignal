@@ -1,0 +1,19 @@
+{
+  "note": "Original thoughts written for Good Morning, New York!. Entries with use_data: true are followed by a real finding from today's edition (edition.data_facts).",
+  "thoughts": [
+    {"text": "A city isn't just made of buildings. It's made of the people who experience it every day.", "theme": "people"},
+    {"text": "Every 311 request is a small act of hope: someone believed the city would listen.", "theme": "community", "use_data": true},
+    {"text": "The best public spaces don't ask who you are. They just make room.", "theme": "public spaces"},
+    {"text": "A neighborhood is a promise kept block by block: the bodega that opens early, the neighbor who waves, the tree someone reported before it fell.", "theme": "neighborhoods", "use_data": true},
+    {"text": "Cities get better one fixed pothole at a time, and one 'thank you' at a time.", "theme": "making cities better", "use_data": true},
+    {"text": "New York moves fast, but it is held together by people who stop to help.", "theme": "community"},
+    {"text": "Data shows us where the city hurts. People show us why it matters.", "theme": "making cities better", "use_data": true},
+    {"text": "Eight million stories share one sidewalk. Be kind with your elbows.", "theme": "people"},
+    {"text": "A park bench is the most democratic seat in the city.", "theme": "public spaces"},
+    {"text": "Every borough has its own accent, its own pace and its own pizza opinion. That's the point.", "theme": "neighborhoods"},
+    {"text": "The quiet heroes of a city are the ones who fix things before anyone notices they were broken.", "theme": "making cities better", "use_data": true},
+    {"text": "Morning in New York: the same streets, a brand new chance.", "theme": "city life"},
+    {"text": "A good city listens twice: once when you complain, and again when you say it got better.", "theme": "making cities better", "use_data": true},
+    {"text": "From Dubai to the Bronx, home is wherever someone saves you a seat.", "theme": "community"}
+  ]
+}

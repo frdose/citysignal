@@ -1,0 +1,14 @@
+{"timestamp": "2026-11-15T16:47:42.043339+00:00", "message": "Ollama agent qwen3:8b started at http://localhost:11434 (maximum 60 minutes)."}
+{"timestamp": "2026-11-15T16:47:42.045010+00:00", "message": "Ollama is starting response 1 (up to 600s; streamed updates enabled)."}
+{"timestamp": "2026-11-15T16:47:57.050407+00:00", "message": "Ollama is still working on response 1 (15s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:48:12.059228+00:00", "message": "Ollama is still working on response 1 (30s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:48:31.244734+00:00", "message": "Ollama is still working on response 1 (48s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:48:48.857264+00:00", "message": "Ollama is still working on response 1 (64s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:49:10.844532+00:00", "message": "Ollama is still working on response 1 (88s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:49:26.085661+00:00", "message": "Ollama is still working on response 1 (104s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:49:43.554871+00:00", "message": "Ollama is still working on response 1 (121s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:50:10.969189+00:00", "message": "Ollama is still working on response 1 (143s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:50:52.729959+00:00", "message": "Ollama is still working on response 1 (177s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:51:08.206744+00:00", "message": "Ollama is still working on response 1 (206s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-15T16:51:11.581079+00:00", "message": "Ollama request 1 was rejected after 209.5s (OllamaRequestError: Ollama returned HTTP 500: llama-server reported out-of-memory during startup: ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 2415919104\nggml_backend_buft_alloc_buffer_n_default: failed to allocate CPU buffer of size 2415919104\nllama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache)."}
+{"timestamp": "2026-11-15T16:51:11.789030+00:00", "message": "Ollama agent stopped after 209.7s."}

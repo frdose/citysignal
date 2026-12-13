@@ -1,0 +1,180 @@
+{
+  "manager_request": "Forecast service_requests for the next 3 MS periods.",
+  "data_file": "processed/service_requests/service_requests_monthly_aggregate.csv",
+  "schema_columns": [
+    "year",
+    "month",
+    "year_month",
+    "agency",
+    "complaint_type",
+    "borough_analysis",
+    "service_requests",
+    "closed_status_requests",
+    "requests_with_closed_date",
+    "valid_resolution_time_requests",
+    "closure_rate_pct",
+    "closed_date_rate_pct",
+    "avg_resolution_hours"
+  ],
+  "date_column": "year_month",
+  "target_column": "service_requests",
+  "filters": {},
+  "aggregation": "sum",
+  "data_profile": {
+    "observations": 30,
+    "start": "2024-01-01T00:00:00",
+    "end": "2026-06-01T00:00:00",
+    "frequency": "MS",
+    "minimum": 55708.0,
+    "maximum": 136665.0,
+    "mean": 85838.13333333333,
+    "recent_observations": [
+      {
+        "timestamp": "2024-01-01T00:00:00",
+        "value": 101437.0
+      },
+      {
+        "timestamp": "2024-02-01T00:00:00",
+        "value": 77919.0
+      },
+      {
+        "timestamp": "2024-03-01T00:00:00",
+        "value": 80600.0
+      },
+      {
+        "timestamp": "2024-04-01T00:00:00",
+        "value": 72060.0
+      },
+      {
+        "timestamp": "2024-05-01T00:00:00",
+        "value": 65887.0
+      },
+      {
+        "timestamp": "2024-06-01T00:00:00",
+        "value": 65300.0
+      },
+      {
+        "timestamp": "2024-07-01T00:00:00",
+        "value": 56821.0
+      },
+      {
+        "timestamp": "2024-08-01T00:00:00",
+        "value": 55708.0
+      },
+      {
+        "timestamp": "2024-09-01T00:00:00",
+        "value": 59107.0
+      },
+      {
+        "timestamp": "2024-10-01T00:00:00",
+        "value": 71805.0
+      },
+      {
+        "timestamp": "2024-11-01T00:00:00",
+        "value": 86779.0
+      },
+      {
+        "timestamp": "2024-12-01T00:00:00",
+        "value": 112870.0
+      },
+      {
+        "timestamp": "2025-01-01T00:00:00",
+        "value": 119850.0
+      },
+      {
+        "timestamp": "2025-02-01T00:00:00",
+        "value": 91899.0
+      },
+      {
+        "timestamp": "2025-03-01T00:00:00",
+        "value": 92323.0
+      },
+      {
+        "timestamp": "2025-04-01T00:00:00",
+        "value": 77846.0
+      },
+      {
+        "timestamp": "2025-05-01T00:00:00",
+        "value": 73865.0
+      },
+      {
+        "timestamp": "2025-06-01T00:00:00",
+        "value": 67207.0
+      },
+      {
+        "timestamp": "2025-07-01T00:00:00",
+        "value": 64641.0
+      },
+      {
+        "timestamp": "2025-08-01T00:00:00",
+        "value": 63506.0
+      },
+      {
+        "timestamp": "2025-09-01T00:00:00",
+        "value": 69470.0
+      },
+      {
+        "timestamp": "2025-10-01T00:00:00",
+        "value": 94622.0
+      },
+      {
+        "timestamp": "2025-11-01T00:00:00",
+        "value": 103366.0
+      },
+      {
+        "timestamp": "2025-12-01T00:00:00",
+        "value": 118004.0
+      },
+      {
+        "timestamp": "2026-01-01T00:00:00",
+        "value": 136665.0
+      },
+      {
+        "timestamp": "2026-02-01T00:00:00",
+        "value": 118240.0
+      },
+      {
+        "timestamp": "2026-03-01T00:00:00",
+        "value": 117678.0
+      },
+      {
+        "timestamp": "2026-04-01T00:00:00",
+        "value": 91342.0
+      },
+      {
+        "timestamp": "2026-05-01T00:00:00",
+        "value": 85384.0
+      },
+      {
+        "timestamp": "2026-06-01T00:00:00",
+        "value": 82943.0
+      }
+    ]
+  },
+  "validation": {
+    "forecast_horizon": 3,
+    "final_test_horizon": 3,
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-01-01T00:00:00",
+      "2026-04-01T00:00:00"
+    ]
+  },
+  "available_existing_candidates": [
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_01.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_02.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_03.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_04.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_05.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_06.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_07.py",
+    "generated:3f91ddcb6b314d0ab7cb0743f6eb544c:attempt_08.py",
+    "generated:d28bdc4fed584fc9a99e2482e2fe289f:attempt_01.py",
+    "generated:d28bdc4fed584fc9a99e2482e2fe289f:attempt_02.py",
+    "generated:d28bdc4fed584fc9a99e2482e2fe289f:attempt_03.py"
+  ],
+  "active_model": {
+    "version_id": "31d4d47d84774b7383da400add02b60a",
+    "model_name": "gemini_generated"
+  }
+}

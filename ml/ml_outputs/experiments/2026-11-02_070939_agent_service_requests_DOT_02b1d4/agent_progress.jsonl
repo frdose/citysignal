@@ -1,0 +1,10 @@
+{"timestamp": "2026-11-02T03:09:47.920288+00:00", "message": "Ollama agent qwen3:8b started at http://localhost:11434 (maximum 60 minutes)."}
+{"timestamp": "2026-11-02T03:09:47.921164+00:00", "message": "Ollama is starting response 1 (up to 600s; streamed updates enabled)."}
+{"timestamp": "2026-11-02T03:10:02.922819+00:00", "message": "Ollama is still working on response 1 (15s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-02T03:10:17.923718+00:00", "message": "Ollama is still working on response 1 (30s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-02T03:10:32.924133+00:00", "message": "Ollama is still working on response 1 (45s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-02T03:10:47.925392+00:00", "message": "Ollama is still working on response 1 (60s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-02T03:11:02.927133+00:00", "message": "Ollama is still working on response 1 (75s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-02T03:11:17.927677+00:00", "message": "Ollama is still working on response 1 (90s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-11-02T03:11:32.115150+00:00", "message": "Ollama request 1 was rejected after 104.2s (OllamaRequestError: Ollama returned HTTP 500: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. error: the provided PTX was compiled with an unsuppor\nCUDA error)."}
+{"timestamp": "2026-11-02T03:11:32.116553+00:00", "message": "Ollama agent stopped after 104.2s."}

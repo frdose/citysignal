@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "max_observation_age_days": 90,
+  "minimum_survey_responses": 30,
+  "metric_weights": {
+    "request_volume": 1,
+    "resolution_time": 2,
+    "resolution_satisfaction": 2,
+    "customer_satisfaction": 2
+  },
+  "corroboration_bonus": 1,
+  "anomaly_bonus": 1,
+  "large_demand_bonus": 1,
+  "large_demand_deviation_pct": 50,
+  "medium_score": 2,
+  "high_score": 5
+}

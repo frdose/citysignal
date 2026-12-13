@@ -1,0 +1,407 @@
+{
+  "run_id": "2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6",
+  "output_directory": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6",
+  "metrics": [
+    "request_volume",
+    "resolution_time",
+    "resolution_satisfaction",
+    "customer_satisfaction"
+  ],
+  "analyses": [
+    "trend",
+    "anomaly"
+  ],
+  "findings": {
+    "trend": [
+      {
+        "metric": "request_volume",
+        "group_id": "citywide",
+        "classification": "emerging_decrease",
+        "meaning": "The last two months below expectation; watch whether it continues.",
+        "measured": "Last three months vs same months last year: +15%, +9%, +5% (normal growth +20%); vs seasonal expectation: -4%, -10%, -13%. About 26,143 requests fewer than expected over three months.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_01_request_volume.png"
+      },
+      {
+        "metric": "request_volume",
+        "group_id": "complaint_type=MISSED COLLECTION",
+        "classification": "emerging_increase",
+        "meaning": "The last two months above expectation; watch whether it continues.",
+        "measured": "Last three months vs same months last year: -16%, -2%, +3% (normal growth -22%); vs seasonal expectation: +8%, +27%, +33%. About 1,779 requests more than expected over three months.",
+        "sample_caution": null,
+        "explanation": "Request volume for missed collection complaints has shown an emerging increase, with the volume exceeding seasonal expectations in the last three months. The volume was 8%, 27%, and 33% above seasonal expectations, indicating a potential rise in this type of complaint. This trend may require attention to resource allocation and service response strategies.",
+        "suggested_follow_up": "Monitor the trend in missed collection complaints and assess the need for additional resources or adjustments in service delivery to address the increase.",
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_02_request_volume.png"
+      },
+      {
+        "metric": "request_volume",
+        "group_id": "borough_analysis=BRONX",
+        "classification": "emerging_decrease",
+        "meaning": "The last two months below expectation; watch whether it continues.",
+        "measured": "Last three months vs same months last year: +14%, +8%, -8% (normal growth +23%); vs seasonal expectation: -8%, -12%, -25%. About 8,382 requests fewer than expected over three months.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_03_request_volume.png"
+      },
+      {
+        "metric": "request_volume",
+        "group_id": "borough_analysis=QUEENS",
+        "classification": "sustained_decrease",
+        "meaning": "Below the seasonal expectation in each of the last three months (at least 10% on average).",
+        "measured": "Last three months vs same months last year: +9%, +5%, +4% (normal growth +26%); vs seasonal expectation: -14%, -17%, -17%. About 13,636 requests fewer than expected over three months.",
+        "sample_caution": null,
+        "explanation": "Request volume in Queens has shown a sustained decrease compared to the same months last year, with a seasonal expectation of growth. Over the last three months, the volume was 9%, 5%, and 4% higher than last year, but this is below the normal growth of 26%. The volume was also consistently below the seasonal expectation, with a total of about 13,636 fewer requests than expected over three months.",
+        "suggested_follow_up": "Investigate potential reasons for the sustained decrease in request volume in Queens, such as changes in service delivery or population trends.",
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_04_request_volume.png"
+      },
+      {
+        "metric": "request_volume",
+        "group_id": "complaint_type=MISSED COLLECTION | borough_analysis=BROOKLYN",
+        "classification": "emerging_increase",
+        "meaning": "The last two months above expectation; watch whether it continues.",
+        "measured": "Last three months vs same months last year: -16%, +7%, -1% (normal growth -23%); vs seasonal expectation: +9%, +39%, +28%. About 684 requests more than expected over three months.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_05_request_volume.png"
+      },
+      {
+        "metric": "request_volume",
+        "group_id": "complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND",
+        "classification": "emerging_increase",
+        "meaning": "The last two months above expectation; watch whether it continues.",
+        "measured": "Last three months vs same months last year: -22%, +13%, +6% (normal growth -22%); vs seasonal expectation: -1%, +45%, +35%. About 262 requests more than expected over three months.",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_06_request_volume.png"
+      },
+      {
+        "metric": "resolution_time",
+        "group_id": "borough_analysis=UNSPECIFIED",
+        "classification": "worsening_delay",
+        "meaning": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+        "measured": "Average resolution hours, last three mature months to 2026-08: 234.1, 142.5, 115.4; vs seasonal expectation: +864%, +114%, +766% (from 75, 47, 45 resolved requests).",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_07_resolution_time.png"
+      },
+      {
+        "metric": "resolution_time",
+        "group_id": "complaint_type=HEAT/HOT WATER | borough_analysis=STATEN ISLAND",
+        "classification": "worsening_delay",
+        "meaning": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+        "measured": "Average resolution hours, last three mature months to 2026-08: 51.2, 47.9, 69.8; vs seasonal expectation: +59%, +29%, +19% (from 68, 59, 42 resolved requests).",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_08_resolution_time.png"
+      },
+      {
+        "metric": "resolution_time",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=BRONX",
+        "classification": "worsening_delay",
+        "meaning": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+        "measured": "Average resolution hours, last three mature months to 2026-08: 3.3, 3.7, 3.4; vs seasonal expectation: +122%, +82%, +81% (from 8,253, 7,536, 7,732 resolved requests).",
+        "sample_caution": null,
+        "explanation": "Resolution times for illegal parking complaints in the Bronx have worsened, with average resolution hours increasing significantly compared to the seasonal expectation. The latest three months saw resolution times of 3.3, 3.7, and 3.4 hours, which are 122%, 82%, and 81% above the seasonal expectation. This indicates a growing delay in resolving these complaints.",
+        "suggested_follow_up": "Evaluate the efficiency of the resolution process for illegal parking complaints in the Bronx and explore ways to reduce resolution times.",
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_09_resolution_time.png"
+      },
+      {
+        "metric": "resolution_time",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN",
+        "classification": "worsening_delay",
+        "meaning": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+        "measured": "Average resolution hours, last three mature months to 2026-08: 1.9, 1.8, 4.5; vs seasonal expectation: +46%, +31%, +235% (from 6,779, 5,902, 6,118 resolved requests).",
+        "sample_caution": null,
+        "explanation": "Resolution times for illegal parking complaints in Manhattan have also worsened, with average resolution hours increasing significantly compared to the seasonal expectation. The latest three months saw resolution times of 1.9, 1.8, and 4.5 hours, which are 46%, 31%, and 235% above the seasonal expectation. This indicates a growing delay in resolving these complaints.",
+        "suggested_follow_up": "Evaluate the efficiency of the resolution process for illegal parking complaints in Manhattan and explore ways to reduce resolution times.",
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_10_resolution_time.png"
+      },
+      {
+        "metric": "resolution_time",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS",
+        "classification": "worsening_delay",
+        "meaning": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+        "measured": "Average resolution hours, last three mature months to 2026-08: 3.5, 3.0, 3.3; vs seasonal expectation: +108%, +31%, +49% (from 17,842, 16,132, 16,460 resolved requests).",
+        "sample_caution": null,
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_11_resolution_time.png"
+      },
+      {
+        "metric": "resolution_satisfaction",
+        "group_id": "complaint_type=ILLEGAL PARKING",
+        "classification": "sustained_decline",
+        "meaning": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+        "measured": "Satisfied with resolution, last three months to 2026-08: 13%, 15%, 11% from 3,142, 2,793, 5,443 responses, vs a 12-month baseline of 17% (49,382 responses). Last six months vs the same six months a year earlier: -0.2 points.",
+        "sample_caution": null,
+        "explanation": "Resolution satisfaction for illegal parking complaints has shown a sustained decline, with satisfaction levels dropping below the 12-month baseline in each of the last three months. The satisfaction rate fell to 13% in the latest month, compared to a baseline of 17%. This decline is consistent across multiple boroughs, including Manhattan, where satisfaction dropped to 18% from a baseline of 39%.",
+        "suggested_follow_up": "Review the resolution process for illegal parking complaints and consider ways to improve customer satisfaction, such as better communication or faster response times.",
+        "chart": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\trends_anomalies\\2026-11-27_124015_trends-anomalies_trend-anomaly_2ff9c6\\trend_12_resolution_satisfaction.png"
+      },
+      {
+        "metric": "resolution_satisfaction",
+        "group_id": "borough_analysis=MANHATTAN",
+        "classification": "sustained_decline",
+        "meaning": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+        "measured": "Satisfied with resolution, last three months to 2026-08: 30%, 34%, 24% from 387, 319, 560 responses, vs a 12-month baseline of 38% (7,361 responses). Last six months vs the same six months a year earlier: -7.4 points.",
+        "sample_caution": null
+      },
+      {
+        "metric": "resolution_satisfaction",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=BRONX",
+        "classification": "sustained_decline",
+        "meaning": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+        "measured": "Satisfied with resolution, last three months to 2026-08: 26%, 33%, 29% from 180, 168, 301 responses, vs a 12-month baseline of 43% (2,914 responses). Last six months vs the same six months a year earlier: -2.5 points.",
+        "sample_caution": null
+      },
+      {
+        "metric": "resolution_satisfaction",
+        "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN",
+        "classification": "sustained_decline",
+        "meaning": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+        "measured": "Satisfied with resolution, last three months to 2026-08: 25%, 20%, 18% from 275, 208, 407 responses, vs a 12-month baseline of 39% (3,580 responses). Last six months vs the same six months a year earlier: -12.6 points.",
+        "sample_caution": null
+      }
+    ],
+    "anomaly": []
+  },
+  "rules": {
+    "trend": {
+      "request_volume": {
+        "elevated_z": 1.5,
+        "sustained_deviation": 0.1,
+        "required": [
+          "sustained_increase",
+          "sustained_decrease"
+        ],
+        "meanings": {
+          "sustained_increase": "Above the seasonal expectation in each of the last three months (at least 10% on average).",
+          "sustained_decrease": "Below the seasonal expectation in each of the last three months (at least 10% on average).",
+          "emerging_increase": "The last two months above expectation; watch whether it continues.",
+          "emerging_decrease": "The last two months below expectation; watch whether it continues."
+        }
+      },
+      "resolution_time": {
+        "elevated_z": 1.5,
+        "sustained_deviation": 0.15,
+        "required": [
+          "worsening_delay"
+        ],
+        "meanings": {
+          "worsening_delay": "Resolution took longer than the seasonal expectation in each of the last three mature months (at least 15% on average).",
+          "emerging_delay": "The last two mature months slower than expected; watch whether it continues."
+        }
+      },
+      "resolution_satisfaction": {
+        "elevated_z": 1.5,
+        "sustained_pp": 5.0,
+        "gradual_z": 2.5,
+        "gradual_pp": 3.0,
+        "required": [
+          "sustained_decline",
+          "gradual_decline"
+        ],
+        "meanings": {
+          "sustained_decline": "Satisfied share below its 12-month baseline in each of the last three months (at least 5 points overall).",
+          "gradual_decline": "The last six months significantly less satisfied than the same six months a year earlier (at least 3 points).",
+          "sustained_improvement": "Satisfied share above baseline in each of the last three months."
+        }
+      },
+      "customer_satisfaction": {
+        "gradual_z": 2.5,
+        "gradual_points": 0.1,
+        "required": [
+          "gradual_deterioration"
+        ],
+        "meanings": {
+          "gradual_deterioration": "The last six assessable months scored significantly lower than the six before (at least 0.10 points on the 1-5 scale).",
+          "gradual_improvement": "The last six assessable months scored significantly higher than the six before."
+        }
+      }
+    },
+    "anomaly": {
+      "request_volume": {
+        "anomaly_z": 3.0,
+        "prior_normal_z": 1.5,
+        "required": [
+          "one_month_spike",
+          "one_month_drop"
+        ],
+        "meanings": {
+          "one_month_spike": "Only the latest month far above the seasonal expectation, after normal months.",
+          "one_month_drop": "Only the latest month far below the seasonal expectation, after normal months."
+        }
+      },
+      "resolution_time": {
+        "anomaly_z": 3.0,
+        "anomaly_deviation": 0.25,
+        "prior_normal_z": 1.5,
+        "required": [
+          "unusually_long"
+        ],
+        "meanings": {
+          "unusually_long": "The latest mature month's resolution times were unusually long (at least 25% over expectation), after normal months."
+        }
+      },
+      "resolution_satisfaction": {
+        "anomaly_z": 3.0,
+        "drop_pp": 10.0,
+        "prior_normal_z": 1.5,
+        "required": [
+          "unexpected_drop"
+        ],
+        "meanings": {
+          "unexpected_drop": "The latest month's satisfied share fell at least 10 points below its baseline, more than its sample size explains, after normal months."
+        }
+      },
+      "customer_satisfaction": {
+        "anomaly_z": 3.0,
+        "sudden_points": 0.2,
+        "required": [
+          "sudden_drop"
+        ],
+        "meanings": {
+          "sudden_drop": "The latest assessable month's average score fell at least 0.20 points below baseline, more than its sample size explains.",
+          "sudden_rise": "The latest assessable month's average score rose at least 0.20 points above baseline, more than its sample size explains."
+        }
+      }
+    }
+  },
+  "agent": {
+    "used": true,
+    "model": "qwen3:8b",
+    "tool_calls": 11,
+    "tool_trace": [
+      {
+        "name": "scan_trends",
+        "arguments": {
+          "priority": "essential",
+          "metric": "request_volume"
+        },
+        "result": {
+          "tool": "scan_trends"
+        }
+      },
+      {
+        "name": "scan_anomalies",
+        "arguments": {
+          "metric": "resolution_time",
+          "priority": "high"
+        },
+        "result": {
+          "tool": "scan_anomalies"
+        }
+      },
+      {
+        "name": "inspect_group",
+        "arguments": {
+          "metric": "request_volume",
+          "group_id": "borough_analysis=QUEENS"
+        },
+        "result": {
+          "tool": "inspect_group"
+        }
+      },
+      {
+        "name": "inspect_group",
+        "arguments": {
+          "group_id": "complaint_type=ILLEGAL PARKING",
+          "metric": "resolution_satisfaction"
+        },
+        "result": {
+          "tool": "inspect_group"
+        }
+      },
+      {
+        "name": "inspect_group",
+        "arguments": {
+          "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN",
+          "metric": "resolution_satisfaction"
+        },
+        "result": {
+          "tool": "inspect_group"
+        }
+      },
+      {
+        "name": "add_finding",
+        "arguments": {
+          "analysis": "trend",
+          "explanation": "Request volume in Queens has shown a sustained decrease compared to the same months last year, with a seasonal expectation of growth. Over the last three months, the volume was 9%, 5%, and 4% higher than last year, but this is below the normal growth of 26%. The volume was also consistently below the seasonal expectation, with a total of about 13,636 fewer requests than expected over three months.",
+          "group_ids": [
+            "borough_analysis=QUEENS"
+          ],
+          "metric": "request_volume",
+          "suggested_follow_up": "Investigate potential reasons for the sustained decrease in request volume in Queens, such as changes in service delivery or population trends."
+        },
+        "result": {
+          "tool": "add_finding"
+        }
+      },
+      {
+        "name": "add_finding",
+        "arguments": {
+          "group_ids": [
+            "complaint_type=ILLEGAL PARKING",
+            "complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN"
+          ],
+          "metric": "resolution_satisfaction",
+          "suggested_follow_up": "Review the resolution process for illegal parking complaints and consider ways to improve customer satisfaction, such as better communication or faster response times.",
+          "analysis": "trend",
+          "explanation": "Resolution satisfaction for illegal parking complaints has shown a sustained decline, with satisfaction levels dropping below the 12-month baseline in each of the last three months. The satisfaction rate fell to 13% in the latest month, compared to a baseline of 17%. This decline is consistent across multiple boroughs, including Manhattan, where satisfaction dropped to 18% from a baseline of 39%."
+        },
+        "result": {
+          "tool": "add_finding"
+        }
+      },
+      {
+        "name": "add_finding",
+        "arguments": {
+          "analysis": "trend",
+          "explanation": "Resolution times for illegal parking complaints in the Bronx have worsened, with average resolution hours increasing significantly compared to the seasonal expectation. The latest three months saw resolution times of 3.3, 3.7, and 3.4 hours, which are 122%, 82%, and 81% above the seasonal expectation. This indicates a growing delay in resolving these complaints.",
+          "group_ids": [
+            "complaint_type=ILLEGAL PARKING | borough_analysis=BRONX"
+          ],
+          "metric": "resolution_time",
+          "suggested_follow_up": "Evaluate the efficiency of the resolution process for illegal parking complaints in the Bronx and explore ways to reduce resolution times."
+        },
+        "result": {
+          "tool": "add_finding"
+        }
+      },
+      {
+        "name": "add_finding",
+        "arguments": {
+          "analysis": "trend",
+          "explanation": "Resolution times for illegal parking complaints in Manhattan have also worsened, with average resolution hours increasing significantly compared to the seasonal expectation. The latest three months saw resolution times of 1.9, 1.8, and 4.5 hours, which are 46%, 31%, and 235% above the seasonal expectation. This indicates a growing delay in resolving these complaints.",
+          "group_ids": [
+            "complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN"
+          ],
+          "metric": "resolution_time",
+          "suggested_follow_up": "Evaluate the efficiency of the resolution process for illegal parking complaints in Manhattan and explore ways to reduce resolution times."
+        },
+        "result": {
+          "tool": "add_finding"
+        }
+      },
+      {
+        "name": "add_finding",
+        "arguments": {
+          "explanation": "Request volume for missed collection complaints has shown an emerging increase, with the volume exceeding seasonal expectations in the last three months. The volume was 8%, 27%, and 33% above seasonal expectations, indicating a potential rise in this type of complaint. This trend may require attention to resource allocation and service response strategies.",
+          "group_ids": [
+            "complaint_type=MISSED COLLECTION"
+          ],
+          "metric": "request_volume",
+          "suggested_follow_up": "Monitor the trend in missed collection complaints and assess the need for additional resources or adjustments in service delivery to address the increase.",
+          "analysis": "trend"
+        },
+        "result": {
+          "tool": "add_finding"
+        }
+      },
+      {
+        "name": "finish",
+        "arguments": {
+          "overall_summary": "Queens has experienced a sustained decrease in service request volume, below seasonal expectations. Illegal parking complaints show a sustained decline in resolution satisfaction, with lower satisfaction rates than the 12-month baseline. Resolution times for illegal parking complaints in both the Bronx and Manhattan have worsened, indicating growing delays. Missed collection complaints have shown an emerging increase in volume, potentially signaling a need for resource adjustments. These trends require targeted actions to address service delivery and customer satisfaction."
+        },
+        "result": {
+          "tool": "finish"
+        }
+      }
+    ],
+    "session_id": "ollama-35903f6ed1024c06a3b6229f16bfd4ac"
+  },
+  "summary": "CitySignal trends and anomalies\nSummary: Queens has experienced a sustained decrease in service request volume, below seasonal expectations. Illegal parking complaints show a sustained decline in resolution satisfaction, with lower satisfaction rates than the 12-month baseline. Resolution times for illegal parking complaints in both the Bronx and Manhattan have worsened, indicating growing delays. Missed collection complaints have shown an emerging increase in volume, potentially signaling a need for resource adjustments. These trends require targeted actions to address service delivery and customer satisfaction.\nNote: the summary and 'Analyst' notes are written by the local LLM; the indented measured lines are computed directly from the data and are the authoritative figures.\n\n======================================================================\nTRENDS (sustained or gradual changes)\n======================================================================\n\nService request volume [Essential]\n  [emerging decrease] citywide\n    Last three months vs same months last year: +15%, +9%, +5% (normal growth +20%); vs seasonal expectation: -4%, -10%, -13%. About 26,143 requests fewer than expected over three months.\n  [emerging increase] complaint_type=MISSED COLLECTION\n    Last three months vs same months last year: -16%, -2%, +3% (normal growth -22%); vs seasonal expectation: +8%, +27%, +33%. About 1,779 requests more than expected over three months.\n    Analyst: Request volume for missed collection complaints has shown an emerging increase, with the volume exceeding seasonal expectations in the last three months. The volume was 8%, 27%, and 33% above seasonal expectations, indicating a potential rise in this type of complaint. This trend may require attention to resource allocation and service response strategies.\n    Follow-up: Monitor the trend in missed collection complaints and assess the need for additional resources or adjustments in service delivery to address the increase.\n  [emerging decrease] borough_analysis=BRONX\n    Last three months vs same months last year: +14%, +8%, -8% (normal growth +23%); vs seasonal expectation: -8%, -12%, -25%. About 8,382 requests fewer than expected over three months.\n  [sustained decrease] borough_analysis=QUEENS\n    Last three months vs same months last year: +9%, +5%, +4% (normal growth +26%); vs seasonal expectation: -14%, -17%, -17%. About 13,636 requests fewer than expected over three months.\n    Analyst: Request volume in Queens has shown a sustained decrease compared to the same months last year, with a seasonal expectation of growth. Over the last three months, the volume was 9%, 5%, and 4% higher than last year, but this is below the normal growth of 26%. The volume was also consistently below the seasonal expectation, with a total of about 13,636 fewer requests than expected over three months.\n    Follow-up: Investigate potential reasons for the sustained decrease in request volume in Queens, such as changes in service delivery or population trends.\n  [emerging increase] complaint_type=MISSED COLLECTION | borough_analysis=BROOKLYN\n    Last three months vs same months last year: -16%, +7%, -1% (normal growth -23%); vs seasonal expectation: +9%, +39%, +28%. About 684 requests more than expected over three months.\n  [emerging increase] complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND\n    Last three months vs same months last year: -22%, +13%, +6% (normal growth -22%); vs seasonal expectation: -1%, +45%, +35%. About 262 requests more than expected over three months.\n\nResolution time [High] - note: The latest two months are excluded because many of those requests are still open.\n  [worsening delay] borough_analysis=UNSPECIFIED\n    Average resolution hours, last three mature months to 2026-08: 234.1, 142.5, 115.4; vs seasonal expectation: +864%, +114%, +766% (from 75, 47, 45 resolved requests).\n  [worsening delay] complaint_type=HEAT/HOT WATER | borough_analysis=STATEN ISLAND\n    Average resolution hours, last three mature months to 2026-08: 51.2, 47.9, 69.8; vs seasonal expectation: +59%, +29%, +19% (from 68, 59, 42 resolved requests).\n  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX\n    Average resolution hours, last three mature months to 2026-08: 3.3, 3.7, 3.4; vs seasonal expectation: +122%, +82%, +81% (from 8,253, 7,536, 7,732 resolved requests).\n    Analyst: Resolution times for illegal parking complaints in the Bronx have worsened, with average resolution hours increasing significantly compared to the seasonal expectation. The latest three months saw resolution times of 3.3, 3.7, and 3.4 hours, which are 122%, 82%, and 81% above the seasonal expectation. This indicates a growing delay in resolving these complaints.\n    Follow-up: Evaluate the efficiency of the resolution process for illegal parking complaints in the Bronx and explore ways to reduce resolution times.\n  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN\n    Average resolution hours, last three mature months to 2026-08: 1.9, 1.8, 4.5; vs seasonal expectation: +46%, +31%, +235% (from 6,779, 5,902, 6,118 resolved requests).\n    Analyst: Resolution times for illegal parking complaints in Manhattan have also worsened, with average resolution hours increasing significantly compared to the seasonal expectation. The latest three months saw resolution times of 1.9, 1.8, and 4.5 hours, which are 46%, 31%, and 235% above the seasonal expectation. This indicates a growing delay in resolving these complaints.\n    Follow-up: Evaluate the efficiency of the resolution process for illegal parking complaints in Manhattan and explore ways to reduce resolution times.\n  [worsening delay] complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS\n    Average resolution hours, last three mature months to 2026-08: 3.5, 3.0, 3.3; vs seasonal expectation: +108%, +31%, +49% (from 17,842, 16,132, 16,460 resolved requests).\n\nResolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.\n  [sustained decline] complaint_type=ILLEGAL PARKING\n    Satisfied with resolution, last three months to 2026-08: 13%, 15%, 11% from 3,142, 2,793, 5,443 responses, vs a 12-month baseline of 17% (49,382 responses). Last six months vs the same six months a year earlier: -0.2 points.\n    Analyst: Resolution satisfaction for illegal parking complaints has shown a sustained decline, with satisfaction levels dropping below the 12-month baseline in each of the last three months. The satisfaction rate fell to 13% in the latest month, compared to a baseline of 17%. This decline is consistent across multiple boroughs, including Manhattan, where satisfaction dropped to 18% from a baseline of 39%.\n    Follow-up: Review the resolution process for illegal parking complaints and consider ways to improve customer satisfaction, such as better communication or faster response times.\n  [sustained decline] borough_analysis=MANHATTAN\n    Satisfied with resolution, last three months to 2026-08: 30%, 34%, 24% from 387, 319, 560 responses, vs a 12-month baseline of 38% (7,361 responses). Last six months vs the same six months a year earlier: -7.4 points.\n  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=BRONX\n    Satisfied with resolution, last three months to 2026-08: 26%, 33%, 29% from 180, 168, 301 responses, vs a 12-month baseline of 43% (2,914 responses). Last six months vs the same six months a year earlier: -2.5 points.\n  [sustained decline] complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN\n    Satisfied with resolution, last three months to 2026-08: 25%, 20%, 18% from 275, 208, 407 responses, vs a 12-month baseline of 39% (3,580 responses). Last six months vs the same six months a year earlier: -12.6 points.\n\nCustomer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.\n  No flagged groups.\n  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift.\n\n======================================================================\nANOMALIES (one unusual month)\n======================================================================\n\nService request volume [Essential]\n  No flagged groups.\n  Citywide status: Last three months vs same months last year: +15%, +9%, +5% (normal growth +20%); vs seasonal expectation: -4%, -10%, -13%. About 26,143 requests fewer than expected over three months.\n\nResolution time [High] - note: The latest two months are excluded because many of those requests are still open.\n  No flagged groups.\n  Citywide status: Average resolution hours, last three mature months to 2026-08: 37.4, 40.9, 27.1; vs seasonal expectation: -47%, -47%, -60% (from 80,734, 72,454, 70,316 resolved requests).\n\nResolution satisfaction [High] - note: Based only on residents who completed the survey. The latest month is excluded because surveys are still arriving for recently closed requests.\n  No flagged groups.\n  Citywide status: Satisfied with resolution, last three months to 2026-08: 24%, 26%, 18% from 4,119, 3,762, 6,574 responses, vs a 12-month baseline of 25% (68,405 responses). Last six months vs the same six months a year earlier: +1.0 points.\n\nCustomer satisfaction (311 survey) [High] - note: Citywide only: the survey has no agency or borough breakdown. Monthly average scores are analysed, not individual customers. Based only on residents who completed the survey; response counts vary a lot month to month.\n  No flagged groups.\n  Citywide status: Average score 4.15 in 2025-12 from 126 responses, vs baseline 4.16; last six assessable months vs six before: +0.01 points. Survey data runs to 2025-12. Caution: Survey responses in the latest month (126) differ sharply from the usual 1,067; part of any change may reflect who responded rather than a real shift."
+}

@@ -1,0 +1,68 @@
+{
+  "model_name": "gemini_generated",
+  "version_id": "31d4d47d84774b7383da400add02b60a",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-01-01T00:00:00",
+      "2026-04-01T00:00:00"
+    ],
+    "models": {
+      "naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 18764.666666666668,
+            "std": 12357.0
+          },
+          "rmse": {
+            "mean": 21048.69921845039,
+            "std": 10272.260520995653
+          },
+          "smape": {
+            "mean": 17.79425952135422,
+            "std": 12.750413283368436
+          }
+        },
+        "error": null
+      },
+      "seasonal_naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 18210.333333333332,
+            "std": 4626.666666666667
+          },
+          "rmse": {
+            "mean": 18463.278185689807,
+            "std": 4770.809781490366
+          },
+          "smape": {
+            "mean": 18.951466186174716,
+            "std": 1.8245075304902052
+          }
+        },
+        "error": null
+      },
+      "gemini_generated": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 5174.068427462528,
+            "std": 3310.439400424681
+          },
+          "rmse": {
+            "mean": 6332.146155911962,
+            "std": 3776.206877980283
+          },
+          "smape": {
+            "mean": 4.909501398639417,
+            "std": 2.6402865971523344
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

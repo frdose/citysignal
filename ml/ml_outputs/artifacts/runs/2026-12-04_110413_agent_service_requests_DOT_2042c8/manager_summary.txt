@@ -1,0 +1,9 @@
+Forecast summary: Service Requests (agency: DOT)
+Coverage: Jan 2024 to Nov 2026; 35 observations.
+Selected model: ets.
+Selection basis: lowest average validation error (MAE) among the candidates tested on 2 validation window(s). This makes it the best of the tested candidates, not proof that it is the best possible model; see run_citysignal_model_study.py for tuning and sensitivity results.
+Recent trend: the latest three-period average decreased 31.0% versus the prior three periods.
+Recent holdout accuracy: average absolute error 2,855.02 service requests per period (34.8% sMAPE).
+Rolling-validation MAE across 2 windows: mean 5,680.21, variation (standard deviation) 5,406.36.
+Forecast by period: Dec 2026: 8,599.52 (plausible range 2,785.39 to 14,413.66); Jan 2027: 9,953.35 (plausible range 3,223.89 to 16,682.81); Feb 2027: 10,882.23 (plausible range 3,524.75 to 18,239.71).
+Ranges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.

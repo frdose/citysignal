@@ -1,0 +1,92 @@
+{
+  "model_name": "llm_generated",
+  "version_id": "2026-10-28_230208_llm-generated_service_requests_DOT_56f70a",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-03-01T00:00:00",
+      "2026-06-01T00:00:00"
+    ],
+    "models": {
+      "naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 6675.5,
+            "std": 5081.5
+          },
+          "rmse": {
+            "mean": 7736.840727063543,
+            "std": 6056.595308481286
+          },
+          "smape": {
+            "mean": 49.228572731303174,
+            "std": 34.5858675362047
+          },
+          "relative_errors": [
+            -0.7585,
+            -0.557,
+            -0.413,
+            0.0852,
+            0.1609,
+            0.2329
+          ]
+        },
+        "error": null
+      },
+      "seasonal_naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 7740.833333333334,
+            "std": 3881.5000000000005
+          },
+          "rmse": {
+            "mean": 8793.722723036371,
+            "std": 4930.288413168185
+          },
+          "smape": {
+            "mean": 64.65242081961699,
+            "std": 17.506517145396312
+          },
+          "relative_errors": [
+            -0.7543,
+            -0.5733,
+            -0.3675,
+            -0.3326,
+            -0.395,
+            -0.4148
+          ]
+        },
+        "error": null
+      },
+      "llm_generated": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 7110.17569379535,
+            "std": 6379.041229281574
+          },
+          "rmse": {
+            "mean": 8051.170340794043,
+            "std": 7225.659553795208
+          },
+          "smape": {
+            "mean": 56.40172884564813,
+            "std": 49.314613680874864
+          },
+          "relative_errors": [
+            -0.8171,
+            -0.668,
+            -0.5647,
+            -0.0418,
+            0.046,
+            0.1333
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

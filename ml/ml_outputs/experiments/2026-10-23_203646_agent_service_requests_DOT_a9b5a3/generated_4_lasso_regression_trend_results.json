@@ -1,0 +1,93 @@
+{
+  "experiment_id": "generated:4",
+  "model_name": "llm_generated",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-01-01T00:00:00",
+      "2026-04-01T00:00:00"
+    ],
+    "models": {
+      "naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 12307.833333333332,
+            "std": 3576.8333333333335
+          },
+          "rmse": {
+            "mean": 14905.681326245274,
+            "std": 1111.6245021392251
+          },
+          "smape": {
+            "mean": 69.38861880824575,
+            "std": 8.064541130119615
+          },
+          "relative_errors": [
+            -0.0605,
+            -0.3013,
+            -0.8313,
+            0.8347,
+            1.4309,
+            1.6381
+          ]
+        },
+        "error": null
+      },
+      "seasonal_naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 6683.166666666666,
+            "std": 1055.8333333333335
+          },
+          "rmse": {
+            "mean": 9297.40888896132,
+            "std": 3193.598876627493
+          },
+          "smape": {
+            "mean": 52.203525666188085,
+            "std": 2.8862682283066157
+          },
+          "relative_errors": [
+            0.0648,
+            -0.1866,
+            -0.7543,
+            -0.5733,
+            -0.3675,
+            -0.3326
+          ]
+        },
+        "error": null
+      },
+      "llm_generated": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 21403.333214389175,
+            "std": 13145.591015369348
+          },
+          "rmse": {
+            "mean": 24875.47333140658,
+            "std": 11476.54672613099
+          },
+          "smape": {
+            "mean": 83.18618618390452,
+            "std": 29.068859185351624
+          },
+          "relative_errors": [
+            -0.0056,
+            -0.2302,
+            -0.8087,
+            1.3275,
+            2.9314,
+            4.4609
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "source": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Full_Handoff_17_Oct_2026 (2)\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\generated\\2026-10-23_203646_agent_service_requests_DOT_a9b5a3\\attempt_04_lasso_regression_trend.py"
+}

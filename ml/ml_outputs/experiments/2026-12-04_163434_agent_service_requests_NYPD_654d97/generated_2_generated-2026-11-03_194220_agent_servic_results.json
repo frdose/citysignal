@@ -1,0 +1,93 @@
+{
+  "experiment_id": "generated:2",
+  "model_name": "llm_generated",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-03-01T00:00:00",
+      "2026-06-01T00:00:00"
+    ],
+    "models": {
+      "naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 5222.333333333333,
+            "std": 968.0
+          },
+          "rmse": {
+            "mean": 5834.469390733466,
+            "std": 676.01597263743
+          },
+          "smape": {
+            "mean": 10.041982401880317,
+            "std": 2.0515141124634524
+          },
+          "relative_errors": [
+            -0.1169,
+            -0.0711,
+            -0.1524,
+            -0.0056,
+            0.1485,
+            0.1007
+          ]
+        },
+        "error": null
+      },
+      "seasonal_naive": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 3995.0,
+            "std": 908.6666666666667
+          },
+          "rmse": {
+            "mean": 4639.429865377424,
+            "std": 989.6298251925737
+          },
+          "smape": {
+            "mean": 7.79875278422866,
+            "std": 1.8464110332958343
+          },
+          "relative_errors": [
+            -0.0067,
+            -0.0793,
+            -0.0854,
+            -0.1527,
+            -0.0424,
+            -0.0776
+          ]
+        },
+        "error": null
+      },
+      "llm_generated": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 3661.2770531015485,
+            "std": 766.1400895872405
+          },
+          "rmse": {
+            "mean": 3986.794144657355,
+            "std": 967.6281261707363
+          },
+          "smape": {
+            "mean": 6.658797909162612,
+            "std": 1.1509377485342016
+          },
+          "relative_errors": [
+            0.1399,
+            0.0566,
+            0.0496,
+            -0.0412,
+            0.0836,
+            0.0438
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "source": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Final_V\\CitySignal_Final_V\\CitySignal\\CitySignalAA\\ml\\ml_outputs\\generated\\2026-12-04_163434_agent_service_requests_NYPD_654d97\\attempt_02_generated-2026-11-03_194220_agent_servic.py"
+}

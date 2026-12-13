@@ -1,0 +1,40 @@
+{
+  "model_name": "prophet",
+  "version_id": "2026-11-02_223448_prophet_service_requests_8f252c",
+  "evaluation": {
+    "selection_metric": "mae",
+    "validation_windows": 2,
+    "validation_origins": [
+      "2026-02-01T00:00:00",
+      "2026-05-01T00:00:00"
+    ],
+    "models": {
+      "prophet": {
+        "status": "evaluated",
+        "validation": {
+          "mae": {
+            "mean": 8653.982394029837,
+            "std": 1848.8657271221505
+          },
+          "rmse": {
+            "mean": 9811.402831613806,
+            "std": 2225.498723885065
+          },
+          "smape": {
+            "mean": 9.193398850686973,
+            "std": 2.711577318742824
+          },
+          "relative_errors": [
+            -0.0666,
+            0.0193,
+            0.1124,
+            0.2073,
+            0.0398,
+            0.1394
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "attempt": 2,
+  "name": "attempt_13",
+  "status": "rejected",
+  "error": "ValueError: Generated code cannot import from module 'sklearn.metrics'.",
+  "source": "D:\\Downloads (Temporary files, setups, mods)\\Frdose\\CitySignal_Full_Handoff_17_Oct_2026 (2)\\CitySignal_Full_Handoff_17_Oct_2026\\CitySignal_Full_Handoff_15_Oct_2026\\CitySignalAA\\ml\\ml_outputs\\generated\\2026-10-23_174107_agent_service_requests_3fd2e8\\attempt_02_attempt_13.py"
+}

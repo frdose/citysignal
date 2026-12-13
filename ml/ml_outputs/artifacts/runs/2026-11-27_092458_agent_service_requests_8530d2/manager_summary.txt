@@ -1,0 +1,9 @@
+Forecast summary: Service Requests (all groups)
+Coverage: Jan 2024 to Oct 2026; 34 observations.
+Selected model: llm_generated.
+Selection basis: lowest average validation error (MAE) among the candidates tested on 2 validation window(s). This makes it the best of the tested candidates, not proof that it is the best possible model; see run_citysignal_model_study.py for tuning and sensitivity results.
+Recent trend: the latest three-period average was broadly stable versus the prior three periods (+1.7%).
+Recent holdout accuracy: average absolute error 5,875.38 service requests per period (6.3% sMAPE).
+Rolling-validation MAE across 2 windows: mean 5,589.44, variation (standard deviation) 3,743.45.
+Forecast by period: Nov 2026: 119,512.25 (plausible range 106,318.10 to 132,706.40); Dec 2026: 136,436.77 (plausible range 121,374.15 to 151,499.39); Jan 2027: 158,012.71 (plausible range 140,568.10 to 175,457.31).
+Ranges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.

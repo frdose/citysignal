@@ -1,0 +1,112 @@
+
+=== Started from dashboard 2026-10-31 16:24:00 Arabian Standard Time ===
+C:\Users\Samar\AppData\Local\CitySignal\forecasting\.venv-py313\Scripts\python.exe -u D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\run_citysignal_forecasting_pipepline.py --serve --target-column service_requests --filter agency=DOT --aggregation sum
+[forecasting] Checking the forecasting Python environment.
+[forecasting] Forecasting dependencies are already installed.
+[forecasting] Starting scheduled monitoring.
+=== Stopped from dashboard 2026-10-31 16:24:42 Arabian Standard Time ===
+
+=== Started from dashboard 2026-10-31 16:25:52 Arabian Standard Time ===
+C:\Users\Samar\AppData\Local\CitySignal\forecasting\.venv-py313\Scripts\python.exe -u D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\run_citysignal_forecasting_pipepline.py --serve --target-column service_requests --filter agency=DOT --aggregation sum
+[forecasting] Checking the forecasting Python environment.
+[forecasting] Forecasting dependencies are already installed.
+[forecasting] Starting scheduled monitoring.
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-10-31 16:38:07 +04)" was missed by 0:00:04.118227
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-11-02 07:09:37 +04)" was missed by 0:00:27.786010
+[forecasting] Run 2026-11-02_070939_agent_service_requests_DOT_02b1d4: loading prepared time-series data.
+[forecasting] Loaded 34 observations; preparing agent tools.
+[forecasting] Ollama agent qwen3:8b started at http://localhost:11434 (maximum 60 minutes).
+[forecasting] Ollama is starting response 1 (up to 600s; streamed updates enabled).
+[forecasting] Ollama is still working on response 1 (15s elapsed). The request is active; no new visible update has arrived yet.
+[forecasting] Ollama is still working on response 1 (30s elapsed). The request is active; no new visible update has arrived yet.
+[forecasting] Ollama is still working on response 1 (45s elapsed). The request is active; no new visible update has arrived yet.
+[forecasting] Ollama is still working on response 1 (60s elapsed). The request is active; no new visible update has arrived yet.
+[forecasting] Ollama is still working on response 1 (75s elapsed). The request is active; no new visible update has arrived yet.
+[forecasting] Ollama is still working on response 1 (90s elapsed). The request is active; no new visible update has arrived yet.
+[forecasting] Ollama request 1 was rejected after 104.2s (OllamaRequestError: Ollama returned HTTP 500: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. error: the provided PTX was compiled with an unsuppor
+CUDA error).
+[forecasting] Ollama agent stopped after 104.2s.
+Forecast run 2026-11-02_070939_agent_service_requests_DOT_02b1d4 failed.
+Traceback (most recent call last):
+  File "D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\ml\forecast_tool_agent.py", line 598, in run_ollama_tool_loop
+    reply = _stream_ollama_chat(
+        payload,
+        timeout_seconds,
+        progress_callback,
+    )
+  File "D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\ml\forecast_tool_agent.py", line 376, in _stream_ollama_chat
+    raise OllamaRequestError(
+    ...<2 lines>...
+    )
+ml.forecast_tool_agent.OllamaRequestError: Ollama returned HTTP 500: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. error: the provided PTX was compiled with an unsuppor
+CUDA error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\ml\forecast_service.py", line 1051, in run_forecast_workflow
+    agent_session = run_ollama_tool_loop(
+        user_request=user_request,
+    ...<2 lines>...
+        progress_callback=record_agent_progress,
+    )
+  File "D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\ml\forecast_tool_agent.py", line 649, in run_ollama_tool_loop
+    raise RuntimeError(f"Ollama API request failed: {error}") from error
+RuntimeError: Ollama API request failed: Ollama returned HTTP 500: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. error: the provided PTX was compiled with an unsuppor
+CUDA error
+Scheduled CitySignal forecasting run failed.
+Traceback (most recent call last):
+  File "D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\ml\forecast_tool_agent.py", line 598, in run_ollama_tool_loop
+    reply = _stream_ollama_chat(
+        payload,
+        timeout_seconds,
+        progress_callback,
+    )
+  File "D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\ml\forecast_tool_agent.py", line 376, in _stream_ollama_chat
+    raise OllamaRequestError(
+    ...<2 lines>...
+    )
+ml.forecast_tool_agent.OllamaRequestError: Ollama returned HTTP 500: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. error: the provided PTX was compiled with an unsuppor
+CUDA error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\ml\forecast_service.py", line 1718, in scheduled_forecast_job
+    run_forecast_workflow(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        Path(config_path),
+        ^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        weight_column=weight_column,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\ml\forecast_service.py", line 1051, in run_forecast_workflow
+    agent_session = run_ollama_tool_loop(
+        user_request=user_request,
+    ...<2 lines>...
+        progress_callback=record_agent_progress,
+    )
+  File "D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Integrated_ML\CitySignal_Full_Handoff_23_Oct_2026\CitySignalAA\ml\forecast_tool_agent.py", line 649, in run_ollama_tool_loop
+    raise RuntimeError(f"Ollama API request failed: {error}") from error
+RuntimeError: Ollama API request failed: Ollama returned HTTP 500: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. error: the provided PTX was compiled with an unsuppor
+CUDA error
+
+=== Started from dashboard 2026-12-12 19:16:50 Arabian Standard Time ===
+C:\Users\frdos\AppData\Local\CitySignal\forecasting\.venv-py313\Scripts\python.exe -u C:\Users\frdos\Desktop\college\capstone\CitySignal_Final_V\CitySignal_Final_V\CitySignal_Final_V\CitySignal\CitySignalAA\run_citysignal_forecasting_pipepline.py --serve --target-column service_requests --aggregation sum
+[forecasting] Checking the forecasting Python environment.
+[forecasting] Forecasting dependencies are already installed.
+[forecasting] Starting scheduled monitoring.
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 19:42:33 +04)" was missed by 0:00:13.662665
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 19:43:03 +04)" was missed by 0:00:05.028723
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 19:44:03 +04)" was missed by 0:00:45.128113
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 19:44:33 +04)" was missed by 0:00:15.360667
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 19:46:03 +04)" was missed by 0:00:09.840562
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 21:11:03 +04)" was missed by 0:00:27.563575
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 21:11:33 +04)" was missed by 0:00:11.690461
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 21:12:03 +04)" was missed by 0:00:01.059756
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 21:12:33 +04)" was missed by 0:00:34.376526
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 21:13:03 +04)" was missed by 0:00:26.154040
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 21:14:03 +04)" was missed by 0:00:20.434928
+Run time of job "monitoring_heartbeat (trigger: interval[0:00:30], next run at: 2026-12-12 21:14:33 +04)" was missed by 0:00:13.217292

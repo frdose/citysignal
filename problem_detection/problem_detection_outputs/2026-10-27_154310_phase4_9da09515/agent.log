@@ -1,0 +1,12 @@
+2026-10-27 19:43:10,850 INFO Reading saved ML outputs and evidence; upstream pipelines will not run
+2026-10-27 19:43:10,998 INFO Qwen case 1/11: complaint_type=DAMAGED TREE | borough_analysis=BRONX
+2026-10-27 19:45:18,093 INFO Qwen case 2/11: complaint_type=MISSED COLLECTION | borough_analysis=BROOKLYN
+2026-10-27 19:47:02,933 INFO Qwen case 3/11: complaint_type=HEAT/HOT WATER | borough_analysis=STATEN ISLAND
+2026-10-27 19:48:37,393 INFO Qwen case 4/11: complaint_type=ILLEGAL PARKING | borough_analysis=BRONX
+2026-10-27 19:50:25,815 INFO Qwen case 5/11: complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN
+2026-10-27 19:52:09,362 INFO Qwen case 6/11: complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS
+2026-10-27 19:53:42,345 INFO Qwen case 7/11: complaint_type=ILLEGAL PARKING
+2026-10-27 19:55:27,424 INFO Qwen case 8/11: borough_analysis=MANHATTAN
+2026-10-27 19:56:53,083 INFO Qwen case 9/11: complaint_type=DAMAGED TREE | borough_analysis=QUEENS
+2026-10-27 19:58:55,637 INFO Qwen case 10/11: complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND
+2026-10-27 20:00:57,215 INFO Qwen case 11/11: agency=DOT

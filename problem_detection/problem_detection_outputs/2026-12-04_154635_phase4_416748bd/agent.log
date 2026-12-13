@@ -1,0 +1,16 @@
+2026-12-04 19:46:35,915 INFO Reading saved ML outputs and evidence; upstream pipelines will not run
+2026-12-04 19:46:37,005 INFO Qwen case 1/15: complaint_type=ILLEGAL PARKING
+2026-12-04 19:51:52,327 INFO Qwen case 2/15: complaint_type=MISSED COLLECTION
+2026-12-04 19:54:51,993 INFO Qwen case 3/15: complaint_type=ILLEGAL PARKING | borough_analysis=BROOKLYN
+2026-12-04 19:58:09,151 INFO Qwen case 4/15: complaint_type=ILLEGAL PARKING | borough_analysis=STATEN ISLAND
+2026-12-04 20:00:03,172 INFO Qwen case 5/15: complaint_type=MISSED COLLECTION | borough_analysis=QUEENS
+2026-12-04 20:03:05,438 INFO Qwen case 6/15: complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND
+2026-12-04 20:05:33,536 INFO Qwen case 7/15: complaint_type=HEAT/HOT WATER | borough_analysis=MANHATTAN
+2026-12-04 20:08:08,209 INFO Qwen case 8/15: complaint_type=HEAT/HOT WATER | borough_analysis=QUEENS
+2026-12-04 20:10:21,832 INFO Qwen case 9/15: complaint_type=ILLEGAL PARKING | borough_analysis=BRONX
+2026-12-04 20:13:28,019 INFO Qwen case 10/15: complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN
+2026-12-04 20:17:07,148 INFO Qwen case 11/15: complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS
+2026-12-04 20:19:29,386 INFO Qwen case 12/15: complaint_type=MISSED COLLECTION | borough_analysis=BRONX
+2026-12-04 20:21:48,151 INFO Qwen case 13/15: borough_analysis=MANHATTAN
+2026-12-04 20:23:41,775 INFO Qwen case 14/15: agency=DPR
+2026-12-04 20:25:47,906 INFO Qwen case 15/15: agency=DOT

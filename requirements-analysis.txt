@@ -1,0 +1,2 @@
+# Dependencies for analysis and reporting.
+pandas>=2.0,<3.0

@@ -1,0 +1,8 @@
+Forecast summary: Service Requests (agency: DOT)
+Coverage: Jan 2024 to Sep 2026; 33 observations.
+Selected model: llm_generated.
+Recent trend: the latest three-period average decreased 27.6% versus the prior three periods.
+Recent holdout accuracy: average absolute error 1,658.12 service requests per period (16.9% sMAPE).
+Rolling-validation MAE across 2 windows: mean 6,196.23, variation (standard deviation) 2,376.76.
+Forecast by period: Oct 2026: 10,716.27 (plausible range 2,887.23 to 18,545.32); Nov 2026: 10,905.29 (plausible range 2,938.16 to 18,872.42); Dec 2026: 11,094.30 (plausible range 2,989.08 to 19,199.52).
+Ranges are approximate 95% bands built from this model's own errors on the rolling-validation windows; with few windows they are a rough guide, not a guarantee.

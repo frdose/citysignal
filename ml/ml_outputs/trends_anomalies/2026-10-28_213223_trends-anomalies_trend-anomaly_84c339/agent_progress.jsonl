@@ -1,0 +1,7 @@
+{"timestamp": "2026-10-28T17:32:27.811669+00:00", "message": "Ollama agent qwen3:8b started at http://localhost:11434 (maximum 60 minutes)."}
+{"timestamp": "2026-10-28T17:32:27.812428+00:00", "message": "Ollama is starting response 1 (up to 600s; streamed updates enabled)."}
+{"timestamp": "2026-10-28T17:32:42.814341+00:00", "message": "Ollama is still working on response 1 (15s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-10-28T17:32:57.814552+00:00", "message": "Ollama is still working on response 1 (30s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-10-28T17:33:12.815440+00:00", "message": "Ollama is still working on response 1 (45s elapsed). The request is active; no new visible update has arrived yet."}
+{"timestamp": "2026-10-28T17:33:13.768244+00:00", "message": "Ollama request 1 was rejected after 46.0s (OllamaRequestError: Ollama returned HTTP 500: llama-server process has terminated: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application.: error: the provided PTX was compiled with an unsupported toolchain.)."}
+{"timestamp": "2026-10-28T17:33:13.769290+00:00", "message": "Ollama agent stopped after 46.0s."}

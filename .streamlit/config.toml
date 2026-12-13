@@ -1,0 +1,4 @@
+# CitySignal: the app remembers filter and slider values while another tab is open (it restores them through
+# Session State). Streamlit would otherwise show a one-off notice for widgets that also have a default value.
+[global]
+disableWidgetStateDuplicationWarning = true

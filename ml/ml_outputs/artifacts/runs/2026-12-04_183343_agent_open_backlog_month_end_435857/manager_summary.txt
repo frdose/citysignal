@@ -1,0 +1,9 @@
+Forecast summary: Open Backlog Month End (all groups)
+Coverage: Jan 2024 to Oct 2026; 34 observations.
+Selected model: arima.
+Selection basis: lowest average validation error (MAE) among the candidates tested on 2 validation window(s). This makes it the best of the tested candidates, not proof that it is the best possible model; see run_citysignal_model_study.py for tuning and sensitivity results.
+Recent trend: the latest three-period average increased 10.7% versus the prior three periods.
+Recent holdout accuracy: average absolute error 1,553.64 open backlog month end per period (3.1% sMAPE).
+Rolling-validation MAE across 2 windows: mean 1,700.06, variation (standard deviation) 1,467.02.
+Forecast by period: Nov 2026: 50,049.49 (plausible range 44,362.34 to 55,736.65); Dec 2026: 51,387.39 (plausible range 43,245.53 to 59,529.24); Jan 2027: 52,722.68 (plausible range 42,631.37 to 62,814.00).
+Ranges are the model's own 95% prediction intervals.

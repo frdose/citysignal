@@ -1,0 +1,2556 @@
+{
+ "meta": {
+  "edition_date": "2026-11-22",
+  "generated_at_utc": "2026-11-22T18:46:51+00:00",
+  "city": "New York City",
+  "data_through": "2026-09",
+  "data_through_label": "September 2026",
+  "partial_months": [
+   "2026-10"
+  ],
+  "sources": {
+   "monthly_flow": "CitySignal_Data/processed/service_requests/service_requests_backlog_monthly.csv",
+   "monthly_service": "CitySignal_Data/processed/service_requests/service_requests_monthly_aggregate.csv",
+   "monthly_satisfaction": "CitySignal_Data/processed/resolution_satisfaction/resolution_satisfaction_monthly_aggregate.csv"
+  },
+  "source_label": "NYC 311 service requests and resolution satisfaction survey (CitySignal Stage 1 processed data)",
+  "freshness": "Monthly figures run to September 2026 (latest complete month). October 2026 is partial and left out. The request-level snapshot covers 2026-09-30 to 2026-11-01. These are the latest figures in the CitySignal data folder, not live data.",
+  "scope_note": "CitySignal tracks five core 311 services: Illegal Parking, Street Condition, Damaged Tree, Heat/Hot Water and Missed Collection. Other 311 categories (for example noise) are not in this dataset, so rankings are among these five."
+ },
+ "headlines": {
+  "period": "2026-09",
+  "period_label": "September 2026",
+  "previous_month": "2026-08",
+  "year_earlier": "2025-09",
+  "period_note": "Requests opened in September 2026 (latest complete month), compared with August 2026 and September 2025.",
+  "total": 75558,
+  "total_previous_month": 72987,
+  "total_year_earlier": 69470,
+  "total_change_vs_year_earlier_pct": 8.8,
+  "categories": [
+   {
+    "service": "ILLEGAL PARKING",
+    "label": "Illegal Parking",
+    "agency": "NYPD",
+    "slot": 1,
+    "requests": 53276,
+    "share_pct": 70.5,
+    "previous_month": 51216,
+    "year_earlier": 54313,
+    "change_vs_previous_month_pct": 4.0,
+    "change_vs_year_earlier_pct": -1.9
+   },
+   {
+    "service": "STREET CONDITION",
+    "label": "Street Condition",
+    "agency": "Department of Transportation (DOT)",
+    "slot": 2,
+    "requests": 8001,
+    "share_pct": 10.6,
+    "previous_month": 9552,
+    "year_earlier": 5411,
+    "change_vs_previous_month_pct": -16.2,
+    "change_vs_year_earlier_pct": 47.9
+   },
+   {
+    "service": "DAMAGED TREE",
+    "label": "Damaged Tree",
+    "agency": "NYC Parks (DPR)",
+    "slot": 3,
+    "requests": 6089,
+    "share_pct": 8.1,
+    "previous_month": 4814,
+    "year_earlier": 2757,
+    "change_vs_previous_month_pct": 26.5,
+    "change_vs_year_earlier_pct": 120.9
+   },
+   {
+    "service": "HEAT/HOT WATER",
+    "label": "Heat/Hot Water",
+    "agency": "Housing Preservation and Development (HPD)",
+    "slot": 4,
+    "requests": 4862,
+    "share_pct": 6.4,
+    "previous_month": 3682,
+    "year_earlier": 3595,
+    "change_vs_previous_month_pct": 32.0,
+    "change_vs_year_earlier_pct": 35.2
+   },
+   {
+    "service": "MISSED COLLECTION",
+    "label": "Missed Collection",
+    "agency": "Department of Sanitation (DSNY)",
+    "slot": 5,
+    "requests": 3330,
+    "share_pct": 4.4,
+    "previous_month": 3723,
+    "year_earlier": 3394,
+    "change_vs_previous_month_pct": -10.6,
+    "change_vs_year_earlier_pct": -1.9
+   }
+  ],
+  "boroughs": [
+   {
+    "area": "BROOKLYN",
+    "label": "Brooklyn",
+    "requests": 28310,
+    "share_pct": 37.5,
+    "change_vs_year_earlier_pct": 10.5,
+    "change_vs_previous_month_pct": 6.4,
+    "top_service": "Illegal Parking"
+   },
+   {
+    "area": "QUEENS",
+    "label": "Queens",
+    "requests": 22889,
+    "share_pct": 30.3,
+    "change_vs_year_earlier_pct": 4.8,
+    "change_vs_previous_month_pct": -2.2,
+    "top_service": "Illegal Parking"
+   },
+   {
+    "area": "BRONX",
+    "label": "Bronx",
+    "requests": 11123,
+    "share_pct": 14.7,
+    "change_vs_year_earlier_pct": 8.0,
+    "change_vs_previous_month_pct": 5.1,
+    "top_service": "Illegal Parking"
+   },
+   {
+    "area": "MANHATTAN",
+    "label": "Manhattan",
+    "requests": 9973,
+    "share_pct": 13.2,
+    "change_vs_year_earlier_pct": 11.6,
+    "change_vs_previous_month_pct": 7.8,
+    "top_service": "Illegal Parking"
+   },
+   {
+    "area": "STATEN ISLAND",
+    "label": "Staten Island",
+    "requests": 3201,
+    "share_pct": 4.2,
+    "change_vs_year_earlier_pct": 16.3,
+    "change_vs_previous_month_pct": 3.2,
+    "top_service": "Illegal Parking"
+   }
+  ],
+  "rising": [
+   {
+    "service": "DAMAGED TREE",
+    "label": "Damaged Tree",
+    "area": "BROOKLYN",
+    "area_label": "Brooklyn",
+    "requests": 2324,
+    "year_earlier": 935,
+    "change": 1389,
+    "change_pct": 148.6
+   },
+   {
+    "service": "DAMAGED TREE",
+    "label": "Damaged Tree",
+    "area": "QUEENS",
+    "area_label": "Queens",
+    "requests": 2425,
+    "year_earlier": 1068,
+    "change": 1357,
+    "change_pct": 127.1
+   },
+   {
+    "service": "HEAT/HOT WATER",
+    "label": "Heat/Hot Water",
+    "area": "BROOKLYN",
+    "area_label": "Brooklyn",
+    "requests": 1536,
+    "year_earlier": 771,
+    "change": 765,
+    "change_pct": 99.2
+   }
+  ],
+  "falling": [
+   {
+    "service": "MISSED COLLECTION",
+    "label": "Missed Collection",
+    "area": "MANHATTAN",
+    "area_label": "Manhattan",
+    "requests": 275,
+    "year_earlier": 448,
+    "change": -173,
+    "change_pct": -38.6
+   },
+   {
+    "service": "MISSED COLLECTION",
+    "label": "Missed Collection",
+    "area": "BRONX",
+    "area_label": "Bronx",
+    "requests": 340,
+    "year_earlier": 377,
+    "change": -37,
+    "change_pct": -9.8
+   },
+   {
+    "service": "ILLEGAL PARKING",
+    "label": "Illegal Parking",
+    "area": "QUEENS",
+    "area_label": "Queens",
+    "requests": 15995,
+    "year_earlier": 17259,
+    "change": -1264,
+    "change_pct": -7.3
+   }
+  ],
+  "mover_rule": "Service and borough pairs with at least 200 requests in September 2025, ranked by % change from September 2025 to September 2026.",
+  "scope_note": "CitySignal tracks five core 311 services: Illegal Parking, Street Condition, Damaged Tree, Heat/Hot Water and Missed Collection. Other 311 categories (for example noise) are not in this dataset, so rankings are among these five.",
+  "per_resident_note": "Counts are requests, not requests per resident: CitySignal has no population data."
+ },
+ "unusual": {
+  "available": false,
+  "items": [],
+  "note": "No Stage 3 trend/anomaly scan found."
+ },
+ "recent_activity": {
+  "available": true,
+  "start": "2026-09-30",
+  "end": "2026-11-01",
+  "requests": 32440,
+  "files": [
+   "service_requests_2026-09-30_to_2026-10-10_20261009T224212Z_processed.csv",
+   "service_requests_2026-09-30_to_2026-10-10_20261009T230331Z_processed.csv",
+   "service_requests_2026-10-07_to_2026-10-10_20261009T232955Z_processed.csv",
+   "service_requests_2026-10-13_to_2026-10-17_20261016T115818Z_processed.csv",
+   "service_requests_2026-10-15_to_2026-10-18_20261017T072224Z_processed.csv",
+   "service_requests_2026-10-15_to_2026-10-18_20261017T072608Z_processed.csv",
+   "service_requests_2026-10-31_to_2026-11-03_20261102T180437Z_processed.csv"
+  ],
+  "gap_days": [
+   "2026-10-09",
+   "2026-10-10",
+   "2026-10-11",
+   "2026-10-12",
+   "2026-10-17",
+   "2026-10-18",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-24",
+   "2026-10-25",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30"
+  ],
+  "partial_days": [
+   "2026-10-08",
+   "2026-10-14",
+   "2026-10-16",
+   "2026-11-01"
+  ],
+  "daily": [
+   {
+    "day": "2026-09-30",
+    "requests": 2945,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-01",
+    "requests": 2920,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-02",
+    "requests": 2677,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-03",
+    "requests": 2406,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-04",
+    "requests": 2420,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-05",
+    "requests": 2975,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-06",
+    "requests": 3435,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-07",
+    "requests": 3561,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-08",
+    "requests": 106,
+    "coverage": "partial"
+   },
+   {
+    "day": "2026-10-09",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-10",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-11",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-12",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-13",
+    "requests": 2786,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-14",
+    "requests": 83,
+    "coverage": "partial"
+   },
+   {
+    "day": "2026-10-15",
+    "requests": 2762,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-10-16",
+    "requests": 112,
+    "coverage": "partial"
+   },
+   {
+    "day": "2026-10-17",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-18",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-19",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-20",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-21",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-22",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-23",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-24",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-25",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-26",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-27",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-28",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-29",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-30",
+    "requests": null,
+    "coverage": "missing"
+   },
+   {
+    "day": "2026-10-31",
+    "requests": 3087,
+    "coverage": "full"
+   },
+   {
+    "day": "2026-11-01",
+    "requests": 165,
+    "coverage": "partial"
+   }
+  ],
+  "by_service": [
+   {
+    "service": "ILLEGAL PARKING",
+    "label": "Illegal Parking",
+    "slot": 1,
+    "requests": 22120
+   },
+   {
+    "service": "HEAT/HOT WATER",
+    "label": "Heat/Hot Water",
+    "slot": 4,
+    "requests": 5073
+   },
+   {
+    "service": "STREET CONDITION",
+    "label": "Street Condition",
+    "slot": 2,
+    "requests": 2835
+   },
+   {
+    "service": "DAMAGED TREE",
+    "label": "Damaged Tree",
+    "slot": 3,
+    "requests": 1230
+   },
+   {
+    "service": "MISSED COLLECTION",
+    "label": "Missed Collection",
+    "slot": 5,
+    "requests": 1182
+   }
+  ],
+  "by_area": [
+   {
+    "area": "BROOKLYN",
+    "label": "Brooklyn",
+    "requests": 11903
+   },
+   {
+    "area": "QUEENS",
+    "label": "Queens",
+    "requests": 9222
+   },
+   {
+    "area": "BRONX",
+    "label": "Bronx",
+    "requests": 5146
+   },
+   {
+    "area": "MANHATTAN",
+    "label": "Manhattan",
+    "requests": 4935
+   },
+   {
+    "area": "STATEN ISLAND",
+    "label": "Staten Island",
+    "requests": 1219
+   }
+  ],
+  "top_descriptors": [
+   {
+    "service": "Illegal Parking",
+    "descriptor": "Blocked Hydrant",
+    "requests": 6249
+   },
+   {
+    "service": "Illegal Parking",
+    "descriptor": "Posted Parking Sign Violation",
+    "requests": 5498
+   },
+   {
+    "service": "Heat/Hot Water",
+    "descriptor": "ENTIRE BUILDING",
+    "requests": 3453
+   },
+   {
+    "service": "Illegal Parking",
+    "descriptor": "Blocked Sidewalk",
+    "requests": 3278
+   },
+   {
+    "service": "Heat/Hot Water",
+    "descriptor": "APARTMENT ONLY",
+    "requests": 1620
+   },
+   {
+    "service": "Illegal Parking",
+    "descriptor": "Commercial Overnight Parking",
+    "requests": 1533
+   }
+  ],
+  "busiest_hour": 8,
+  "busiest_full_day": {
+   "day": "2026-10-07",
+   "requests": 3561,
+   "coverage": "full"
+  },
+  "quietest_full_day": {
+   "day": "2026-10-03",
+   "requests": 2406,
+   "coverage": "full"
+  },
+  "note": "Request-level snapshot 2026-09-30 to 2026-11-01 (7 extract files, deduplicated). It is a separate short window and is never added to monthly totals. No records for 2026-10-09, 2026-10-10, 2026-10-11, 2026-10-12, 2026-10-17, 2026-10-18, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-24, 2026-10-25, 2026-10-26, 2026-10-27, 2026-10-28, 2026-10-29, 2026-10-30; partial days: 2026-10-08, 2026-10-14, 2026-10-16, 2026-11-01."
+ },
+ "mood": {
+  "period": "2026-09",
+  "period_label": "September 2026",
+  "months": [
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09"
+  ],
+  "total_series": {
+   "2024-10": 71805,
+   "2024-11": 86779,
+   "2024-12": 112870,
+   "2025-01": 119850,
+   "2025-02": 91899,
+   "2025-03": 92323,
+   "2025-04": 77846,
+   "2025-05": 73865,
+   "2025-06": 67207,
+   "2025-07": 64641,
+   "2025-08": 63506,
+   "2025-09": 69470,
+   "2025-10": 94622,
+   "2025-11": 103366,
+   "2025-12": 118004,
+   "2026-01": 136665,
+   "2026-02": 118240,
+   "2026-03": 117678,
+   "2026-04": 91342,
+   "2026-05": 85384,
+   "2026-06": 82943,
+   "2026-07": 75385,
+   "2026-08": 72987,
+   "2026-09": 75558
+  },
+  "service_series": {
+   "DAMAGED TREE": {
+    "2024-10": 1869,
+    "2024-11": 1583,
+    "2024-12": 1060,
+    "2025-01": 1014,
+    "2025-02": 1285,
+    "2025-03": 1575,
+    "2025-04": 1761,
+    "2025-05": 2893,
+    "2025-06": 3671,
+    "2025-07": 4295,
+    "2025-08": 3300,
+    "2025-09": 2757,
+    "2025-10": 3778,
+    "2025-11": 1968,
+    "2025-12": 1792,
+    "2026-01": 684,
+    "2026-02": 2969,
+    "2026-03": 2255,
+    "2026-04": 1529,
+    "2026-05": 4433,
+    "2026-06": 7592,
+    "2026-07": 7990,
+    "2026-08": 4814,
+    "2026-09": 6089
+   },
+   "HEAT/HOT WATER": {
+    "2024-10": 19650,
+    "2024-11": 39368,
+    "2024-12": 62918,
+    "2025-01": 67229,
+    "2025-02": 40699,
+    "2025-03": 26276,
+    "2025-04": 16824,
+    "2025-05": 7463,
+    "2025-06": 4217,
+    "2025-07": 3008,
+    "2025-08": 2929,
+    "2025-09": 3595,
+    "2025-10": 31858,
+    "2025-11": 47946,
+    "2025-12": 63902,
+    "2026-01": 79928,
+    "2026-02": 59031,
+    "2026-03": 29783,
+    "2026-04": 19553,
+    "2026-05": 9823,
+    "2026-06": 4388,
+    "2026-07": 4331,
+    "2026-08": 3682,
+    "2026-09": 4862
+   },
+   "ILLEGAL PARKING": {
+    "2024-10": 42959,
+    "2024-11": 39784,
+    "2024-12": 39971,
+    "2025-01": 43139,
+    "2025-02": 42267,
+    "2025-03": 53740,
+    "2025-04": 47358,
+    "2025-05": 51557,
+    "2025-06": 48032,
+    "2025-07": 47001,
+    "2025-08": 47243,
+    "2025-09": 54313,
+    "2025-10": 51073,
+    "2025-11": 47373,
+    "2025-12": 44161,
+    "2026-01": 48717,
+    "2026-02": 47781,
+    "2026-03": 54104,
+    "2026-04": 51438,
+    "2026-05": 56372,
+    "2026-06": 56689,
+    "2026-07": 49082,
+    "2026-08": 51216,
+    "2026-09": 53276
+   },
+   "MISSED COLLECTION": {
+    "2024-10": 3067,
+    "2024-11": 2414,
+    "2024-12": 3696,
+    "2025-01": 2994,
+    "2025-02": 2025,
+    "2025-03": 3697,
+    "2025-04": 5244,
+    "2025-05": 4503,
+    "2025-06": 4044,
+    "2025-07": 4199,
+    "2025-08": 4444,
+    "2025-09": 3394,
+    "2025-10": 3084,
+    "2025-11": 2030,
+    "2025-12": 3319,
+    "2026-01": 2195,
+    "2026-02": 1546,
+    "2026-03": 2907,
+    "2026-04": 3218,
+    "2026-05": 2979,
+    "2026-06": 3422,
+    "2026-07": 3837,
+    "2026-08": 3723,
+    "2026-09": 3330
+   },
+   "STREET CONDITION": {
+    "2024-10": 4260,
+    "2024-11": 3630,
+    "2024-12": 5225,
+    "2025-01": 5474,
+    "2025-02": 5623,
+    "2025-03": 7035,
+    "2025-04": 6659,
+    "2025-05": 7449,
+    "2025-06": 7243,
+    "2025-07": 6138,
+    "2025-08": 5590,
+    "2025-09": 5411,
+    "2025-10": 4829,
+    "2025-11": 4049,
+    "2025-12": 4830,
+    "2026-01": 5141,
+    "2026-02": 6913,
+    "2026-03": 28629,
+    "2026-04": 15604,
+    "2026-05": 11777,
+    "2026-06": 10852,
+    "2026-07": 10145,
+    "2026-08": 9552,
+    "2026-09": 8001
+   }
+  },
+  "matrix": [
+   {
+    "area": "BRONX",
+    "label": "Bronx",
+    "values": {
+     "DAMAGED TREE": 376,
+     "HEAT/HOT WATER": 1346,
+     "ILLEGAL PARKING": 8173,
+     "MISSED COLLECTION": 340,
+     "STREET CONDITION": 888
+    }
+   },
+   {
+    "area": "BROOKLYN",
+    "label": "Brooklyn",
+    "values": {
+     "DAMAGED TREE": 2324,
+     "HEAT/HOT WATER": 1536,
+     "ILLEGAL PARKING": 20788,
+     "MISSED COLLECTION": 1235,
+     "STREET CONDITION": 2427
+    }
+   },
+   {
+    "area": "MANHATTAN",
+    "label": "Manhattan",
+    "values": {
+     "DAMAGED TREE": 259,
+     "HEAT/HOT WATER": 1353,
+     "ILLEGAL PARKING": 6843,
+     "MISSED COLLECTION": 275,
+     "STREET CONDITION": 1243
+    }
+   },
+   {
+    "area": "QUEENS",
+    "label": "Queens",
+    "values": {
+     "DAMAGED TREE": 2425,
+     "HEAT/HOT WATER": 560,
+     "ILLEGAL PARKING": 15995,
+     "MISSED COLLECTION": 973,
+     "STREET CONDITION": 2936
+    }
+   },
+   {
+    "area": "STATEN ISLAND",
+    "label": "Staten Island",
+    "values": {
+     "DAMAGED TREE": 657,
+     "HEAT/HOT WATER": 67,
+     "ILLEGAL PARKING": 1473,
+     "MISSED COLLECTION": 507,
+     "STREET CONDITION": 497
+    }
+   }
+  ],
+  "mood": "A little busier than last year",
+  "mood_key": "up",
+  "change_vs_year_earlier_pct": 8.8,
+  "same_month_history": {
+   "2024-09": 59107,
+   "2025-09": 69470,
+   "2026-09": 75558
+  },
+  "busiest_month": "2026-01",
+  "quietest_month": "2025-08",
+  "resolution": [
+   {
+    "service": "DAMAGED TREE",
+    "label": "Damaged Tree",
+    "avg_hours": 240.3,
+    "year_earlier_hours": 987.1
+   },
+   {
+    "service": "HEAT/HOT WATER",
+    "label": "Heat/Hot Water",
+    "avg_hours": 49.6,
+    "year_earlier_hours": 46.7
+   },
+   {
+    "service": "ILLEGAL PARKING",
+    "label": "Illegal Parking",
+    "avg_hours": 2.9,
+    "year_earlier_hours": 3.5
+   },
+   {
+    "service": "MISSED COLLECTION",
+    "label": "Missed Collection",
+    "avg_hours": 70.1,
+    "year_earlier_hours": 154.7
+   },
+   {
+    "service": "STREET CONDITION",
+    "label": "Street Condition",
+    "avg_hours": 90.9,
+    "year_earlier_hours": 83.9
+   }
+  ],
+  "resolution_period": "2026-07",
+  "resolution_note": "Average hours from opening to closing for requests opened in July 2026. The latest 2 months are not shown because many of their requests are still open.",
+  "mood_rule": "The mood compares all requests in the latest complete month with the same month a year earlier: 15% or more up = busy, 4-15% up = a little busier, within 4% = steady, more than 4% down = calmer."
+ },
+ "satisfaction": {
+  "label": "NYC 311 resolution satisfaction survey: people who filed a request rate how it was handled. It is not a general survey of how satisfied residents are with the city.",
+  "latest_month": "2026-08",
+  "latest_month_label": "August 2026",
+  "excluded_months": [
+   "2026-09"
+  ],
+  "excluded_note": "September 2026 left out: fewer than half the usual responses so far (survey replies arrive after requests close).",
+  "window": [
+   "2026-06",
+   "2026-07",
+   "2026-08"
+  ],
+  "window_label": "June 2026 - August 2026",
+  "comparison_window": [
+   "2025-06",
+   "2025-07",
+   "2025-08"
+  ],
+  "comparison_label": "June 2025 - August 2025",
+  "current": {
+   "responses": 14455,
+   "satisfied": 3136,
+   "rate": 21.7
+  },
+  "year_earlier": {
+   "responses": 16303,
+   "satisfied": 3696,
+   "rate": 22.7
+  },
+  "change_points": -1.0,
+  "by_service": [
+   {
+    "service": "MISSED COLLECTION",
+    "label": "Missed Collection",
+    "slot": 5,
+    "responses": 1238,
+    "satisfied": 955,
+    "rate": 77.1,
+    "year_earlier_rate": 72.0
+   },
+   {
+    "service": "DAMAGED TREE",
+    "label": "Damaged Tree",
+    "slot": 3,
+    "responses": 820,
+    "satisfied": 394,
+    "rate": 48.0,
+    "year_earlier_rate": 35.2
+   },
+   {
+    "service": "HEAT/HOT WATER",
+    "label": "Heat/Hot Water",
+    "slot": 4,
+    "responses": 308,
+    "satisfied": 119,
+    "rate": 38.6,
+    "year_earlier_rate": null
+   },
+   {
+    "service": "STREET CONDITION",
+    "label": "Street Condition",
+    "slot": 2,
+    "responses": 711,
+    "satisfied": 270,
+    "rate": 38.0,
+    "year_earlier_rate": 37.0
+   },
+   {
+    "service": "ILLEGAL PARKING",
+    "label": "Illegal Parking",
+    "slot": 1,
+    "responses": 11378,
+    "satisfied": 1398,
+    "rate": 12.3,
+    "year_earlier_rate": 15.7
+   }
+  ],
+  "by_area": [
+   {
+    "area": "STATEN ISLAND",
+    "label": "Staten Island",
+    "responses": 561,
+    "satisfied": 295,
+    "rate": 52.6,
+    "year_earlier_rate": 48.1
+   },
+   {
+    "area": "BRONX",
+    "label": "Bronx",
+    "responses": 1005,
+    "satisfied": 396,
+    "rate": 39.4,
+    "year_earlier_rate": 46.5
+   },
+   {
+    "area": "MANHATTAN",
+    "label": "Manhattan",
+    "responses": 1266,
+    "satisfied": 359,
+    "rate": 28.4,
+    "year_earlier_rate": 47.6
+   },
+   {
+    "area": "QUEENS",
+    "label": "Queens",
+    "responses": 5403,
+    "satisfied": 1045,
+    "rate": 19.3,
+    "year_earlier_rate": 17.2
+   },
+   {
+    "area": "BROOKLYN",
+    "label": "Brooklyn",
+    "responses": 6219,
+    "satisfied": 1041,
+    "rate": 16.7,
+    "year_earlier_rate": 18.0
+   }
+  ],
+  "yearly": [
+   {
+    "year": "2024",
+    "months": 12,
+    "first": "2024-01",
+    "last": "2024-12",
+    "responses": 44279,
+    "satisfied": 12352,
+    "rate": 27.9
+   },
+   {
+    "year": "2025",
+    "months": 12,
+    "first": "2025-01",
+    "last": "2025-12",
+    "responses": 69049,
+    "satisfied": 16349,
+    "rate": 23.7
+   },
+   {
+    "year": "2026",
+    "months": 8,
+    "first": "2026-01",
+    "last": "2026-08",
+    "responses": 45431,
+    "satisfied": 10446,
+    "rate": 23.0
+   }
+  ],
+  "monthly": {
+   "2024-01": 29.2,
+   "2024-02": 32.9,
+   "2024-03": 32.6,
+   "2024-04": 34.5,
+   "2024-05": 28.4,
+   "2024-06": 21.0,
+   "2024-07": 24.9,
+   "2024-08": 31.0,
+   "2024-09": 26.7,
+   "2024-10": 34.5,
+   "2024-11": 26.3,
+   "2024-12": 23.0,
+   "2025-01": 21.4,
+   "2025-02": 21.2,
+   "2025-03": 18.6,
+   "2025-04": 21.5,
+   "2025-05": 21.4,
+   "2025-06": 25.2,
+   "2025-07": 20.4,
+   "2025-08": 22.7,
+   "2025-09": 24.2,
+   "2025-10": 28.5,
+   "2025-11": 31.5,
+   "2025-12": 31.7,
+   "2026-01": 25.7,
+   "2026-02": 23.1,
+   "2026-03": 28.0,
+   "2026-04": 21.3,
+   "2026-05": 20.2,
+   "2026-06": 23.8,
+   "2026-07": 25.5,
+   "2026-08": 18.2
+  },
+  "findings": [
+   "Across June 2026 to August 2026, 21.7% of 14,455 survey responses said they were satisfied with how their request was handled, down 1.0 points on the same three months a year earlier (22.7%).",
+   "Missed Collection gets the warmest reviews (77.1% satisfied), while Illegal Parking gets the coolest (12.3%).",
+   "By borough, Staten Island is happiest (52.6%) and Brooklyn least happy (16.7%)."
+  ],
+  "min_responses_rule": "Groups with fewer than 100 pooled responses are not shown.",
+  "call_centre": {
+   "available": true,
+   "label": "NYC 311 call-centre customer survey: callers rate their experience with the 311 agent (scores 1-5).",
+   "first_month": "2020-11",
+   "last_month": "2025-12",
+   "years": [
+    {
+     "year": "2020",
+     "responses": 1025,
+     "avg_overall": 4.13,
+     "avg_wait_rating": 3.98,
+     "avg_agent_service": 4.46,
+     "nps": 45.0
+    },
+    {
+     "year": "2021",
+     "responses": 4228,
+     "avg_overall": 4.09,
+     "avg_wait_rating": 4.06,
+     "avg_agent_service": 4.45,
+     "nps": 49.5
+    },
+    {
+     "year": "2022",
+     "responses": 5660,
+     "avg_overall": 4.16,
+     "avg_wait_rating": 4.13,
+     "avg_agent_service": 4.47,
+     "nps": 53.5
+    },
+    {
+     "year": "2023",
+     "responses": 5412,
+     "avg_overall": 4.13,
+     "avg_wait_rating": 4.17,
+     "avg_agent_service": 4.46,
+     "nps": 54.6
+    },
+    {
+     "year": "2024",
+     "responses": 6466,
+     "avg_overall": 4.19,
+     "avg_wait_rating": 4.19,
+     "avg_agent_service": 4.5,
+     "nps": 54.2
+    },
+    {
+     "year": "2025",
+     "responses": 6025,
+     "avg_overall": 4.16,
+     "avg_wait_rating": 4.16,
+     "avg_agent_service": 4.48,
+     "nps": 54.7
+    }
+   ],
+   "note": "Response counts vary a lot from month to month, so figures are pooled by calendar year (response-weighted). Net Promoter Score = % promoters minus % detractors."
+  }
+ },
+ "mysteries": [
+  {
+   "id": "most-DAMAGED TREE",
+   "kind": "borough",
+   "question": "Which borough filed the most Damaged Tree requests in September 2026?",
+   "options": [
+    "Bronx",
+    "Brooklyn",
+    "Manhattan",
+    "Queens",
+    "Staten Island"
+   ],
+   "answer": "Queens",
+   "bars": [
+    {
+     "label": "Bronx",
+     "value": 376
+    },
+    {
+     "label": "Brooklyn",
+     "value": 2324
+    },
+    {
+     "label": "Manhattan",
+     "value": 259
+    },
+    {
+     "label": "Queens",
+     "value": 2425
+    },
+    {
+     "label": "Staten Island",
+     "value": 657
+    }
+   ],
+   "explanation": "Queens filed 2,425 of the city's 6,041 Damaged Tree requests (40%). Remember these are counts, not per resident.",
+   "period": "2026-09"
+  },
+  {
+   "id": "most-HEAT/HOT WATER",
+   "kind": "borough",
+   "question": "Which borough filed the most Heat/Hot Water requests in September 2026?",
+   "options": [
+    "Bronx",
+    "Brooklyn",
+    "Manhattan",
+    "Queens",
+    "Staten Island"
+   ],
+   "answer": "Brooklyn",
+   "bars": [
+    {
+     "label": "Bronx",
+     "value": 1346
+    },
+    {
+     "label": "Brooklyn",
+     "value": 1536
+    },
+    {
+     "label": "Manhattan",
+     "value": 1353
+    },
+    {
+     "label": "Queens",
+     "value": 560
+    },
+    {
+     "label": "Staten Island",
+     "value": 67
+    }
+   ],
+   "explanation": "Brooklyn filed 1,536 of the city's 4,862 Heat/Hot Water requests (32%). Remember these are counts, not per resident.",
+   "period": "2026-09"
+  },
+  {
+   "id": "most-ILLEGAL PARKING",
+   "kind": "borough",
+   "question": "Which borough filed the most Illegal Parking requests in September 2026?",
+   "options": [
+    "Bronx",
+    "Brooklyn",
+    "Manhattan",
+    "Queens",
+    "Staten Island"
+   ],
+   "answer": "Brooklyn",
+   "bars": [
+    {
+     "label": "Bronx",
+     "value": 8173
+    },
+    {
+     "label": "Brooklyn",
+     "value": 20788
+    },
+    {
+     "label": "Manhattan",
+     "value": 6843
+    },
+    {
+     "label": "Queens",
+     "value": 15995
+    },
+    {
+     "label": "Staten Island",
+     "value": 1473
+    }
+   ],
+   "explanation": "Brooklyn filed 20,788 of the city's 53,272 Illegal Parking requests (39%). Remember these are counts, not per resident.",
+   "period": "2026-09"
+  },
+  {
+   "id": "most-MISSED COLLECTION",
+   "kind": "borough",
+   "question": "Which borough filed the most Missed Collection requests in September 2026?",
+   "options": [
+    "Bronx",
+    "Brooklyn",
+    "Manhattan",
+    "Queens",
+    "Staten Island"
+   ],
+   "answer": "Brooklyn",
+   "bars": [
+    {
+     "label": "Bronx",
+     "value": 340
+    },
+    {
+     "label": "Brooklyn",
+     "value": 1235
+    },
+    {
+     "label": "Manhattan",
+     "value": 275
+    },
+    {
+     "label": "Queens",
+     "value": 973
+    },
+    {
+     "label": "Staten Island",
+     "value": 507
+    }
+   ],
+   "explanation": "Brooklyn filed 1,235 of the city's 3,330 Missed Collection requests (37%). Remember these are counts, not per resident.",
+   "period": "2026-09"
+  },
+  {
+   "id": "most-STREET CONDITION",
+   "kind": "borough",
+   "question": "Which borough filed the most Street Condition requests in September 2026?",
+   "options": [
+    "Bronx",
+    "Brooklyn",
+    "Manhattan",
+    "Queens",
+    "Staten Island"
+   ],
+   "answer": "Queens",
+   "bars": [
+    {
+     "label": "Bronx",
+     "value": 888
+    },
+    {
+     "label": "Brooklyn",
+     "value": 2427
+    },
+    {
+     "label": "Manhattan",
+     "value": 1243
+    },
+    {
+     "label": "Queens",
+     "value": 2936
+    },
+    {
+     "label": "Staten Island",
+     "value": 497
+    }
+   ],
+   "explanation": "Queens filed 2,936 of the city's 7,991 Street Condition requests (37%). Remember these are counts, not per resident.",
+   "period": "2026-09"
+  },
+  {
+   "id": "second-BRONX",
+   "kind": "service",
+   "question": "In the Bronx, which service was the SECOND most requested in September 2026?",
+   "options": [
+    "Damaged Tree",
+    "Heat/Hot Water",
+    "Illegal Parking",
+    "Missed Collection",
+    "Street Condition"
+   ],
+   "answer": "Heat/Hot Water",
+   "bars": [
+    {
+     "label": "Illegal Parking",
+     "value": 8173
+    },
+    {
+     "label": "Heat/Hot Water",
+     "value": 1346
+    },
+    {
+     "label": "Street Condition",
+     "value": 888
+    },
+    {
+     "label": "Damaged Tree",
+     "value": 376
+    },
+    {
+     "label": "Missed Collection",
+     "value": 340
+    }
+   ],
+   "explanation": "Illegal Parking led with 8,173 requests; Heat/Hot Water came second with 1,346.",
+   "period": "2026-09"
+  },
+  {
+   "id": "second-BROOKLYN",
+   "kind": "service",
+   "question": "In Brooklyn, which service was the SECOND most requested in September 2026?",
+   "options": [
+    "Damaged Tree",
+    "Heat/Hot Water",
+    "Illegal Parking",
+    "Missed Collection",
+    "Street Condition"
+   ],
+   "answer": "Street Condition",
+   "bars": [
+    {
+     "label": "Illegal Parking",
+     "value": 20788
+    },
+    {
+     "label": "Street Condition",
+     "value": 2427
+    },
+    {
+     "label": "Damaged Tree",
+     "value": 2324
+    },
+    {
+     "label": "Heat/Hot Water",
+     "value": 1536
+    },
+    {
+     "label": "Missed Collection",
+     "value": 1235
+    }
+   ],
+   "explanation": "Illegal Parking led with 20,788 requests; Street Condition came second with 2,427.",
+   "period": "2026-09"
+  },
+  {
+   "id": "second-MANHATTAN",
+   "kind": "service",
+   "question": "In Manhattan, which service was the SECOND most requested in September 2026?",
+   "options": [
+    "Damaged Tree",
+    "Heat/Hot Water",
+    "Illegal Parking",
+    "Missed Collection",
+    "Street Condition"
+   ],
+   "answer": "Heat/Hot Water",
+   "bars": [
+    {
+     "label": "Illegal Parking",
+     "value": 6843
+    },
+    {
+     "label": "Heat/Hot Water",
+     "value": 1353
+    },
+    {
+     "label": "Street Condition",
+     "value": 1243
+    },
+    {
+     "label": "Missed Collection",
+     "value": 275
+    },
+    {
+     "label": "Damaged Tree",
+     "value": 259
+    }
+   ],
+   "explanation": "Illegal Parking led with 6,843 requests; Heat/Hot Water came second with 1,353.",
+   "period": "2026-09"
+  },
+  {
+   "id": "second-QUEENS",
+   "kind": "service",
+   "question": "In Queens, which service was the SECOND most requested in September 2026?",
+   "options": [
+    "Damaged Tree",
+    "Heat/Hot Water",
+    "Illegal Parking",
+    "Missed Collection",
+    "Street Condition"
+   ],
+   "answer": "Street Condition",
+   "bars": [
+    {
+     "label": "Illegal Parking",
+     "value": 15995
+    },
+    {
+     "label": "Street Condition",
+     "value": 2936
+    },
+    {
+     "label": "Damaged Tree",
+     "value": 2425
+    },
+    {
+     "label": "Missed Collection",
+     "value": 973
+    },
+    {
+     "label": "Heat/Hot Water",
+     "value": 560
+    }
+   ],
+   "explanation": "Illegal Parking led with 15,995 requests; Street Condition came second with 2,936.",
+   "period": "2026-09"
+  },
+  {
+   "id": "second-STATEN ISLAND",
+   "kind": "service",
+   "question": "In Staten Island, which service was the SECOND most requested in September 2026?",
+   "options": [
+    "Damaged Tree",
+    "Heat/Hot Water",
+    "Illegal Parking",
+    "Missed Collection",
+    "Street Condition"
+   ],
+   "answer": "Damaged Tree",
+   "bars": [
+    {
+     "label": "Illegal Parking",
+     "value": 1473
+    },
+    {
+     "label": "Damaged Tree",
+     "value": 657
+    },
+    {
+     "label": "Missed Collection",
+     "value": 507
+    },
+    {
+     "label": "Street Condition",
+     "value": 497
+    },
+    {
+     "label": "Heat/Hot Water",
+     "value": 67
+    }
+   ],
+   "explanation": "Illegal Parking led with 1,473 requests; Damaged Tree came second with 657.",
+   "period": "2026-09"
+  },
+  {
+   "id": "fastest-growing",
+   "kind": "service",
+   "question": "Which service grew the most between September 2025 and September 2026?",
+   "options": [
+    "Damaged Tree",
+    "Heat/Hot Water",
+    "Illegal Parking",
+    "Missed Collection",
+    "Street Condition"
+   ],
+   "answer": "Damaged Tree",
+   "bars": [
+    {
+     "label": "Damaged Tree",
+     "value": 120.9,
+     "unit": "%"
+    },
+    {
+     "label": "Heat/Hot Water",
+     "value": 35.2,
+     "unit": "%"
+    },
+    {
+     "label": "Illegal Parking",
+     "value": -1.9,
+     "unit": "%"
+    },
+    {
+     "label": "Missed Collection",
+     "value": -1.9,
+     "unit": "%"
+    },
+    {
+     "label": "Street Condition",
+     "value": 47.9,
+     "unit": "%"
+    }
+   ],
+   "explanation": "Damaged Tree requests changed by +120.9% year on year.",
+   "period": "2026-09"
+  }
+ ],
+ "borough_clues": {
+  "BRONX": {
+   "label": "Bronx",
+   "data_clues": [
+    "In September 2026 I filed 15% of the city's requests for the five core services.",
+    "My most common request was Illegal Parking (73% of mine).",
+    "My request count changed by +8.0% compared with September 2025.",
+    "39.4% of my survey responders were satisfied in June 2026 - August 2026."
+   ],
+   "period": "2026-09"
+  },
+  "BROOKLYN": {
+   "label": "Brooklyn",
+   "data_clues": [
+    "In September 2026 I filed 37% of the city's requests for the five core services.",
+    "My most common request was Illegal Parking (73% of mine).",
+    "My request count changed by +10.5% compared with September 2025.",
+    "16.7% of my survey responders were satisfied in June 2026 - August 2026."
+   ],
+   "period": "2026-09"
+  },
+  "MANHATTAN": {
+   "label": "Manhattan",
+   "data_clues": [
+    "In September 2026 I filed 13% of the city's requests for the five core services.",
+    "My most common request was Illegal Parking (69% of mine).",
+    "My request count changed by +11.6% compared with September 2025.",
+    "28.4% of my survey responders were satisfied in June 2026 - August 2026."
+   ],
+   "period": "2026-09"
+  },
+  "QUEENS": {
+   "label": "Queens",
+   "data_clues": [
+    "In September 2026 I filed 30% of the city's requests for the five core services.",
+    "My most common request was Illegal Parking (70% of mine).",
+    "My request count changed by +4.8% compared with September 2025.",
+    "19.3% of my survey responders were satisfied in June 2026 - August 2026."
+   ],
+   "period": "2026-09"
+  },
+  "STATEN ISLAND": {
+   "label": "Staten Island",
+   "data_clues": [
+    "In September 2026 I filed 4% of the city's requests for the five core services.",
+    "My most common request was Illegal Parking (46% of mine).",
+    "My request count changed by +16.3% compared with September 2025.",
+    "52.6% of my survey responders were satisfied in June 2026 - August 2026."
+   ],
+   "period": "2026-09"
+  }
+ },
+ "neighborhood_stats": {
+  "astoria": {
+   "requests": 916,
+   "share_of_borough_pct": 9.9,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 758
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 71
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 41
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 26
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 20
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Blocked Sidewalk",
+     "requests": 362
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 135
+    },
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 85
+    },
+    {
+     "descriptor": "Blocked Crosswalk",
+     "requests": 69
+    }
+   ],
+   "closed_pct": 86.2,
+   "center": {
+    "lat": 40.76928,
+    "lon": -73.9181
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 50,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "washington-heights": {
+   "requests": 610,
+   "share_of_borough_pct": 12.4,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 302
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 269
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 23
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 12
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 4
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 211
+    },
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 95
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 78
+    },
+    {
+     "descriptor": "APARTMENT ONLY",
+     "requests": 58
+    }
+   ],
+   "closed_pct": 73.6,
+   "center": {
+    "lat": 40.84506,
+    "lon": -73.9373
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 62,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "greenpoint": {
+   "requests": 666,
+   "share_of_borough_pct": 5.6,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 509
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 122
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 18
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 12
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 5
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Blocked Sidewalk",
+     "requests": 330
+    },
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 75
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 55
+    },
+    {
+     "descriptor": "APARTMENT ONLY",
+     "requests": 47
+    }
+   ],
+   "closed_pct": 89.6,
+   "center": {
+    "lat": 40.72897,
+    "lon": -73.95336
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 46,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "long-island-city": {
+   "requests": 758,
+   "share_of_borough_pct": 8.2,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 656
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 65
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 20
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 9
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 8
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Blocked Sidewalk",
+     "requests": 362
+    },
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 111
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 73
+    },
+    {
+     "descriptor": "Pothole",
+     "requests": 37
+    }
+   ],
+   "closed_pct": 92.6,
+   "center": {
+    "lat": 40.74577,
+    "lon": -73.94744
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 57,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "harlem": {
+   "requests": 648,
+   "share_of_borough_pct": 13.1,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 306
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 301
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 18
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 12
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 11
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 210
+    },
+    {
+     "descriptor": "APARTMENT ONLY",
+     "requests": 91
+    },
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 73
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 62
+    }
+   ],
+   "closed_pct": 72.7,
+   "center": {
+    "lat": 40.81418,
+    "lon": -73.94711
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 66,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "park-slope": {
+   "requests": 440,
+   "share_of_borough_pct": 3.7,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 343
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 37
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 31
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 17
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 12
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 153
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 56
+    },
+    {
+     "descriptor": "Blocked Bike Lane",
+     "requests": 51
+    },
+    {
+     "descriptor": "Blocked Sidewalk",
+     "requests": 45
+    }
+   ],
+   "closed_pct": 82.5,
+   "center": {
+    "lat": 40.6687,
+    "lon": -73.98439
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 50,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "belmont": {
+   "requests": 278,
+   "share_of_borough_pct": 5.4,
+   "by_service": [
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 137
+    },
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 126
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 6
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 5
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 4
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 90
+    },
+    {
+     "descriptor": "APARTMENT ONLY",
+     "requests": 47
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 40
+    },
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 29
+    }
+   ],
+   "closed_pct": 68.0,
+   "center": {
+    "lat": 40.86368,
+    "lon": -73.88985
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 19,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "flushing": {
+   "requests": 295,
+   "share_of_borough_pct": 3.2,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 195
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 38
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 36
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 18
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 8
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 67
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 38
+    },
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 29
+    },
+    {
+     "descriptor": "Blocked Sidewalk",
+     "requests": 27
+    }
+   ],
+   "closed_pct": 71.5,
+   "center": {
+    "lat": 40.75973,
+    "lon": -73.8231
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 22,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "st-george": {
+   "requests": 71,
+   "share_of_borough_pct": 5.8,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 34
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 12
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 10
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 9
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 6
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 14
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 9
+    },
+    {
+     "descriptor": "Pothole",
+     "requests": 7
+    },
+    {
+     "descriptor": "APARTMENT ONLY",
+     "requests": 6
+    }
+   ],
+   "closed_pct": 77.5,
+   "center": {
+    "lat": 40.63131,
+    "lon": -74.09036
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 3,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "bay-ridge": {
+   "requests": 490,
+   "share_of_borough_pct": 4.1,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 394
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 42
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 33
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 13
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 8
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 237
+    },
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 56
+    },
+    {
+     "descriptor": "Blocked Crosswalk",
+     "requests": 39
+    },
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 27
+    }
+   ],
+   "closed_pct": 78.6,
+   "center": {
+    "lat": 40.62699,
+    "lon": -74.0295
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 32,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "jackson-heights": {
+   "requests": 218,
+   "share_of_borough_pct": 2.4,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 145
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 57
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 8
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 6
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 2
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 60
+    },
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 42
+    },
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 37
+    },
+    {
+     "descriptor": "Blocked Crosswalk",
+     "requests": 21
+    }
+   ],
+   "closed_pct": 75.7,
+   "center": {
+    "lat": 40.75181,
+    "lon": -73.88562
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 16,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "bed-stuy": {
+   "requests": 689,
+   "share_of_borough_pct": 5.8,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 350
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 207
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 80
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 33
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 19
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 144
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 108
+    },
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 91
+    },
+    {
+     "descriptor": "APARTMENT ONLY",
+     "requests": 63
+    }
+   ],
+   "closed_pct": 75.2,
+   "center": {
+    "lat": 40.68363,
+    "lon": -73.93338
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 46,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "lower-east-side": {
+   "requests": 166,
+   "share_of_borough_pct": 3.4,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 112
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 26
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 23
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 4
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 1
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 46
+    },
+    {
+     "descriptor": "Blocked Bike Lane",
+     "requests": 39
+    },
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 17
+    },
+    {
+     "descriptor": "Pothole",
+     "requests": 10
+    }
+   ],
+   "closed_pct": 86.1,
+   "center": {
+    "lat": 40.71759,
+    "lon": -73.98828
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 12,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "greenwich-village": {
+   "requests": 209,
+   "share_of_borough_pct": 4.2,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 127
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 35
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 33
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 13
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 1
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 54
+    },
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 30
+    },
+    {
+     "descriptor": "Blocked Bike Lane",
+     "requests": 20
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 17
+    }
+   ],
+   "closed_pct": 86.1,
+   "center": {
+    "lat": 40.73002,
+    "lon": -74.00247
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 21,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "parkchester": {
+   "requests": 358,
+   "share_of_borough_pct": 7.0,
+   "by_service": [
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 189
+    },
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 132
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 17
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 17
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 3
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 144
+    },
+    {
+     "descriptor": "APARTMENT ONLY",
+     "requests": 45
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 42
+    },
+    {
+     "descriptor": "Blocked Sidewalk",
+     "requests": 29
+    }
+   ],
+   "closed_pct": 60.9,
+   "center": {
+    "lat": 40.84344,
+    "lon": -73.85973
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 39,
+   "window": "2026-09-30 to 2026-11-01"
+  },
+  "williamsburg": {
+   "requests": 346,
+   "share_of_borough_pct": 2.9,
+   "by_service": [
+    {
+     "service": "ILLEGAL PARKING",
+     "label": "Illegal Parking",
+     "slot": 1,
+     "requests": 242
+    },
+    {
+     "service": "HEAT/HOT WATER",
+     "label": "Heat/Hot Water",
+     "slot": 4,
+     "requests": 45
+    },
+    {
+     "service": "MISSED COLLECTION",
+     "label": "Missed Collection",
+     "slot": 5,
+     "requests": 29
+    },
+    {
+     "service": "STREET CONDITION",
+     "label": "Street Condition",
+     "slot": 2,
+     "requests": 24
+    },
+    {
+     "service": "DAMAGED TREE",
+     "label": "Damaged Tree",
+     "slot": 3,
+     "requests": 6
+    }
+   ],
+   "top_descriptors": [
+    {
+     "descriptor": "Posted Parking Sign Violation",
+     "requests": 84
+    },
+    {
+     "descriptor": "Blocked Bike Lane",
+     "requests": 39
+    },
+    {
+     "descriptor": "ENTIRE BUILDING",
+     "requests": 34
+    },
+    {
+     "descriptor": "Blocked Hydrant",
+     "requests": 33
+    }
+   ],
+   "closed_pct": 86.7,
+   "center": {
+    "lat": 40.71271,
+    "lon": -73.95593
+   },
+   "center_note": "Map centre = average location of the requests in these ZIP codes (approximate).",
+   "possible_repeat_locations": 30,
+   "window": "2026-09-30 to 2026-11-01"
+  }
+ },
+ "narrative": {
+  "lines": [
+   "In September 2026, New Yorkers filed 75,558 requests for the five services CitySignal tracks, +8.8% on September 2025. The city's mood: a little busier than last year.",
+   "Illegal Parking is still the city's biggest topic by far: 70.5% of all requests, mostly handled by NYPD.",
+   "The biggest jump was Damaged Tree in Brooklyn: 2,324 requests against 935 a year earlier (+148.6%).",
+   "Brooklyn filed the most requests (37.5% of the city), led by Illegal Parking.",
+   "In the latest request-level snapshot (2026-09-30 to 2026-11-01), Illegal Parking led, and heating season showed up early with 5,073 Heat/Hot Water requests.",
+   "Satisfaction with how requests were handled was 21.7% in June 2026 - August 2026 (-1.0 points on a year earlier)."
+  ],
+  "method": "Written automatically from the figures on this page by fixed rules. No AI service or paid API is used."
+ },
+ "weekly": {
+  "week_ending": "2026-11-22",
+  "data_status": "First wrap-up on record: no edition from a week ago to compare with.",
+  "trends": [
+   "Illegal Parking: 53,276 requests in September 2026 (-1.9% vs a year earlier)",
+   "Street Condition: 8,001 requests in September 2026 (+47.9% vs a year earlier)",
+   "Damaged Tree: 6,089 requests in September 2026 (+120.9% vs a year earlier)"
+  ],
+  "changes": [
+   "Damaged Tree in Brooklyn: +148.6%",
+   "Damaged Tree in Queens: +127.1%",
+   "Missed Collection in Manhattan: -38.6%",
+   "Missed Collection in the Bronx: -9.8%"
+  ],
+  "satisfaction": "Across June 2026 to August 2026, 21.7% of 14,455 survey responses said they were satisfied with how their request was handled, down 1.0 points on the same three months a year earlier (22.7%).",
+  "neighborhood": "Brooklyn was the busiest borough in the latest request-level snapshot (2026-09-30 to 2026-11-01).",
+  "surprising": "Damaged Tree requests in Brooklyn went from 935 to 2,324 (+148.6%) year on year.",
+  "note": "CitySignal data is monthly; this wrap-up summarises the latest figures each week."
+ },
+ "data_facts": [
+  "Illegal Parking made up 70.5% of requests in September 2026.",
+  "Missed Collection had the most satisfied survey responders (77.1%) in June 2026 - August 2026.",
+  "In the latest snapshot, the busiest hour for new requests was 08:00-08:59.",
+  "Illegal Parking requests opened in July 2026 were resolved in 2.9 hours on average."
+ ]
+}
