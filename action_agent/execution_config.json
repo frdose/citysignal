@@ -1,5 +1,6 @@
 {
   "version": "1.0",
+  "start_on_approval": true,
   "enabled_templates": ["refresh_metric", "refresh_rerun", "recheck_kpis", "monitor_watch"],
   "max_attempts": 3,
   "retry_after_hours": 24,
@@ -9,5 +10,6 @@
     "resolution_satisfaction": "the agent does not download survey data itself (run: python -m ingestion.refresh_resolution_satisfaction)",
     "customer_satisfaction": "CitySignal has no automatic update for the call-center survey data"
   },
-  "timeout_minutes": {"data": 360, "evidence": 120, "detection": 90, "decision": 45, "actions": 10}
+  "model_timeout_seconds": 1200,
+  "timeout_minutes": {"data": 360, "evidence": 120, "detection": 180, "decision": 45, "actions": 10}
 }

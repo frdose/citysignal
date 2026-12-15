@@ -17,11 +17,13 @@ pipeline runs. No city service, budget, staff or outside system is changed, and 
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 import shutil
 import subprocess
 import sys
+import threading
 import urllib.request
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
@@ -31,6 +33,7 @@ from uuid import uuid4
 from action_agent.action_agent import METRIC_LABELS, _action_id
 from action_agent.action_store import AGENT_MAX_ATTEMPTS, AGENT_TEMPLATES, ReviewError
 from action_agent.operations import assess_all
+from config.data_paths import DATA_ROOT
 from decision_agent.decision_agent import load_policy, max_observation_age
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,8 +43,22 @@ OUTPUTS = ROOT / 'action_agent/execution_outputs'
 SERVICE_METRICS = ('request_volume', 'resolution_time')   # come from the NYC 311 service request data
 MODEL = 'qwen3:8b'   # used by Problem Detection and the Decision Agent
 STEPS = ('data', 'evidence', 'detection', 'decision', 'actions')
+MONTHS_LEFT_OUT = {'request_volume': 0, 'resolution_time': 2}   # the scan skips months with many open requests
 LABELS = {'refresh_metric': 'Refresh evidence', 'refresh_rerun': 'Re-run the decision',
           'recheck_kpis': 'Re-check the KPIs', 'monitor_watch': 'Watch the signal'}
+
+
+# What the agent does for each kind of action, in order, as shown to managers.
+STEP_LABELS = {'data': 'Update service data if needed', 'scan': 'Scan the indicators again',
+               'check': 'Check how recent the evidence is', 'detect': 'Look for problems',
+               'decide': 'Make a new decision', 'propose': 'Propose next actions'}
+TEMPLATE_STEPS = {'refresh_metric': ('data', 'scan', 'check'), 'refresh_rerun': ('detect', 'decide', 'propose'),
+                  'recheck_kpis': ('scan', 'detect', 'decide', 'propose'),
+                  'monitor_watch': ('scan', 'detect', 'decide', 'propose')}
+PROGRESS = 'progress.json'
+INTERRUPTED = 'The run was interrupted before it finished.'
+HEARTBEAT_SECONDS, LOCK_STALE_SECONDS = 15, 180   # a live run touches its lock; an old lock is from a crash
+STARTING_SECONDS = 60
 
 
 class ExecutionError(RuntimeError):
@@ -70,6 +87,11 @@ def load_config(path=None):
     if not isinstance(config.get('metrics_not_updated'), dict) or \
             not set(config['metrics_not_updated']) <= set(METRIC_LABELS):
         problems.append('metrics_not_updated has an unknown metric')
+    seconds = config.get('model_timeout_seconds', 1200)
+    if not isinstance(seconds, int) or not number(seconds, 30, 7200):
+        problems.append('model_timeout_seconds must be 30 to 7200')
+    if not isinstance(config.get('start_on_approval', True), bool):
+        problems.append('start_on_approval must be true or false')
     timeouts = config.get('timeout_minutes')
     if not isinstance(timeouts, dict) or set(timeouts) != set(STEPS) or \
             not all(number(v, 1, 1440) for v in timeouts.values()):
@@ -113,12 +135,25 @@ class Pipeline:
         if code not in accepted:
             raise ExecutionError(f'The {step} step failed (exit code {code}); see steps.log')
 
+    def _model_options(self):
+        return ['--ollama-url', self.ollama_url, '--timeout', self.config.get('model_timeout_seconds', 1200)]
+
     @staticmethod
     def _only(folder, name):
         found = list(Path(folder).glob('*/' + name))
         if len(found) != 1:
             raise ExecutionError(f'Expected one {name}, found {len(found)}')
         return found[0]
+
+    def newest_service_month(self, current_month):
+        """The newest finished month in the saved service request data, or None."""
+        path = DATA_ROOT / 'processed/service_requests/service_requests_monthly_aggregate.csv'
+        try:
+            with path.open(encoding='utf-8-sig', newline='') as file:
+                return max((row['year_month'] for row in csv.DictReader(file) if row['year_month'] < current_month),
+                           default=None)
+        except (OSError, KeyError):
+            return None
 
     def update_service_requests(self):
         free = shutil.disk_usage(ROOT).free / 1e9
@@ -141,7 +176,7 @@ class Pipeline:
                   + ('full run.' if with_model else 'checking how recent the evidence is.'))
         folder = self.run_dir / ('p4' if with_model else 'p4_check')
         arguments = ['run_citysignal_problem_detection.py', '--output-dir', folder, '--agent-bus', self.board_path]
-        arguments += ['--ollama-url', self.ollama_url] if with_model else ['--evidence-only']
+        arguments += self._model_options() if with_model else ['--evidence-only']
         self._run('detection', arguments, accepted=(0,) if with_model else (2,))
         path = self._only(folder, 'problems.json')
         return path, json.loads(path.read_text(encoding='utf-8'))
@@ -151,7 +186,7 @@ class Pipeline:
         folder = self.run_dir / 'p5' / problem_id[-12:]
         self._run('decision', ['run_citysignal_decision_agent.py', '--phase4-file', phase4_path,
                                '--problem-id', problem_id, '--output-dir', folder, '--agent-bus', self.board_path,
-                               '--ollama-url', self.ollama_url],
+                               *self._model_options()],
                   accepted=(0, 2))   # 2 = a run for selected cases only; the report itself is checked by _decide
         path = self._only(folder, 'decisions.json')
         return path, json.loads(path.read_text(encoding='utf-8'))
@@ -199,7 +234,7 @@ def _iso(now):
 def _not_yet(store, config, action, now):
     """Approved, but not its turn yet."""
     log = store.agent_executions(action['action_id'])
-    if log and log[-1]['event'] == 'RETRY':
+    if log and log[-1]['event'] == 'RETRY' and not (log[-1]['note'] or '').startswith(INTERRUPTED):
         again = datetime.fromisoformat(log[-1]['occurred_at_utc']) + timedelta(hours=config['retry_after_hours'])
         if now < again:
             return f'The last attempt did not work; the agent tries again after {again:%Y-%m-%d %H:%M} UTC'
@@ -224,21 +259,88 @@ def _not_yet(store, config, action, now):
 
 
 # ---------------------------------------------------------------------------------------- execution
+def write_progress(folder, progress):
+    """What the agent is doing now, for the app. Losing an update is harmless, so errors are ignored."""
+    path = Path(folder) / PROGRESS
+    part = path.with_suffix(f'.{os.getpid()}.part')
+    try:
+        part.write_text(json.dumps({**progress, 'updated_at': _iso(datetime.now(timezone.utc))}), encoding='utf-8')
+        os.replace(part, path)
+    except OSError:
+        part.unlink(missing_ok=True)
+
+
+def read_progress(folder):
+    try:
+        return json.loads((Path(folder) / PROGRESS).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
+def _age_seconds(path):
+    try:
+        return datetime.now().timestamp() - path.stat().st_mtime
+    except OSError:
+        return None
+
+
+def is_running(folder=OUTPUTS):
+    age = _age_seconds(Path(folder) / '.running')
+    return age is not None and age <= LOCK_STALE_SECONDS
+
+
+def is_active(folder=OUTPUTS):
+    """Running, or started a moment ago and still loading."""
+    if is_running(folder):
+        return True
+    age = _age_seconds(Path(folder) / PROGRESS)
+    return age is not None and age <= STARTING_SECONDS and read_progress(folder).get('state') == 'starting'
+
+
 @contextmanager
 def _single_run(folder):
-    """One run at a time on this computer. A lock older than a day is left over from a crash."""
+    """One run at a time on this computer. A lock that is no longer touched is left over from a crash."""
     folder.mkdir(parents=True, exist_ok=True)
     lock = folder / '.running'
-    if lock.exists() and datetime.now().timestamp() - lock.stat().st_mtime > 86400:
-        lock.unlink()
+    if lock.exists() and not is_running(folder):
+        lock.unlink(missing_ok=True)
     try:
         os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
     except FileExistsError as error:
         raise ExecutionError(f'Another agent run is in progress. If none is, delete {lock}') from error
+    stop = threading.Event()
+
+    def heartbeat():
+        while not stop.wait(HEARTBEAT_SECONDS):
+            try:
+                os.utime(lock)
+            except OSError:
+                pass
+    thread = threading.Thread(target=heartbeat, daemon=True)
+    thread.start()
     try:
         yield
     finally:
+        stop.set()
+        thread.join()
         lock.unlink(missing_ok=True)
+
+
+def _interrupted(store):
+    """Attempts without a result. Only meaningful while no other run is working."""
+    last = {}
+    for event in store.agent_executions():
+        last[event['action_id']] = event
+    return [e for e in last.values() if e['event'] == 'STARTED']
+
+
+def _recover(store, config, now):
+    """After a crash or shutdown: record the attempt as interrupted, so that the action can start again."""
+    for event in _interrupted(store):
+        used = event['attempt'] >= config['max_attempts']
+        store.finish_agent_execution(event['action_id'], event['attempt'], 'BLOCKED' if used else 'RETRY',
+                                     INTERRUPTED + (f" All {event['attempt']} attempts were used." if used else ''),
+                                     None, _iso(now))
 
 
 class Executor:
@@ -249,7 +351,14 @@ class Executor:
         self.policy = policy or load_policy(DEFAULT_POLICY)
         self.now = now or (lambda: datetime.now(timezone.utc))
         self.retry_blocked, self.action_ids, self.assess, self.echo = retry_blocked, action_ids, assess, echo
-        self.results = []
+        self.waiting = None
+        self.results, self.progress = [], {}
+
+    def _step(self, step, actions, group=None):
+        """Tell the app which step these actions are at. group: the one case being decided now."""
+        self.progress = {'state': 'running', 'run_id': self.run_id, 'step': step, 'group': group,
+                         'action_ids': [a['action_id'] for a in actions]}
+        write_progress(self.run_dir.parent, self.progress)
 
     def run(self):
         self._stage(('refresh_metric',), self._refresh)
@@ -263,7 +372,8 @@ class Executor:
         if not ready:
             return
         if 'refresh_metric' not in templates and not self.pipeline.model_ready():
-            self.echo(f'[execute] {len(ready)} action(s) wait: the local AI model ({MODEL} in Ollama) is not available.')
+            self.waiting = f'The local AI model ({MODEL} in Ollama) is not available, so {len(ready)} action(s) wait.'
+            self.echo(f'[execute] {self.waiting}')
             return
         running = {}
         for action in ready:
@@ -331,6 +441,15 @@ class Executor:
     def _limit(self, metric):
         return max_observation_age(self.policy, metric)
 
+    def _saved_data_is_recent(self, metric):
+        """The signal in the action can be older than the data already here; then a new scan is enough."""
+        month = self.pipeline.newest_service_month(f'{self.now():%Y-%m}')
+        if month is None:
+            return False
+        year, number = int(month[:4]), int(month[5:7])
+        total = year * 12 + number - 1 - MONTHS_LEFT_OUT[metric]
+        return self._age(f'{total // 12:04d}-{total % 12 + 1:02d}-01') <= self._limit(metric)
+
     # -------------------------------------------------------------- refresh_metric
     def _refresh(self, actions, finish):
         signals = {a['action_id']: stale_metric(a) for a in actions}
@@ -341,8 +460,10 @@ class Executor:
         def topic(action):
             return 'forecast_refresh' if metric_of(action) == 'forecast' else 'trend_rescan'
         outdated = [a for a in actions if metric_of(a) in SERVICE_METRICS
-                    and self._age(signals[a['action_id']]['period']) > self._limit(metric_of(a))]
+                    and self._age(signals[a['action_id']]['period']) > self._limit(metric_of(a))
+                    and not self._saved_data_is_recent(metric_of(a))]
         if outdated and self.config['update_service_requests']:
+            self._step('data', actions)
             try:
                 self.pipeline.update_service_requests()
             except ExecutionError as error:
@@ -351,6 +472,7 @@ class Executor:
                 actions = [a for a in actions if a not in outdated]
         if not actions:
             return
+        self._step('scan', actions)
         replies = self._request_evidence({(a['group_id'], topic(a)) for a in actions})
         scans = []
         for action in actions:
@@ -368,6 +490,7 @@ class Executor:
                     finish(action, 'RETRY', 'The new forecast does not reach the current month yet.')
         if not scans:
             return
+        self._step('check', scans)
         path, report = self.pipeline.detect(with_model=False)
         cases = self._cases(report)
         for action in scans:
@@ -398,6 +521,7 @@ class Executor:
         wanted |= {(a['group_id'], 'forecast_refresh') for a in rescans
                    if any(s.get('classification') == 'forecast_demand_pressure' for s in a.get('signals') or [])}
         if wanted:
+            self._step('scan', actions)
             replies = self._request_evidence(wanted)
             failed = {case for (case, _), reply in replies.items() if reply is None}
             unscanned = [a for a in rescans if a['group_id'] in failed]
@@ -406,6 +530,7 @@ class Executor:
             actions = [a for a in actions if a not in unscanned]
         if not actions:
             return
+        self._step('detect', actions)
         phase4_path, report = self.pipeline.detect(with_model=True)
         cases = self._cases(report)
         groups = {}
@@ -417,7 +542,7 @@ class Executor:
                 note = 'Checked again: this case is no longer flagged as a problem.'
             else:
                 try:
-                    note, outputs = self._decide(phase4_path, cases[group])
+                    note, outputs = self._decide(phase4_path, cases[group], actions)
                 except ExecutionError as error:
                     event, note = 'RETRY', f'{error}.'
             for action in members:
@@ -425,13 +550,15 @@ class Executor:
         # New LOW-risk watch actions are approved by the existing policy here; everything else waits for a manager.
         self.assess(self.store)
 
-    def _decide(self, phase4_path, case):
+    def _decide(self, phase4_path, case, actions):
+        self._step('decide', actions, case['group_id'])
         phase5_path, report = self.pipeline.decide(phase4_path, case['problem_id'])
         records = report.get('decisions') or []
         if len(records) != 1 or records[0].get('problem_id') != case['problem_id'] or report.get('errors') or \
                 (report.get('integrity') or {}).get('changed_during_run') or \
                 records[0].get('agent_status') != 'completed' or not records[0].get('decision'):
             raise ExecutionError('The Decision Agent did not complete a decision for this case')
+        self._step('propose', actions, case['group_id'])
         actions_path, proposed = self.pipeline.propose(phase5_path, case['problem_id'])
         if proposed.get('errors') or (proposed.get('acceptance') or {}).get('status') != 'pass':
             raise ExecutionError('The new proposed actions did not pass their checks')
@@ -445,18 +572,52 @@ def execute(store, config=None, board=None, retry_blocked=False, action_ids=None
     """Run everything that is approved and due. Returns {'run_id', 'run_directory', 'results'}."""
     config = config or load_config()
     clock = now or (lambda: datetime.now(timezone.utc))
-    if not any(i['ready'] for i in plan(store, config, clock(), retry_blocked, action_ids)):
+    if not is_running(outputs) and not _interrupted(store) and \
+            not any(i['ready'] for i in plan(store, config, clock(), retry_blocked, action_ids)):
+        write_progress(outputs, {'state': 'finished', 'results': []})
         return {'run_id': None, 'run_directory': None, 'results': []}
     if board is None:
         raise ExecutionError('The agent message board is switched off; the agent needs it to request evidence')
     with _single_run(Path(outputs)):
+        _recover(store, config, clock())
         run_id = f'{datetime.now(timezone.utc):%Y-%m-%d_%H%M%S}_exec_{uuid4().hex[:6]}'
         run_dir = Path(outputs) / run_id
         run_dir.mkdir()
         pipeline = pipeline or Pipeline(run_dir, store.path, config, board.path, ollama_url, echo)
-        results = Executor(store, board, pipeline, config, run_id, run_dir, policy, clock, retry_blocked, action_ids,
-                           assess, echo).run()
+        write_progress(outputs, {'state': 'running', 'run_id': run_id, 'step': None, 'action_ids': []})
+        executor = Executor(store, board, pipeline, config, run_id, run_dir, policy, clock, retry_blocked, action_ids,
+                            assess, echo)
+        try:
+            results = executor.run()
+        finally:
+            write_progress(outputs, {'state': 'finished', 'run_id': run_id, 'waiting': executor.waiting})
         summary = {'run_id': run_id, 'run_directory': str(run_dir), 'results': results}
         (run_dir / 'execution.json').write_text(json.dumps({**summary, 'configuration': config}, indent=2),
                                                 encoding='utf-8')
     return summary
+
+
+def execute_until_idle(store, config=None, board=None, retry_blocked=False, action_ids=None, outputs=OUTPUTS, now=None,
+                       **options):
+    """execute(), and again while managers approve more actions in the meantime. Returns the summary of each run.
+
+    A manager who approves while the agent works does not start a second run (is_running). Planning again after the
+    lock is released means such an action is never missed."""
+    config, clock = config or load_config(), now or (lambda: datetime.now(timezone.utc))
+    tried, summaries = set(), []
+
+    def ready(retry):
+        return {i['action']['action_id'] for i in plan(store, config, clock(), retry, action_ids) if i['ready']}
+    while True:
+        tried |= ready(retry_blocked)
+        try:
+            summaries.append(execute(store, config, board, retry_blocked, action_ids, outputs=outputs, now=now,
+                                     **options))
+        except ExecutionError:
+            if not summaries:
+                raise
+            break   # another run took over and will find the same actions
+        retry_blocked = False
+        if not ready(False) - tried:
+            break
+    return summaries

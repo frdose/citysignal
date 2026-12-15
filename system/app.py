@@ -36,7 +36,7 @@ from action_agent.ui_components import (  # noqa: E402
     ROLE_LABELS,
     STATUS_LABELS,
 )
-from action_agent import execution_ui, operations_ui  # noqa: E402
+from action_agent import agent_launcher, execution_ui, operations_ui  # noqa: E402
 from action_agent.operations import display_status  # noqa: E402
 import intelligence_pages as ip  # noqa: E402  Early Warning, What-If Simulator and City Analyst
 from database.consolidation import merge_sqlite_tables  # noqa: E402
@@ -6315,7 +6315,7 @@ Open “Run the decision and action agents” above and choose
                     )
 
                     impact_text, impact_c, impact_b = {
-                        "APPROVE": ("Impact preview: the action moves to the Action Tracker as Not started.", "#087C61", "#E9F8F1"),
+                        "APPROVE": (execution_ui.approval_preview(store.get_action(action_id)), "#087C61", "#E9F8F1"),
                         "MODIFY": ("Impact preview: your version moves to the Action Tracker; the original stays in the audit trail.", "#087C61", "#E9F8F1"),
                         "REJECT": ("Impact preview: the action will not be pursued. Review decisions are final.", "#B42318", "#FDECEC"),
                         "DEFER": ("Impact preview: the action returns to the review queue for a later decision.", "#9A5B00", "#FFF5E0")
@@ -6345,6 +6345,9 @@ Open “Run the decision and action agents” above and choose
                                 f"Recorded: “{result['final_title']}” → "
                                 f"{REVIEW_LABELS[result['review_status']][0]}."
                             )
+                            agent_note = agent_launcher.start_after_approval(store, result)
+                            if agent_note:
+                                st.session_state["dc_flash"] += " " + agent_note
                             st.rerun()
 
         flash_text = st.session_state.pop("dc_flash", None)
@@ -8733,6 +8736,8 @@ of the CitySignal workflow.
 </div>
 </div>
 """)
+
+    execution_ui.render_agent_results(st, action_store())
 
     st.html("""
 <div class="om-section">

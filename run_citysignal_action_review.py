@@ -23,6 +23,7 @@ from pathlib import Path
 
 from action_agent import timefmt
 from action_agent.action_store import ROLES, STATUSES, ActionStore, ReviewError
+from action_agent.agent_launcher import start_after_approval
 from database.importer import default_db_path
 
 ROOT = Path(__file__).resolve().parent
@@ -154,6 +155,9 @@ def main(argv=None):
                                          channel='cli')
             print(f"{action['action_id']}: {action['review_status']} | status {action['status'] or '-'} | "
                   'execution not configured')
+            agent_note = start_after_approval(store, action)
+            if agent_note:
+                print(agent_note)
         elif args.command == 'status':
             action = store.update_status(args.action_id, args.to, args.actor, args.note, args.owner, args.due_date)
             print(f"{action['action_id']}: {action['status']}")

@@ -2,21 +2,23 @@
 
 Every test uses a temporary database and message board and a stand-in for the pipeline scripts."""
 import json
+import os
 import sqlite3
 import tempfile
 import unittest
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
+from html import escape
 from pathlib import Path
 from unittest.mock import patch
 
-from action_agent import execution_ui
+from action_agent import agent_launcher, execution_ui
 from action_agent import executor as ex
 from action_agent.action_store import AGENT_TEMPLATES, ROLES, PermissionDenied, ReviewError
 from action_agent.operations import assess_all
 from agent_bus.message_board import MessageBoard
 from decision_agent import decision_agent as da
-from tests.app_stub import AppSession, Recorder
+from tests.app_stub import AppSession, Recorder, RerunRequested
 from tests.operations_support import HIGH_REFRESH, LOW_WATCH, MEDIUM_INVESTIGATE, fresh_store
 from verification_agent.verification_agent import Verifier, audit_executions
 
@@ -31,10 +33,13 @@ class FakePipeline:
     def __init__(self, board, directory):
         self.board, self.directory = board, Path(directory)
         self.calls, self.problems, self.failed_cases, self.bad_decisions = [], {}, set(), set()
-        self.model, self.data_error = True, None
+        self.model, self.data_error, self.saved_month = True, None, None
 
     def model_ready(self):
         return self.model
+
+    def newest_service_month(self, current_month):
+        return self.saved_month
 
     def update_service_requests(self):
         self.calls.append('data')
@@ -388,8 +393,11 @@ class AuditTests(Case):
     def panel(self, reviewer, pressed=None):
         session, started = AppSession(), []
         session.clicks = {pressed}
-        execution_ui.render_agent_work(Recorder(session), self.store, reviewer, outputs=self.dir,
-                                       start=lambda db, retry_blocked=False: started.append(str(db)))
+        try:
+            execution_ui.render_agent_work(Recorder(session), self.store, reviewer, outputs=self.dir,
+                                           start=lambda db, retry_blocked=False: started.append(str(db)))
+        except RerunRequested:
+            pass   # the page is redrawn to show the progress
         return started
 
     def test_tracker_panel_starts_approved_work_for_managers_only(self):
@@ -405,6 +413,162 @@ class AuditTests(Case):
         self.auto_approve()
         self.assertEqual([m['sender'] for m in self.board.all_messages() if m['topic'] == 'action_review'],
                          ['action_agent'])
+
+
+class StartOnApprovalTests(Case):
+    def launch(self, action_id, **options):
+        started = []
+        note = agent_launcher.start_after_approval(self.store, self.store.get_action(action_id),
+                                                   start=lambda db: started.append(db), outputs=self.dir / 'runs',
+                                                   **{'own_database_only': False, **options})
+        return started, note
+
+    def test_approval_starts_the_agent_and_nothing_else_does(self):
+        self.assertEqual(self.launch(HIGH_REFRESH), ([], None))        # not approved
+        self.approve(HIGH_REFRESH)
+        self.assertEqual(self.launch(HIGH_REFRESH)[0], [self.store.path])
+        self.approve(MEDIUM_INVESTIGATE)
+        self.assertEqual(self.launch(MEDIUM_INVESTIGATE), ([], None))  # a person's job
+
+    def test_copies_of_the_database_never_start_the_agent(self):
+        self.approve(HIGH_REFRESH)
+        self.assertEqual(self.launch(HIGH_REFRESH, own_database_only=True), ([], None))
+
+    def test_not_due_busy_and_failed_starts_are_explained(self):
+        self.approve(HIGH_REFRESH)
+        recheck = self.action('recheck_kpis')
+        self.approve(recheck['action_id'])
+        with patch.object(ex, 'datetime', wraps=datetime) as clock:
+            clock.now.return_value = NOW
+            started, note = self.launch(recheck['action_id'])
+        self.assertEqual(started, [])
+        self.assertIn('re-check date', note)
+        with ex._single_run(self.dir / 'runs'):
+            started, note = self.launch(HIGH_REFRESH)
+        self.assertEqual(started, [])
+        self.assertIn('busy', note)
+
+        def broken(db):
+            raise OSError('no memory')
+        note = agent_launcher.start_after_approval(self.store, self.store.get_action(HIGH_REFRESH), start=broken,
+                                                   outputs=self.dir / 'runs', own_database_only=False)
+        self.assertIn('could not be started', note)
+
+    def until_idle(self):
+        return ex.execute_until_idle(self.store, self.config, self.board, pipeline=self.pipeline,
+                                     outputs=self.dir / 'runs', now=lambda: self.now, assess=lambda store: None,
+                                     echo=lambda text: None)
+
+    def test_an_action_approved_during_a_run_is_done_right_after_it(self):
+        first, second = [r['action_id'] for r in self.store.list_actions()
+                         if self.store.get_action(r['action_id'])['template_id'] == 'refresh_metric'][:2]
+        self.approve(first)
+        answer = self.pipeline.answer_requests
+
+        def approve_meanwhile(cases):
+            if self.store.get_action(second)['review_status'] != 'APPROVED':
+                self.approve(second)
+                self.assertIn('busy', self.launch(second)[1])
+            answer(cases)
+        self.pipeline.answer_requests = approve_meanwhile
+        summaries = self.until_idle()
+        self.assertEqual([len(s['results']) for s in summaries], [1, 1])
+        self.assertTrue(self.store.agent_executions(second))
+
+    def test_a_missing_model_does_not_loop_and_is_reported(self):
+        self.auto_approve()
+        self.now = datetime.fromisoformat(self.store.get_action(LOW_WATCH)['recheck_date'] + 'T12:00:00+00:00')
+        self.pipeline.model = False
+        self.assertEqual(len(self.until_idle()), 1)
+        self.assertIn('not available', ex.read_progress(self.dir / 'runs')['waiting'])
+        self.assertEqual(self.store.agent_executions(), [])
+
+    def test_an_interrupted_run_is_recorded_and_done_again(self):
+        self.approve(HIGH_REFRESH)
+        self.store.start_agent_execution(HIGH_REFRESH, 'r', 'x', now='2026-11-01T11:00:00+00:00')
+        self.until_idle()
+        events = [(e['attempt'], e['event']) for e in self.store.agent_executions(HIGH_REFRESH)]
+        self.assertEqual(events[:3], [(1, 'STARTED'), (1, 'RETRY'), (2, 'STARTED')])
+        self.assertIn('interrupted', self.store.agent_executions(HIGH_REFRESH)[1]['note'])
+
+    def test_a_lock_left_by_a_crash_is_replaced(self):
+        folder = self.dir / 'runs'
+        folder.mkdir()
+        (folder / '.running').touch()
+        self.assertTrue(ex.is_running(folder))
+        with self.assertRaises(ex.ExecutionError), ex._single_run(folder):
+            pass
+        old = datetime.now().timestamp() - ex.LOCK_STALE_SECONDS - 5
+        os.utime(folder / '.running', (old, old))
+        self.assertFalse(ex.is_active(folder))
+        with ex._single_run(folder):
+            self.assertTrue(ex.is_running(folder))
+        self.assertFalse((folder / '.running').exists())
+
+
+class ProgressAndResultsTests(Case):
+    def screen(self, render):
+        session = AppSession()
+        render(Recorder(session), self.store, outputs=self.dir / 'runs')
+        return session.text()
+
+    def test_progress_is_shown_while_working_and_the_result_afterwards(self):
+        self.assertIn('No agent results yet', self.screen(execution_ui.render_agent_results))
+        self.approve(HIGH_REFRESH)
+        seen, answer = [], self.pipeline.answer_requests
+
+        def look(cases):
+            seen.append(self.screen(execution_ui.render_agent_results))
+            answer(cases)
+        self.pipeline.answer_requests = look
+        result = self.execute()['results'][0]
+        self.assertIn('The agent is working', seen[0])
+        self.assertIn('● Scan the indicators again', seen[0])
+        after = self.screen(execution_ui.render_agent_results)
+        self.assertNotIn('The agent is working', after)
+        self.assertIn('approved by Aya', after)
+        self.assertIn(escape(result['note']), after)
+        self.assertEqual(self.screen(execution_ui.render_progress), '')
+
+    def test_data_is_downloaded_only_when_the_saved_data_is_too_old(self):
+        for saved, downloads in (('2026-08', True), ('2026-10', False)):   # newest month scanned: two months earlier
+            self.setUp()
+            self.approve(HIGH_REFRESH)
+            self.pipeline.saved_month = saved
+            signal = {'metric': 'resolution_time', 'period': '2026-05-01'}
+            with patch.object(ex, 'stale_metric', return_value=signal):
+                self.execute()
+            self.assertEqual('data' in self.pipeline.calls, downloads, saved)
+            self.assertIn('requests', self.pipeline.calls)
+        self.assertRegex(ex.Pipeline(self.dir, self.store.path, self.config, None).newest_service_month('2026-12'),
+                         r'^20\d\d-\d\d$')
+
+    def test_slow_computers_get_enough_time_for_the_model(self):
+        calls = []
+        pipeline = ex.Pipeline(self.dir, self.store.path, self.config, self.dir / 'b', echo=lambda text: None)
+        with patch.object(pipeline, '_run', lambda step, arguments, accepted=(0,): calls.append(arguments)), \
+                patch.object(pipeline, '_only', side_effect=ex.ExecutionError('no report')):
+            for step in (lambda: pipeline.detect(True), lambda: pipeline.decide('x.json', 'p_1')):
+                with self.assertRaises(ex.ExecutionError):
+                    step()
+        self.assertEqual([c[c.index('--timeout') + 1] for c in calls], [1200, 1200])
+
+    def test_steps_of_the_case_being_decided_and_the_one_waiting(self):
+        action = {**self.store.get_action(LOW_WATCH)}
+        progress = {'step': 'propose', 'group': action['group_id'], 'action_ids': [LOW_WATCH]}
+        self.assertEqual([s for _, s in execution_ui.progress_steps(action, progress)],
+                         ['done', 'done', 'done', 'current'])
+        self.assertEqual([s for _, s in execution_ui.progress_steps(action, {**progress, 'group': 'other'})],
+                         ['done', 'done', 'todo', 'todo'])
+
+    def test_signals_found_by_the_new_scan_are_shown(self):
+        action, path = self.store.get_action(HIGH_REFRESH), self.dir / 'p.json'
+        path.write_text(json.dumps({'problems': [{'group_id': action['group_id'], 'signals': [
+            {'metric': 'resolution_time', 'classification': 'worsening_delay', 'period': '2026-09-01'}]}]}))
+        event = {'outputs': {'problems.json': str(path)}}
+        self.assertEqual(execution_ui.current_signals(event, action), ['resolution time: worsening delay (2026-09)'])
+        self.assertEqual(execution_ui.current_signals(event, {'group_id': 'none'}), [])
+        self.assertIsNone(execution_ui.current_signals({'outputs': None}, action))
 
 
 class FreshnessLimitTests(unittest.TestCase):

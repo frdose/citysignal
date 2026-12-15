@@ -38,15 +38,15 @@ def run_once(args, store, board):
     if args.dry_run:
         show_plan(ex.plan(store, config, retry_blocked=args.retry_blocked, action_ids=args.action))
         return 0
-    summary = ex.execute(store, config, board, args.retry_blocked, args.action, ollama_url=args.ollama_url)
+    summaries = ex.execute_until_idle(store, config, board, args.retry_blocked, args.action, ollama_url=args.ollama_url)
     counts = {}
-    for result in summary['results']:
+    for result in [r for s in summaries for r in s['results']]:
         counts[result['result']] = counts.get(result['result'], 0) + 1
     if not counts:
         print('Nothing was carried out. Use --dry-run to see what each action is waiting for.')
         return 0
     print(f"Completed {counts.get('COMPLETED', 0)}, to retry {counts.get('RETRY', 0)}, "
-          f"blocked {counts.get('BLOCKED', 0)}. Details: {summary['run_directory']}")
+          f"blocked {counts.get('BLOCKED', 0)}. Details: {', '.join(s['run_directory'] for s in summaries if s['run_directory'])}")
     return 2 if counts.get('RETRY') else 0
 
 

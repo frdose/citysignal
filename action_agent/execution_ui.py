@@ -1,21 +1,26 @@
-"""'Agent work' panel of the Action Tracker page: what the agent does itself, and what it is waiting for.
+"""What the app shows about the agent's own work: live progress, the 'Agent work' panel and the results.
 
-The button starts run_citysignal_execute_actions.py in the background. It cannot approve anything: the store
-checks every approval again before the agent starts an action.
+Approving an action the agent can do starts the agent at once (agent_launcher). The panel's button is for tasks that
+became due later or were waiting. Nothing here can approve anything: the store checks every approval again.
 """
 from __future__ import annotations
 
-import os
-import subprocess
-import sys
+import json
+from html import escape
+from pathlib import Path
 
 from action_agent import executor as ex
+from action_agent import timefmt
+from action_agent.action_agent import METRIC_LABELS
 from action_agent.action_store import AGENT_TEMPLATES
+from action_agent.agent_launcher import LOG, start_in_background
 
 WHO_AGENT_AUTOMATIC = 'The agent does this itself; it is low risk and passed every check.'
-WHO_AGENT = 'The agent does this after a manager approves it.'
+WHO_AGENT = 'The agent does this, starting as soon as a manager approves it.'
 WHO_PERSON = 'A person carries this out after approval.'
-LOG = 'latest_run.log'
+RESULTS = {'COMPLETED': ('Completed', '#087C61', '#DDF5EA'), 'RETRY': ('Will try again', '#9A5B00', '#FFF3DB'),
+           'BLOCKED': ('Blocked: needs a manager', '#B42318', '#FDECEC')}
+SHOWN = 10
 
 
 def who_does_it(action):
@@ -25,23 +30,137 @@ def who_does_it(action):
     return WHO_AGENT_AUTOMATIC if action.get('approval_mode') == 'AUTOMATIC' else WHO_AGENT
 
 
-def start_in_background(db, retry_blocked=False, outputs=ex.OUTPUTS):
-    """Start one agent run that keeps going when the page is closed. Its output goes to latest_run.log."""
-    outputs.mkdir(parents=True, exist_ok=True)
-    command = [sys.executable, '-u', str(ex.ROOT / 'run_citysignal_execute_actions.py'), '--db', str(db)]
-    if retry_blocked:
-        command.append('--retry-blocked')
-    flags = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {'start_new_session': True}
-    with (outputs / LOG).open('w', encoding='utf-8') as log:
-        return subprocess.Popen(command, cwd=ex.ROOT, stdout=log, stderr=subprocess.STDOUT,
-                                env={**os.environ, 'PYTHONIOENCODING': 'utf-8'}, **flags)
+def approval_preview(action):
+    """What approving this action without changes leads to."""
+    if action['template_id'] not in AGENT_TEMPLATES:
+        return 'Impact preview: the action moves to the Action Tracker as Not started.'
+    if action['template_id'] in ('recheck_kpis', 'monitor_watch'):
+        return 'Impact preview: the agent carries this out itself on its re-check date.'
+    if action['template_id'] == 'refresh_rerun':
+        return 'Impact preview: the agent carries this out itself once the evidence refresh for this case is done.'
+    return 'Impact preview: the agent starts on this as soon as you save.'
 
 
+# ---------------------------------------------------------------------------------------- live progress
+def progress_steps(action, progress):
+    """[(label, 'done' | 'current' | 'todo')] for one action the agent has started."""
+    steps = ex.TEMPLATE_STEPS[action['template_id']]
+    step = progress.get('step')
+    mine = action['action_id'] in progress.get('action_ids', []) and step in steps
+    if mine and progress.get('group') and progress['group'] != action['group_id']:
+        done, current = steps.index('decide'), None   # another case is being decided first
+    elif mine:
+        done = current = steps.index(step)
+    else:
+        done, current = 0, None
+    return [(ex.STEP_LABELS[s], 'current' if i == current else 'done' if i < done else 'todo')
+            for i, s in enumerate(steps)]
+
+
+def _working_on(store):
+    last = {}
+    for event in store.agent_executions():
+        last[event['action_id']] = event
+    return [(store.get_action(e['action_id']), e) for e in last.values() if e['event'] == 'STARTED']
+
+
+def render_progress(st, store, outputs=ex.OUTPUTS):
+    """Live progress, refreshed every 3 seconds while the agent works. Shows nothing when it is idle."""
+    if not ex.is_active(outputs):
+        return
+
+    def body():
+        if not ex.is_active(outputs):
+            st.rerun()   # finished: redraw the whole page with the results
+            return
+        working = _working_on(store) if ex.is_running(outputs) else []
+        if not working:
+            st.info('The agent is starting…')
+            return
+        progress = ex.read_progress(outputs)
+        for action, event in working:
+            steps = progress_steps(action, progress)
+            done = sum(state == 'done' for _, state in steps)
+            current = next((label for label, state in steps if state == 'current'), 'Waiting for its turn')
+            st.markdown(f"**The agent is working: {ex.LABELS[action['template_id']]}, {action['scope_label']}**")
+            st.progress(done / len(steps), text=f'Step {min(done + 1, len(steps))} of {len(steps)}: {current}')
+            st.caption(' → '.join({'done': '✓ ', 'current': '● ', 'todo': '○ '}[state] + label
+                                  for label, state in steps)
+                       + f" · Started {timefmt.timestamp(event['occurred_at_utc'])}"
+                       + (f", approved by {event['approved_by']}" if event['approval_mode'] == 'HUMAN' else ''))
+    st.fragment(run_every=3)(body)()
+
+
+# ---------------------------------------------------------------------------------------- results
+def finished_work(store):
+    """The latest result of every action the agent has worked on, newest first."""
+    last = {}
+    for event in store.agent_executions():
+        if event['event'] != 'STARTED':
+            last[event['action_id']] = event
+    return sorted(last.values(), key=lambda e: e['event_id'], reverse=True)
+
+
+def current_signals(event, action):
+    """What the agent's new scan found for this case, or None when the run made no scan report."""
+    path = (event.get('outputs') or {}).get('problems.json')
+    try:
+        problems = json.loads(Path(path).read_text(encoding='utf-8'))['problems']
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+    case = next((p for p in problems if p['group_id'] == action['group_id']), None)
+    return [f"{METRIC_LABELS.get(s['metric'], s['metric'])}: {s['classification'].replace('_', ' ')} "
+            f"({str(s['period'])[:7]})" for s in (case or {}).get('signals', [])]
+
+
+def _result_card(store, event):
+    action = store.get_action(event['action_id'])
+    label, color, background = RESULTS[event['event']]
+    signals = current_signals(event, action)
+    found = '' if signals is None else \
+        '<br><strong>Signals now:</strong> ' + (escape('; '.join(signals)) if signals else 'none flagged')
+    approved = f"approved by {event['approved_by']}" if event['approval_mode'] == 'HUMAN' \
+        else 'low risk, approved automatically'
+    folder = (event.get('outputs') or {}).get('run_directory')
+    files = f'<br><span style="color:#8A9BB2;font-size:12px;">Reports: {escape(str(folder))}</span>' if folder else ''
+    return ('<div style="background:#FFFFFF;border:1px solid #DCE6F3;border-radius:14px;padding:16px 20px;'
+            'margin-bottom:12px;color:#29466B;font-size:14px;line-height:1.7;">'
+            '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">'
+            f'<strong style="color:#142B4B;font-size:16px;">{escape(action["final_title"])}</strong>'
+            f'<span style="background:{background};color:{color};border-radius:100px;padding:4px 12px;'
+            f'font-size:12px;font-weight:800;">{label}</span></div>'
+            f'<div style="color:#687D99;font-size:13px;">{escape(ex.LABELS[event["template_id"]])} · '
+            f'{escape(action["scope_label"])} · {escape(timefmt.timestamp(event["occurred_at_utc"]))} · '
+            f'{escape(approved)}</div>'
+            f'<strong>Result:</strong> {escape(event["note"])}{found}{files}</div>')
+
+
+def render_agent_results(st, store, outputs=ex.OUTPUTS):
+    """Outcome Monitoring: what the agent is doing now and what its finished work showed."""
+    st.html('<div class="om-section"><div class="om-section-kicker">Agent Results</div>'
+            '<div class="om-section-title">Work Carried Out by the Agent</div>'
+            '<p class="om-section-sub">Results of the approved tasks the agent did itself. They show what the new '
+            'evidence says; they do not prove that an intervention worked.</p></div>')
+    render_progress(st, store, outputs)
+    results = finished_work(store)
+    if not results:
+        if not ex.is_active(outputs):
+            st.info('No agent results yet. They appear here when the agent finishes an approved task.')
+        return
+    st.html(''.join(_result_card(store, e) for e in results[:SHOWN]))
+    if len(results) > SHOWN:
+        with st.expander(f'Show {len(results) - SHOWN} older result(s)'):
+            st.html(''.join(_result_card(store, e) for e in results[SHOWN:]))
+
+
+# ---------------------------------------------------------------------------------------- Action Tracker panel
 def render_agent_work(st, store, reviewer=None, start=start_in_background, outputs=ex.OUTPUTS):
+    render_progress(st, store, outputs)
     with st.expander('Agent work: actions the agent carries out itself', expanded=False):
-        st.caption('After approval, the agent can refresh evidence, re-run a decision, re-check the KPIs and watch a '
-                   'signal. MEDIUM- and HIGH-risk actions always wait for a manager; only LOW-risk actions that '
-                   'passed every check run without one. It never changes a city service, a budget or staffing.')
+        st.caption('As soon as a manager approves, the agent refreshes evidence, re-runs a decision, re-checks the '
+                   'KPIs or watches a signal. MEDIUM- and HIGH-risk actions always wait for a manager; only LOW-risk '
+                   'actions that passed every check run without one. It never changes a city service, a budget or '
+                   'staffing. Results appear in Outcome Monitoring.')
         try:
             items = ex.plan(store)
         except (ValueError, OSError) as error:
@@ -49,7 +168,10 @@ def render_agent_work(st, store, reviewer=None, start=start_in_background, outpu
             return
         ready = [i for i in items if i['ready']]
         blocked = [i for i in items if i['action']['status'] == 'BLOCKED']
-        running = (outputs / '.running').exists()
+        active = ex.is_active(outputs)
+        waiting = None if active else ex.read_progress(outputs).get('waiting')
+        if waiting and ready:
+            st.warning(waiting + ' Start Ollama, then press the button below.')
         if items:
             st.dataframe([{'Action': ex.LABELS[i['action']['template_id']], 'Scope': i['action']['scope_label'],
                            'Risk': i['action']['risk_level'],
@@ -58,27 +180,16 @@ def render_agent_work(st, store, reviewer=None, start=start_in_background, outpu
         else:
             st.info('There is no open action for the agent.')
         allowed = reviewer is not None and reviewer['role'] != 'viewer'
-        if running:
-            st.info('The agent is working now. Reload this page to see new results.')
-        elif not allowed:
+        if not allowed:
             st.info('Sign in as a manager to start the agent. Viewers have read-only access.')
         if st.button(f'Let the agent do {len(ready)} approved action(s)', type='primary', key='at_agent_run',
-                     disabled=running or not ready or not allowed):
+                     disabled=active or not ready or not allowed):
             start(store.path)
-            st.success('Started. It can take from a few minutes to over an hour; you can leave this page.')
+            st.rerun()
         if blocked and st.button(f'Try {len(blocked)} blocked action(s) again', key='at_agent_retry',
-                                 disabled=running or not allowed):
+                                 disabled=active or not allowed):
             start(store.path, retry_blocked=True)
-            st.success('Started.')
-        finished = [e for e in store.agent_executions() if e['event'] != 'STARTED'][-10:]
-        if finished:
-            st.markdown('**Latest results**')
-            st.dataframe([{'When (UTC)': e['occurred_at_utc'][:16].replace('T', ' '),
-                           'Action': ex.LABELS[e['template_id']],
-                           'Scope': store.get_action(e['action_id'])['scope_label'],
-                           'Result': {'COMPLETED': 'Completed', 'RETRY': 'Will try again', 'BLOCKED': 'Blocked'}[e['event']],
-                           'Approved by': e['approved_by'], 'What happened': e['note']} for e in reversed(finished)],
-                         width='stretch', hide_index=True)
+            st.rerun()
         log = outputs / LOG
         if log.exists():
             text = log.read_text(encoding='utf-8', errors='replace').strip()

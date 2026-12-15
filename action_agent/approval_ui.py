@@ -16,6 +16,7 @@ from action_agent import timefmt
 from action_agent import ui_components as ui
 from action_agent.action_store import (APPROVED, MIN_PASSWORD, REVIEWABLE, ROLES, TEAM, TRANSITIONS, ActionStore,
                                        ReviewError)
+from action_agent.agent_launcher import start_after_approval
 from action_agent.ui_theme import css
 from intelligence import ui_insights
 from intelligence.ui_pages import CSS as intelligence_css
@@ -437,7 +438,8 @@ def render_decision_panel(st, store, action, reviewer):
         st.session_state.pop('confirm_' + key, None)
         flash(st, 'success', f"{CONFIRM_LABELS[pending['decision']].replace('Confirm ', '').capitalize()} recorded for "
                              f"“{result['final_title']}” → {ui.REVIEW_LABELS[result['review_status']][0]}"
-                             + (' · now in the Action tracker as Not started.' if result['status'] else '.'))
+                             + (' · now in the Action tracker as Not started. ' if result['status'] else '. ')
+                             + (start_after_approval(store, result) or ''))
         st.rerun()
         return result
     if c2.button('Back', key='back_' + key):

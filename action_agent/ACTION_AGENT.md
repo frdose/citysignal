@@ -43,7 +43,15 @@ python .\run_citysignal_execute_actions.py --retry-blocked   # also try blocked 
 python .\run_citysignal_execute_actions.py --every 60        # keep checking every 60 minutes
 ```
 
-The Action Tracker page has the same thing under **Agent work**.
+**Starting.** Approving an action in the app, by Gmail reply or with `run_citysignal_action_review.py review` starts
+the agent at once when the action is ready (`agent_launcher.start_after_approval`). If the agent is busy, it takes
+the new action right after its current work. Re-checks and watches wait for their date; start them with the button
+under **Agent work** in the Action Tracker, or keep `--every 60` running. `"start_on_approval": false` in
+`execution_config.json`, or `CITYSIGNAL_AGENT_AUTOSTART=off`, switches the automatic start off.
+
+**Progress and results.** The Action Tracker and Outcome Monitoring show the current step, refreshed every 3 seconds
+(from `execution_outputs/progress.json`). Finished work is listed in Outcome Monitoring under **Work Carried Out by
+the Agent**. If the computer stops during a run, the next run records that attempt as interrupted and starts again.
 
 **Approval rules.** `ActionStore.start_agent_execution()` is the only way an action can start. It reads the audit
 tables, not just the action's status:
@@ -55,7 +63,7 @@ tables, not just the action's status:
 * New decisions create new *proposed* actions. They go through the same approval again.
 
 **Results.** Each attempt is added to `agent_executions`, a table that cannot be edited or deleted: who approved
-it, when it started, how it ended and which reports it produced. A failed attempt is tried again after 24 hours,
+it, when it started, how it ended and which reports it produced. A failed attempt can be tried again after 24 hours,
 up to 3 times, then marked Blocked and escalated to a manager. Reports are saved in
 `action_agent/execution_outputs/<run>/`, apart from the full pipeline runs. The Verification Agent checks that
 every action the agent started was allowed and approved beforehand.

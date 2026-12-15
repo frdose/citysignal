@@ -303,7 +303,7 @@ def run_app(session, page, workdir, action_db, data_root, values=None, clicks=()
            'CIVICPULSE_DATA_DIR': str(data_root),
            'CITYSIGNAL_DB': str(Path(workdir) / 'citysignal.db'),
            'CITYSIGNAL_LEGACY_PROTOTYPE_DB': str(Path(workdir) / 'missing-prototype.db'),
-           'CITYSIGNAL_AGENT_BUS': 'off',
+           'CITYSIGNAL_AGENT_BUS': 'off', 'CITYSIGNAL_AGENT_AUTOSTART': 'off',
            'CITYSIGNAL_GMAIL_ENV': str(Path(workdir) / 'no-gmail.env'), 'CITYSIGNAL_MANAGER_EMAILS': '',
            'CITYSIGNAL_GMAIL_CLIENT_SECRET': '', 'CITYSIGNAL_GMAIL_TOKEN': str(Path(workdir) / 'no-token.json')}
     session.values = {**({'Navigate': page} if page else {}), **(values or {})}

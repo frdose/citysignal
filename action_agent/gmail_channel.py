@@ -40,6 +40,7 @@ from email.utils import formataddr, make_msgid, parseaddr
 from pathlib import Path
 
 from action_agent.action_store import REVIEWABLE, ReviewError
+from action_agent.agent_launcher import start_after_approval
 from action_agent.feasibility import FEASIBILITY_LABELS, PROVENANCE, money
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -585,10 +586,12 @@ def process_replies(store, client, settings, now=None):
             continue
         store.record_inbound(message_id, 'APPLIED', command=decision, case_ref=case_ref, action_id=action_id,
                              detail=updated['review_status'], **common)
+        agent_note = start_after_approval(store, updated)
+        agent_line = f'{agent_note}\n' if agent_note else ''
         _reply(store, client, 'CONFIRMATION', sender, 'Re: ' + subject,
                f'Recorded: {decision} for {case_ref} by {reviewer["name"]} '
                f'({updated["review_status"].replace("_", " ").lower()}).\n'
-               f'Action: {updated["final_title"]}\nComment: {comment}\n\nOpen the case: {settings.case_link(case_ref)}',
+               f'Action: {updated["final_title"]}\nComment: {comment}\n{agent_line}\nOpen the case: {settings.case_link(case_ref)}',
                message_id, rfc_id, thread, action_id, case_ref)
         results.append((message_id, 'APPLIED', updated['review_status']))
     return results
