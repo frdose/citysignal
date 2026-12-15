@@ -26,6 +26,7 @@ ACTION_TABLES = (
     "reviewer_contact_events",
     "sign_in_events",
     "signal_responses",
+    "agent_executions",
 )
 
 

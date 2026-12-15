@@ -1,0 +1,16 @@
+review_priority_rank,problem_id,group_id,decision,risk_level,quality,review_role,agent_status,execution_status
+1,p_a5d0eaed5a3cac42,agency=DOT,INVESTIGATE,MEDIUM,sufficient_for_review,operational_manager,completed,not_configured
+2,p_5e939f0a4861c505,complaint_type=ILLEGAL PARKING | borough_analysis=STATEN ISLAND,MONITOR,LOW,sufficient_for_review,operational_manager,completed,not_configured
+3,p_875d4c2a52cc491c,complaint_type=ILLEGAL PARKING | borough_analysis=BROOKLYN,MONITOR,LOW,sufficient_for_review,operational_manager,completed,not_configured
+4,p_a74c4052e9e9b424,complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND,MONITOR,LOW,sufficient_for_review,operational_manager,completed,not_configured
+5,p_d3bdb6b375d95edb,complaint_type=MISSED COLLECTION | borough_analysis=QUEENS,MONITOR,LOW,sufficient_for_review,operational_manager,completed,not_configured
+6,p_e8bf410d2ce520f7,agency=DPR,MONITOR,LOW,sufficient_for_review,operational_manager,completed,not_configured
+7,p_3a760624c4f9ab89,complaint_type=ILLEGAL PARKING | borough_analysis=BRONX,REFRESH_EVIDENCE,HIGH,historical_only,operational_manager,completed,not_configured
+8,p_87cc9ab62d49066d,complaint_type=ILLEGAL PARKING,REFRESH_EVIDENCE,HIGH,historical_only,operational_manager,completed,not_configured
+9,p_9f5acba4523d329f,complaint_type=MISSED COLLECTION,REFRESH_EVIDENCE,HIGH,historical_only,operational_manager,completed,not_configured
+10,p_e972bd9089b4c871,complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN,REFRESH_EVIDENCE,HIGH,historical_only,operational_manager,completed,not_configured
+11,p_3a98eb61653ef29c,borough_analysis=MANHATTAN,REFRESH_EVIDENCE,MEDIUM,historical_only,operational_manager,completed,not_configured
+12,p_4fcbc6ce61a81b68,complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS,REFRESH_EVIDENCE,MEDIUM,historical_only,operational_manager,completed,not_configured
+13,p_ce1aa7828f862e07,complaint_type=HEAT/HOT WATER | borough_analysis=MANHATTAN,REFRESH_EVIDENCE,MEDIUM,historical_only,operational_manager,completed,not_configured
+14,p_e038919f4028d1ae,complaint_type=HEAT/HOT WATER | borough_analysis=QUEENS,REFRESH_EVIDENCE,MEDIUM,historical_only,operational_manager,completed,not_configured
+15,p_e6a4f9cd323c0eff,complaint_type=MISSED COLLECTION | borough_analysis=BRONX,REFRESH_EVIDENCE,MEDIUM,historical_only,operational_manager,completed,not_configured

@@ -512,7 +512,9 @@ def plan_decision(record, report, config, as_of):
     case = ad.build_case(record, report, config['minimum_survey_responses'], AGENCY_BY_COMPLAINT)
     signals = record.get('signals') or problem.get('signals') or []
     views = case['views']
-    max_age = report.get('policy', {}).get('configuration', {}).get('max_observation_age_days', 90)
+    policy = report.get('policy', {}).get('configuration', {})
+    max_age = {m: policy.get('max_observation_age_days_by_metric', {}).get(m, policy.get('max_observation_age_days', 90))
+               for m in METRIC_LABELS}
     metric_names = list(dict.fromkeys(METRIC_LABELS.get(s['metric'], s['metric']) for s in signals))
     today = as_of.date()
     recheck = today + timedelta(days=config['recheck_days'][decision])
@@ -607,7 +609,7 @@ def plan_decision(record, report, config, as_of):
                 label = METRIC_LABELS.get(stale['metric'], stale['metric'])
                 stale_text = (f'The {label} signal was last observed for {_month(stale["period"])}, '
                               f'{stale.get("age_days", "unknown")} days before the decision, beyond the '
-                              f'{max_age}-day freshness limit.')
+                              f'{max_age.get(stale["metric"], 90)}-day freshness limit.')
             refs = [i for s in signals if s['metric'] == stale.get('metric') for i in s['evidence_ids']]
             add('refresh_metric', 'refresh:' + str(stale.get('metric')) + ':' + str(stale.get('period')), None,
                 {'stale_detail': stale_text, 'metric_label': label}, list(dict.fromkeys(refs)) or cited)
@@ -795,8 +797,9 @@ def publish(report, input_report, destination):
     lines = ['# Phase 5b Action Agent - Proposed Actions', '', f"Run: `{report['run_id']}`", '',
              f"Status: **{report['status']}** | Decisions: **{report['coverage']['decisions']}** | "
              f"Actions: **{report['coverage']['actions']}** | Acceptance: **{report['acceptance']['status']}**", '',
-             '**All actions are proposals awaiting manager review. Approval records a management decision only; '
-             'no action is executed automatically.**', '',
+             '**All actions are proposals awaiting manager review, and this report carries out none of them: '
+             'no action is executed automatically by the planning step. Once approved, analysis tasks (refresh '
+             'evidence, re-run, re-check, watch) can be carried out by the agent; people do everything else.**', '',
              '## Review queue', '', '| Rank | Priority | Scope | Action | Risk | Decision | Approver |',
              '| --- | --- | --- | --- | --- | --- | --- |']
     for a in report['actions']:

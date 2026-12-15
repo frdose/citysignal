@@ -4,11 +4,14 @@ All approval logic lives here, independent of any user interface, so the Streaml
 approval app, the command-line tool and a future Stage 6 dashboard share one set of
 rules. Guarantees enforced by the database itself, not only by this code:
 
-* action execution can never be enabled (CHECK constraints);
+* real-world execution can never be enabled (CHECK constraints): no city service, budget or staff is changed;
 * reviews, status events and escalations are append-only (triggers block UPDATE/DELETE);
 * an action has an implementation status only once it has been approved.
 
-Approving an action records a management decision. Nothing here contacts an external
+Approving an action records a management decision. Four analysis tasks (AGENT_TEMPLATES: refresh evidence,
+re-run the decision, re-check KPIs, watch a signal) can then be carried out by the Action Agent itself.
+start_agent_execution() is the only way in: it needs a recorded manager approval, or the LOW-risk automatic
+approval, and logs every attempt in the append-only agent_executions table. Nothing here contacts an external
 system, sends a message or changes any agency data.
 """
 from __future__ import annotations
@@ -286,6 +289,13 @@ UPDATE_STATUS_LABELS = {'PENDING': 'Not started', 'IN_PROGRESS': 'In progress', 
 INBOUND_OUTCOMES = ('APPLIED', 'UNAUTHORIZED', 'INVALID', 'UNKNOWN_CASE', 'NOT_REVIEWABLE', 'REJECTED_BY_RULES',
                     'IGNORED')
 AUTO_ACTOR = 'CitySignal approval policy'
+AGENT_ACTOR = 'CitySignal Action Agent'
+# The only proposed actions the agent may carry out itself: analysis inside CitySignal. Everything else is a
+# manager's job. Configuration can shorten this list, never extend it.
+AGENT_TEMPLATES = ('refresh_metric', 'refresh_rerun', 'recheck_kpis', 'monitor_watch')
+AGENT_EVENTS = ('STARTED', 'COMPLETED', 'RETRY', 'BLOCKED')
+AGENT_MAX_ATTEMPTS = 5        # hard ceiling; execution_config.json normally sets a lower one
+AGENT_LEASE_HOURS = 12        # a run that never reported back may be started again after this long
 OPERATIONS_SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS case_refs (
     seq INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -408,11 +418,33 @@ CREATE TABLE IF NOT EXISTS signal_responses (
     responded_at_utc TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS ix_signal_responses ON signal_responses(signal_id, response_id);
+
+CREATE TABLE IF NOT EXISTS agent_executions (
+    event_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    action_id TEXT NOT NULL REFERENCES actions(action_id),
+    template_id TEXT NOT NULL CHECK (template_id IN ({_role_list(AGENT_TEMPLATES)})),
+    attempt INTEGER NOT NULL CHECK (attempt BETWEEN 1 AND {AGENT_MAX_ATTEMPTS}),
+    event TEXT NOT NULL CHECK (event IN ({_role_list(AGENT_EVENTS)})),
+    execution_run TEXT NOT NULL,
+    risk_level TEXT NOT NULL,
+    approval_mode TEXT NOT NULL CHECK (approval_mode IN ('HUMAN', 'AUTOMATIC')),
+    approved_by TEXT NOT NULL,
+    approved_role TEXT NOT NULL,
+    approved_at_utc TEXT NOT NULL,
+    note TEXT NOT NULL,
+    outputs_json TEXT,
+    occurred_at_utc TEXT NOT NULL,
+    CHECK (approval_mode = 'HUMAN' OR risk_level = 'LOW')
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_agent_attempt_start ON agent_executions(action_id, attempt)
+    WHERE event = 'STARTED';
+CREATE UNIQUE INDEX IF NOT EXISTS ux_agent_attempt_end ON agent_executions(action_id, attempt)
+    WHERE event <> 'STARTED';
 """
 
 APPEND_ONLY = ('action_reviews', 'action_status_events', 'escalations', 'reviewer_events',
                'action_assessments', 'decision_log', 'inbound_emails', 'reviewer_contact_events', 'sign_in_events',
-               'signal_responses')
+               'signal_responses', 'agent_executions')
 TRIGGERS = ''.join(f"""
 CREATE TRIGGER IF NOT EXISTS {table}_no_update BEFORE UPDATE ON {table}
 BEGIN SELECT RAISE(ABORT, '{table} is an append-only audit table'); END;
@@ -487,6 +519,7 @@ POWERBI_EXPORTS = {
     'fact_action_assessments.csv': ('SELECT assessment_id, action_id, route, feasibility, budget_status, estimated_cost,'
                                     ' alternative_status, missing_count, config_sha256, assessed_at_utc'
                                     ' FROM action_assessments ORDER BY assessment_id'),
+    'fact_agent_executions.csv': 'SELECT * FROM agent_executions ORDER BY event_id',
 }
 
 
@@ -1290,7 +1323,7 @@ class ActionStore:
     def review_action(self, action_id, decision, reviewer_name, comment, modified_title=None,
                       modified_description=None, deferred_until=None, owner=None, due_date=None, now=None,
                       channel='app', source_message_id=None):
-        """Record one manager decision. Approval records intent only; nothing is executed.
+        """Record one manager decision. Approval records intent; only the agent's own analysis tasks follow from it.
 
         `channel` says where the decision was made (app, cli or gmail); the same rules apply to all."""
         if channel not in CHANNELS or channel == 'system':
@@ -1360,7 +1393,10 @@ class ActionStore:
                 con.execute('INSERT INTO action_status_events (action_id, from_status, to_status, actor_name,'
                             ' actor_role, note, owner, due_date, occurred_at_utc) VALUES (?,?,?,?,?,?,?,?,?)',
                             (action_id, None, 'PENDING', reviewer['name'], reviewer['role'],
-                             'Approved for tracking. No action is executed automatically.', owner, due, now))
+                             'Approved. The Action Agent may now carry out this analysis task.'
+                             if result == 'APPROVED' and action['template_id'] in AGENT_TEMPLATES else
+                             'Approved for tracking. People carry out this action; the agent does not.',
+                             owner, due, now))
             changes = None
             if decision == 'MODIFY':
                 changes = {'title': [action['final_title'], title], 'description': [action['final_description'],
@@ -1481,7 +1517,7 @@ class ActionStore:
         for email, why in self._update_recipients(con, action['owner']):
             body = '\n'.join(lines + ['', f'You receive this because {why}.',
                                       'This is a notice only: replies to it are not processed. '
-                                      'CitySignal records decisions and progress; it does not execute any action.'])
+                                      'CitySignal only carries out approved analysis tasks; it never changes a city service.'])
             con.execute('INSERT INTO notifications (action_id, case_ref, kind, recipient, subject, status, body,'
                         ' created_at_utc) VALUES (?,?,?,?,?,?,?,?)',
                         (action_id, ref, 'ACTION_UPDATE', email, subject, 'QUEUED', body, now))
@@ -1601,7 +1637,7 @@ class ActionStore:
                 con.execute('INSERT INTO action_status_events (action_id, from_status, to_status, actor_name,'
                             ' actor_role, note, owner, due_date, occurred_at_utc) VALUES (?,?,?,?,?,?,?,?,?)',
                             (action_id, None, 'PENDING', AUTO_ACTOR, 'system',
-                             note + '. Visible to managers; no intervention is executed by CitySignal.', None, due, now))
+                             note + '. Visible to managers. CitySignal changes no city service.', None, due, now))
                 self._log_decision(con, action, 'AUTO_APPROVE', 'AUTOMATIC', 'system', AUTO_ACTOR, 'system',
                                    'APPROVED', 'PENDING', note, rules=rules, now=now)
                 self._queue_action_update(con, action_id, 'Approved automatically by the CitySignal approval policy '
@@ -1829,6 +1865,152 @@ class ActionStore:
             'to_status': new_status, 'actor_role': actor['role'], 'updated_at_utc': now,
             'summary': f"Action {new_status} (was {current}): {action['final_title']}"})
         return self.get_action(action_id)
+
+    # ------------------------------------------------------------------ actions carried out by the agent
+    def _agent_gate(self, con, action_id, templates, max_attempts, retry_blocked, now):
+        """Why the agent may not start this action now, or (None, authority, action, attempt).
+
+        The approval is read from the audit tables, not only from the action row."""
+        def no(reason):
+            return reason, None, None, None
+        row = con.execute('SELECT a.*, d.superseded_by_phase5_run FROM actions a JOIN decisions d'
+                          ' ON d.decision_key = a.decision_key WHERE a.action_id = ?', (action_id,)).fetchone()
+        if row is None:
+            return no('Unknown action: ' + str(action_id))
+        action = dict(row)
+        if action['template_id'] not in AGENT_TEMPLATES or action['template_id'] not in templates:
+            return no('People carry out this kind of action, not the agent')
+        if action['superseded_by_phase5_run']:
+            return no('A newer decision replaced the one this action belongs to')
+        if action['review_status'] == 'APPROVED_MODIFIED':
+            return no('A manager changed the wording of this action, so a person carries it out')
+        if action['review_status'] != 'APPROVED':
+            return no('Waiting for manager approval')
+        if action['approval_mode'] == 'AUTOMATIC':
+            log = con.execute("SELECT * FROM decision_log WHERE action_id = ? AND decision = 'AUTO_APPROVE'"
+                              ' ORDER BY log_id DESC LIMIT 1', (action_id,)).fetchone()
+            rules = json.loads(log['rules_json'] or '[]') if log else []
+            if action['risk_level'] != 'LOW' or action['escalation_required']:
+                return no('Only LOW-risk actions may run without a manager\'s approval')
+            if not rules or not all(r.get('passed') is True for r in rules):
+                return no('The automatic approval has no complete record of passed checks')
+            authority = {'mode': 'AUTOMATIC', 'by': log['decision_maker'], 'role': 'system',
+                         'at': log['occurred_at_utc']}
+        else:
+            review = con.execute('SELECT * FROM action_reviews WHERE action_id = ? ORDER BY review_id DESC LIMIT 1',
+                                 (action_id,)).fetchone()
+            needed = effective_required_role(action['required_role'], action['risk_level'])
+            if review is None or review['resulting_review_status'] != 'APPROVED':
+                return no('There is no recorded manager approval')
+            if not self.can_review(review['reviewer_role'], needed):
+                return no('The approval was not given by a senior enough manager')
+            authority = {'mode': 'HUMAN', 'by': review['reviewer_name'], 'role': review['reviewer_role'],
+                         'at': review['reviewed_at_utc']}
+        last = con.execute('SELECT * FROM agent_executions WHERE action_id = ? ORDER BY event_id DESC LIMIT 1',
+                           (action_id,)).fetchone()
+        status = action['status']
+        if status in ('COMPLETED', 'CANCELLED'):
+            return no('This action is already ' + status.lower())
+        if status in ('IN_PROGRESS', 'BLOCKED'):
+            event = con.execute('SELECT actor_role FROM action_status_events WHERE action_id = ?'
+                                ' ORDER BY event_id DESC LIMIT 1', (action_id,)).fetchone()
+            if last is None or event['actor_role'] != 'system':
+                return no('A manager is handling this action')
+            if status == 'BLOCKED' and not retry_blocked:
+                return no('The agent could not complete this action; a manager can ask it to try again')
+        if last is not None and last['event'] == 'STARTED':
+            hours = (datetime.fromisoformat(now) - datetime.fromisoformat(last['occurred_at_utc'])).total_seconds() / 3600
+            if hours < AGENT_LEASE_HOURS:
+                return no('The agent is already working on this action')
+        attempt = (last['attempt'] if last else 0) + 1
+        if attempt > min(max_attempts, AGENT_MAX_ATTEMPTS):
+            return no(f'The agent has used all {attempt - 1} attempts')
+        return None, authority, action, attempt
+
+    def agent_readiness(self, action_id, templates=AGENT_TEMPLATES, max_attempts=AGENT_MAX_ATTEMPTS,
+                        retry_blocked=False, now=None):
+        """Read-only: None when the agent may start this action now, otherwise the reason it may not."""
+        with self._connect() as con:
+            return self._agent_gate(con, action_id, templates, max_attempts, retry_blocked, now or utc_now())[0]
+
+    def start_agent_execution(self, action_id, execution_run, note, templates=AGENT_TEMPLATES,
+                              max_attempts=AGENT_MAX_ATTEMPTS, retry_blocked=False, now=None):
+        """Check the approval and claim the action for the agent, in one transaction. Returns the attempt number."""
+        note = _clean(note, 'Note')
+        now = now or utc_now()
+        with self._transaction() as con:
+            reason, authority, action, attempt = self._agent_gate(con, action_id, templates, max_attempts,
+                                                                  retry_blocked, now)
+            if reason:
+                raise PermissionDenied(reason)
+            self._agent_event(con, action, attempt, 'STARTED', execution_run, authority, note, None, now)
+            if action['status'] != 'IN_PROGRESS':
+                self._agent_status(con, action, 'IN_PROGRESS', note, now)
+        if action['status'] != 'IN_PROGRESS':
+            self._agent_broadcast(action, 'IN_PROGRESS', now)
+        return attempt
+
+    def finish_agent_execution(self, action_id, attempt, event, note, outputs=None, now=None):
+        """Record how an attempt ended: COMPLETED, BLOCKED (a manager must look) or RETRY (the agent tries again)."""
+        if event not in AGENT_EVENTS[1:]:
+            raise ReviewError('An attempt ends as ' + ', '.join(AGENT_EVENTS[1:]))
+        note = _clean(note, 'Note')
+        now = now or utc_now()
+        changed = False
+        with self._transaction() as con:
+            start = con.execute('SELECT * FROM agent_executions WHERE action_id = ? ORDER BY event_id DESC LIMIT 1',
+                                (action_id,)).fetchone()
+            if start is None or start['event'] != 'STARTED' or start['attempt'] != attempt:
+                raise ReviewError('This attempt is not running')
+            action = dict(con.execute('SELECT * FROM actions WHERE action_id = ?', (action_id,)).fetchone())
+            authority = {'mode': start['approval_mode'], 'by': start['approved_by'], 'role': start['approved_role'],
+                         'at': start['approved_at_utc']}
+            self._agent_event(con, action, attempt, event, start['execution_run'], authority, note, outputs, now)
+            # A manager may have closed the action while the agent was working: their status wins.
+            if event != 'RETRY' and action['status'] == 'IN_PROGRESS':
+                changed = True
+                self._agent_status(con, action, event, note, now)
+                self._queue_action_update(con, action_id, f'{UPDATE_STATUS_LABELS[event]} by the {AGENT_ACTOR}.',
+                                          note, now)
+                if event == 'BLOCKED':
+                    to_role = 'strategic_manager' if action['risk_level'] == 'HIGH' else action['required_role']
+                    con.execute('INSERT OR IGNORE INTO escalations (action_id, reason_code, reason, to_role,'
+                                ' created_at_utc) VALUES (?, ?, ?, ?, ?)',
+                                (action_id, 'ACTION_BLOCKED', f'Blocked by {AGENT_ACTOR}: {note}', to_role, now))
+        if changed:
+            self._agent_broadcast(action, event, now)
+        return self.get_action(action_id)
+
+    def agent_executions(self, action_id=None):
+        rows = self._rows('SELECT * FROM agent_executions' + (' WHERE action_id = ?' if action_id else '')
+                          + ' ORDER BY event_id', (action_id,) if action_id else ())
+        return [self._decode(row) for row in rows]
+
+    def _agent_event(self, con, action, attempt, event, execution_run, authority, note, outputs, now):
+        con.execute('INSERT INTO agent_executions (action_id, template_id, attempt, event, execution_run, risk_level,'
+                    ' approval_mode, approved_by, approved_role, approved_at_utc, note, outputs_json, occurred_at_utc)'
+                    ' VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                    (action['action_id'], action['template_id'], attempt, event, execution_run, action['risk_level'],
+                     authority['mode'], authority['by'], authority['role'], authority['at'], note,
+                     json.dumps(outputs) if outputs else None, now))
+
+    def _agent_status(self, con, action, status, note, now):
+        if status not in TRANSITIONS[action['status']]:
+            raise ReviewError(f"Cannot move from {action['status']} to {status}")
+        updated = con.execute('UPDATE actions SET status = ?, updated_at_utc = ? WHERE action_id = ? AND status = ?',
+                              (status, now, action['action_id'], action['status']))
+        if updated.rowcount != 1:
+            raise ReviewError('Action changed during update; reload and try again')
+        con.execute('INSERT INTO action_status_events (action_id, from_status, to_status, actor_name, actor_role,'
+                    ' note, owner, due_date, occurred_at_utc) VALUES (?,?,?,?,?,?,?,?,?)',
+                    (action['action_id'], action['status'], status, AGENT_ACTOR, 'system', note, action['owner'],
+                     action['due_date'], now))
+
+    def _agent_broadcast(self, action, status, now):
+        self._broadcast('action_status', action, {
+            'action_id': action['action_id'], 'problem_id': action['problem_id'], 'from_status': action['status'],
+            'to_status': status, 'actor_role': 'system', 'updated_at_utc': now,
+            'summary': f"Action {status} by the Action Agent: {action['final_title']}"}, sender='action_agent')
 
     def refresh_escalations(self, today=None, now=None):
         """Record overdue reviews of HIGH-risk or P1 actions. Records only; nobody is contacted."""

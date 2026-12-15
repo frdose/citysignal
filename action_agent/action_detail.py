@@ -199,6 +199,14 @@ def join(items):
     return ', '.join(items[:-1]) + ' and ' + items[-1]
 
 
+def age_limit_text(stale, limits):
+    """'125-day', or '125-day and 100-day' when the stale metrics have different freshness limits."""
+    if not isinstance(limits, dict):
+        return f'{limits}-day'
+    days = sorted({limits[s['metric']] for s in stale if s.get('metric') in limits}) or [limits['request_volume']]
+    return join([f'{d}-day' for d in days])
+
+
 def date_label(iso):
     day = date.fromisoformat(iso)
     return f"{day.day} {day.strftime('%b %Y')}"
@@ -835,7 +843,7 @@ def build_detail(case, action, template_id, config, decision, risk, quality, ass
                              f'{month_long(s["period"])}, {s.get("age_days", "an unknown number of")} days before the '
                              f'decision')
         summary = (f'For {scope["subject"]}, {join(parts) or "the evidence is historical"}, beyond the '
-                   f'{max_age_days}-day freshness limit. The Decision Agent therefore recorded Refresh evidence. ')
+                   f'{age_limit_text(stale, max_age_days)} freshness limit. The Decision Agent therefore recorded Refresh evidence. ')
         if risk == 'HIGH':
             summary += ('The provisional risk is HIGH, but the policy does not allow escalation on historical '
                         'evidence; escalation can only follow a current decision. ')
@@ -1032,7 +1040,7 @@ def build_detail(case, action, template_id, config, decision, risk, quality, ass
                         'evidence': 'New Phase 5 decision ID linked to this action'})
     elif template_id == 'refresh_metric':
         success.append({'measure': 'Evidence freshness', 'how': 'Re-run Stage 3 and Phase 4 on current data',
-                        'target': f'An observation within the {max_age_days}-day freshness limit', 'by': due,
+                        'target': f'An observation within the {age_limit_text(assessment.get("stale_signals", []), max_age_days)} freshness limit', 'by': due,
                         'evidence': 'New Phase 4 run ID recorded in the completion note'})
     elif template_id in ('data_integrity', 'decision_required'):
         success.append({'measure': 'Decision completed', 'how': 'Re-run Phase 5 after the fix',

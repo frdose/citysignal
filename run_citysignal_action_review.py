@@ -11,7 +11,7 @@ Examples:
   python run_citysignal_action_review.py review a_1234abcd --decision APPROVE --reviewer Aya --comment "..."
   python run_citysignal_action_review.py status a_1234abcd --to IN_PROGRESS --actor Aya --note "..."
   python run_citysignal_action_review.py export-powerbi --out action_agent/powerbi_exports
-Approval records a management decision only; no action is executed.
+This command records a management decision; run_citysignal_execute_actions.py does the approved agent tasks.
 Times are stored in UTC and shown in Dubai and New York.
 """
 from __future__ import annotations

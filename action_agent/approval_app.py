@@ -4,7 +4,7 @@ Run from the CitySignalAA folder:
     streamlit run action_agent/approval_app.py
 Optional: set CITYSIGNAL_DB to choose the shared database location.
 
-Reads and writes the action tables in the shared CitySignal database. Approval never executes an action.
+Reads and writes the action tables in the shared CitySignal database. This app records decisions and carries out none of them.
 """
 from __future__ import annotations
 

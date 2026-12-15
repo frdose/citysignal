@@ -30,8 +30,10 @@ Output: `verification_agent/verification_outputs/<run-id>/report.md`,
 5. **Grounding**: every number an LLM wrote (Phase 4 interpretations, Phase 5
    rationales, action texts, scan summaries) must appear in that case's evidence.
 6. **Rules**: selection = lowest validation MAE; beats naive baselines; only
-   allowed decisions; required evidence cited; nothing executed; approvals by a
-   senior-enough role, each with an audit row; legal status transitions; overdue
+   allowed decisions; required evidence cited; no real-world execution; tasks
+   done by the agent were allowed and approved before they started; approvals by a
+   senior-enough role with a review row, or automatically for LOW risk with every
+   rule passed in the decision log; legal status transitions; overdue
    HIGH/P1 reviews escalated; survey months under 30 responses never judged.
 7. **Lineage and freshness**: each stage ran after the outputs it depends on,
    used the newest upstream report, and is recent.

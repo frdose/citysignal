@@ -10,7 +10,7 @@
     python run_citysignal_operations.py history CASE-001
 
 Automatic approval follows action_agent/operations_config.json; HIGH-risk actions always need a
-human. CitySignal records decisions and sends emails; it never executes an intervention.
+human. CitySignal records decisions and sends emails; it never changes a city service.
 """
 from __future__ import annotations
 

@@ -456,7 +456,7 @@ def _story(data, st, width):
                'first (python run_citysignal_action_agent.py).', st['body']))
     else:
         add(_p(f'{len(a["pending"])} actions awaiting a decision (pending review or deferred), highest priority first. '
-               'Approval records a management decision only; CitySignal executes nothing.', st['body']))
+               'Once approved, the agent can do its own analysis tasks; people do everything else.', st['body']))
         if a['pending']:
             shown = a['pending'][:15]
             add(_table(['Priority', 'Risk', 'Action', 'Status', 'Decided by role'],

@@ -225,6 +225,86 @@ def latest_dir(pattern_root: Path, filename: str, require: Callable[[Path], bool
 
 
 # ---------------------------------------------------------------------- verifier
+APPROVED_STATUSES = ("APPROVED", "APPROVED_MODIFIED")
+HUMAN_APPROVERS = ("operational_manager", "tactical_manager", "strategic_manager")
+
+
+def audit_approvals(actions: list[dict[str, Any]], reviews: list[dict[str, Any]],
+                    decision_log: list[dict[str, Any]], roles: dict[str, int]) -> tuple[list[str], list[str], int]:
+    """Check the audit trail of every approved action: (unauthorised, unrecorded, automatic approvals).
+
+    A manager's approval is recorded in action_reviews. An automatic approval is recorded only in decision_log,
+    and is valid only for a LOW-risk, non-escalated action whose logged approval rules all passed."""
+    unauthorised, unrecorded, automatic = [], [], 0
+    for action in actions:
+        if action["review_status"] not in APPROVED_STATUSES:
+            continue
+        action_id = action["action_id"]
+        if action.get("approval_mode") == "AUTOMATIC":
+            automatic += 1
+            if action["risk_level"] != "LOW" or action.get("escalation_required"):
+                unauthorised.append(f"{action_id}: automatic approval of a {action['risk_level']}-risk "
+                                    "or escalated action")
+            entries = [e for e in decision_log if e["action_id"] == action_id and e["decision"] == "AUTO_APPROVE"
+                       and e["new_review_status"] == action["review_status"]]
+            if not entries:
+                unrecorded.append(action_id)
+            elif not any(_all_rules_passed(e.get("rules_json")) for e in entries):
+                unauthorised.append(f"{action_id}: automatic approval without every rule passed")
+            continue
+        approving = [r for r in reviews if r["action_id"] == action_id
+                     and r["resulting_review_status"] == action["review_status"]]
+        if not approving:
+            unrecorded.append(action_id)
+        for review in approving:
+            role = review["reviewer_role"]
+            if role not in HUMAN_APPROVERS or roles[role] < roles[action["required_role"]]:
+                unauthorised.append(f"{action_id}: {role} approved a {action['required_role']} action")
+    return unauthorised, unrecorded, automatic
+
+
+def audit_executions(executions: list[dict[str, Any]], actions: list[dict[str, Any]], reviews: list[dict[str, Any]],
+                     decision_log: list[dict[str, Any]], roles: dict[str, int],
+                     templates: Iterable[str], max_attempts: int) -> list[str]:
+    """Problems in the log of actions the agent carried out itself.
+
+    Each start must be an allowed kind of action that was approved before it started: by a senior enough manager,
+    or, for LOW risk only, by the automatic policy with every rule passed."""
+    from action_agent.action_store import effective_required_role
+
+    by_id = {a["action_id"]: a for a in actions}
+    problems = []
+    for start in (e for e in executions if e["event"] == "STARTED"):
+        action, when = by_id[start["action_id"]], parse_time(start["occurred_at_utc"])
+        label = f"{start['action_id']} attempt {start['attempt']}"
+        if action["template_id"] not in templates or start["template_id"] != action["template_id"]:
+            problems.append(f"{label}: {action['template_id']} is not a task for the agent")
+        if start["attempt"] > max_attempts:
+            problems.append(f"{label}: more than {max_attempts} attempts")
+        if action.get("approval_mode") == "AUTOMATIC":
+            approved = action["risk_level"] == "LOW" and not action.get("escalation_required") and any(
+                e["action_id"] == start["action_id"] and e["decision"] == "AUTO_APPROVE"
+                and _all_rules_passed(e.get("rules_json")) and parse_time(e["occurred_at_utc"]) <= when
+                for e in decision_log)
+        else:
+            needed = effective_required_role(action["required_role"], action["risk_level"])
+            approved = any(
+                r["action_id"] == start["action_id"] and r["resulting_review_status"] == "APPROVED"
+                and r["reviewer_role"] in HUMAN_APPROVERS and roles[r["reviewer_role"]] >= roles[needed]
+                and parse_time(r["reviewed_at_utc"]) <= when for r in reviews)
+        if not approved:
+            problems.append(f"{label}: no valid approval recorded before the agent started")
+    return problems
+
+
+def _all_rules_passed(rules_json: str | None) -> bool:
+    try:
+        rules = json.loads(rules_json or "[]")
+        return bool(rules) and all(rule.get("passed") is True for rule in rules)
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
 class Verifier:
     def __init__(self, project_root: Path = PROJECT_ROOT, data_root: Path | None = None,
                  board: Any = None, replay: bool = True, now: datetime | None = None):
@@ -727,7 +807,7 @@ class Verifier:
         acceptance = run / "acceptance.json"
         if acceptance.is_file():
             payload = read_json(acceptance)
-            failed = [c for c in payload.get("checks", []) if not c.get("pass")]
+            failed = [c for c in payload.get("checks", []) if c.get("status") != "pass" and c.get("pass") is not True]
             self.record(stage, "pd.acceptance", "Own acceptance checks pass", payload.get("status") == "pass",
                         f"{len(failed)} failing: {[c.get('requirement') for c in failed][:5]}" if failed else "all pass")
         # Sources: exist on this machine, unchanged since the run.
@@ -1011,7 +1091,7 @@ class Verifier:
             self.record(stage, "action.role_replay", "Required approval role replays from the policy",
                         not wrong_role, f"{len(wrong_role)}: {wrong_role[:6]}" if wrong_role
                         else f"{len(report.get('actions', []))} actions", severity="critical")
-        self.record(stage, "action.not_executed", "No action executes automatically", not executed,
+        self.record(stage, "action.not_executed", "Every published action is a proposal only", not executed,
                     f"{executed}", severity="critical")
         self.record(stage, "action.approval_required", "Every action requires human approval", not no_approval,
                     f"{no_approval}", severity="critical")
@@ -1029,7 +1109,8 @@ class Verifier:
         if not path.is_file():
             self.skip(stage, "action.tracking_db", "Approval tracking database consistent", "No tracking database.")
             return
-        from action_agent.action_store import ActionStore, ROLES, TRANSITIONS
+        from action_agent.action_store import (
+            AGENT_LEASE_HOURS, AGENT_MAX_ATTEMPTS, AGENT_TEMPLATES, ActionStore, ROLES, TRANSITIONS)
 
         ActionStore(path)
         con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
@@ -1038,40 +1119,46 @@ class Verifier:
             actions = [dict(r) for r in con.execute("SELECT * FROM actions")]
             reviews = [dict(r) for r in con.execute("SELECT * FROM action_reviews")]
             events = [dict(r) for r in con.execute("SELECT * FROM action_status_events")]
+            decision_log = [dict(r) for r in con.execute("SELECT * FROM decision_log")]
             escalations = {r["action_id"] for r in con.execute("SELECT action_id FROM escalations")}
+            executions = [dict(r) for r in con.execute("SELECT * FROM agent_executions ORDER BY event_id")]
         finally:
             con.close()
         ids = {a["action_id"] for a in actions}
         imported = {a["action_id"] for a in report.get("actions", [])} <= ids
         self.record(stage, "action.imported", "Latest proposed actions are in the tracking database", imported,
                     f"{len({a['action_id'] for a in report.get('actions', [])} - ids)} not imported", severity="warning")
-        by_action: dict[str, list[dict[str, Any]]] = {}
-        for review in reviews:
-            by_action.setdefault(review["action_id"], []).append(review)
-        unauthorised, unreviewed, untracked_status = [], [], []
-        for action in actions:
-            if action["review_status"] in ("APPROVED", "APPROVED_MODIFIED"):
-                approving = [r for r in by_action.get(action["action_id"], [])
-                             if r["resulting_review_status"] == action["review_status"]]
-                if not approving:
-                    unreviewed.append(action["action_id"])
-                for review in approving:
-                    role = review["reviewer_role"]
-                    if role not in ("operational_manager", "tactical_manager", "strategic_manager") or \
-                            ROLES[role] < ROLES[action["required_role"]]:
-                        unauthorised.append(f"{action['action_id']}: {role} approved a {action['required_role']} action")
-            elif action["status"] is not None:
-                untracked_status.append(action["action_id"])
-        self.record(stage, "action.approver_authority", "Every approval was made by a sufficiently senior role",
+        unauthorised, unreviewed, automatic = audit_approvals(actions, reviews, decision_log, ROLES)
+        untracked_status = [a["action_id"] for a in actions
+                            if a["review_status"] not in APPROVED_STATUSES and a["status"] is not None]
+        self.record(stage, "action.approver_authority", "Every approval was made by a sufficiently senior role or the LOW-risk policy",
                     not unauthorised, f"{len(unauthorised)}: {unauthorised[:5]}", severity="critical")
-        self.record(stage, "action.approval_audited", "Every approved action has an audit-trail review",
-                    not unreviewed, f"{len(unreviewed)} without review rows", severity="critical")
+        self.record(stage, "action.approval_audited", "Every approved action has an audit-trail record",
+                    not unreviewed, f"{len(unreviewed)} without a record: {unreviewed[:5]}; {automatic} automatic approval(s) "
+                    "checked against the decision log", severity="critical")
         self.record(stage, "action.status_needs_approval", "Only approved actions carry an implementation status",
                     not untracked_status, f"{len(untracked_status)} unapproved with a status", severity="critical")
         illegal = [f"{e['action_id']}: {e['from_status']} -> {e['to_status']}" for e in events
                    if e["from_status"] is not None and e["to_status"] not in TRANSITIONS.get(e["from_status"], ())]
         self.record(stage, "action.status_transitions", "Every status change follows the allowed transitions",
                     not illegal, f"{len(illegal)}: {illegal[:5]}", severity="error")
+        problems = audit_executions(executions, actions, reviews, decision_log, ROLES, AGENT_TEMPLATES,
+                                    AGENT_MAX_ATTEMPTS)
+        starts = [e for e in executions if e["event"] == "STARTED"]
+        self.record(stage, "action.agent_approved", "The agent only carried out allowed actions, after approval",
+                    not problems, f"{len(problems)}: {problems[:5]}" if problems else
+                    f"{len(starts)} agent attempt(s), all approved before they started", severity="critical")
+        ended = {(e["action_id"], e["attempt"]) for e in executions if e["event"] != "STARTED"}
+        unfinished = [f"{e['action_id']} attempt {e['attempt']}" for e in starts
+                      if (e["action_id"], e["attempt"]) not in ended
+                      and (self.now - parse_time(e["occurred_at_utc"])).total_seconds() > AGENT_LEASE_HOURS * 3600]
+        self.record(stage, "action.agent_finished", "Every action the agent started has a recorded result",
+                    not unfinished, f"{len(unfinished)} unfinished: {unfinished[:5]}", severity="warning")
+        lost = [f"{e['action_id']}: {name}" for e in executions if e["event"] == "COMPLETED"
+                for name, path in json.loads(e["outputs_json"] or "{}").items()
+                if locate(path, self.data_root)[0] is None]
+        self.record(stage, "action.agent_outputs", "Reports behind completed agent actions exist", not lost,
+                    f"{len(lost)} missing: {lost[:5]}", severity="error")
         today = self.now.date().isoformat()
         overdue = [a["action_id"] for a in actions if a["review_status"] in ("PENDING_REVIEW", "DEFERRED")
                    and (a.get("review_due_date") or "9999") < today

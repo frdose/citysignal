@@ -5,7 +5,7 @@ Each page is a function taking the Streamlit module (`st`), an ActionStore and t
 current reviewer, so pages can be embedded in the main CitySignal application.
 All rules - roles, administrator rights, mandatory comments, status transitions,
 audit records - are enforced by ActionStore; these pages only present them.
-Approving an action records a management decision and never executes anything.
+Approving an action records a management decision; this page itself carries out nothing.
 """
 from __future__ import annotations
 
@@ -408,7 +408,7 @@ def render_decision_panel(st, store, action, reviewer):
     label = {'REJECT': 'Reason for rejection (required)', 'DEFER': 'Reason for deferral (required)'}.get(
         decision, 'Comment (required)')
     comment = st.text_area(label, key='comment_' + key, placeholder='Explain the decision for the audit trail')
-    acknowledged = st.checkbox('I understand this records a management decision only; nothing is executed.',
+    acknowledged = st.checkbox('I understand that my decision is recorded, and that approving lets the agent do its own analysis tasks.',
                                key='ack_' + key)
     pending = st.session_state.get('confirm_' + key)
     if pending is None:

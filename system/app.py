@@ -36,7 +36,7 @@ from action_agent.ui_components import (  # noqa: E402
     ROLE_LABELS,
     STATUS_LABELS,
 )
-from action_agent import operations_ui  # noqa: E402
+from action_agent import execution_ui, operations_ui  # noqa: E402
 from action_agent.operations import display_status  # noqa: E402
 import intelligence_pages as ip  # noqa: E402  Early Warning, What-If Simulator and City Analyst
 from database.consolidation import merge_sqlite_tables  # noqa: E402
@@ -1244,7 +1244,7 @@ st.sidebar.html(f"""
 <b>Human-in-the-loop</b><br>
 Managers approve, modify, or reject proposed actions;
 only verified low-risk actions are approved automatically.
-No real government action is executed automatically.
+After approval the agent does its own analysis tasks; it never changes a city service.
 </div>
 </div>
 <div class="sb-footer">NYC311 historical data · Local prototype</div>
@@ -5586,7 +5586,7 @@ defer each action through accountable human review.
         )
 
         run_title, run_help, run_args, needs_model = AGENT_RUNS[run_mode]
-        st.caption(run_help + " Proposed actions always wait for human approval; nothing is executed.")
+        st.caption(run_help + " New actions are only proposed here; MEDIUM and HIGH risk always wait for a manager.")
 
         model_ready = ollama_available() if needs_model else True
 
@@ -6073,7 +6073,8 @@ compared with its 12-month average.
 <div class="dc-section-title">Actions Proposed by the Action Agent</div>
 <p class="dc-section-sub">
 Each action is reviewed on its own. Approved actions move to the
-Action Tracker; nothing is executed automatically.
+Action Tracker. The agent then does its own analysis tasks (refresh, re-run,
+re-check, watch); people do the rest.
 </p>
 </div>
 """)
@@ -7459,6 +7460,12 @@ elif page == "Action Tracker":
             f'</div>'
         )
     # --------------------------------------------------------
+    # AGENT WORK (approved analysis tasks the agent does itself)
+    # --------------------------------------------------------
+
+    execution_ui.render_agent_work(st, store, signed_in_reviewer(store))
+
+    # --------------------------------------------------------
     # ACTION REGISTER
     # --------------------------------------------------------
 
@@ -7711,6 +7718,7 @@ elif page == "Action Tracker":
                 f'<div style="margin-top:7px;"><strong>Approved by:</strong> '
                 f'{html_escape(selected.get("last_reviewed_by") or "—")} · '
                 f'<strong>Current status:</strong> {html_escape(status_labels.get(selected_status, selected_status))}'
+                f' · <strong>Who does it:</strong> {html_escape(execution_ui.who_does_it(store.get_action(selected_id)))}'
                 + (
                     f' · <strong>Latest note:</strong> {html_escape(last_event["note"])}'
                     if last_event else ""

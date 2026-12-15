@@ -1,6 +1,6 @@
 # CitySignal Phase 5b — Action Agent and Human Approval
 
-> **Update — Intelligence Operations.** Proposed actions are now also checked for budget, facilities and resources, approved automatically only when every condition of the risk-based policy is verified (never for HIGH risk), and managers can decide by Gmail. Approval requests are emailed to authorised managers; interventions are still never executed. See [OPERATIONS.md](OPERATIONS.md).
+> **Update — Intelligence Operations.** Proposed actions are now also checked for budget, facilities and resources, approved automatically only when every condition of the risk-based policy is verified (never for HIGH risk), and managers can decide by Gmail. Approval requests are emailed to authorised managers; interventions in city services are still never executed. See [OPERATIONS.md](OPERATIONS.md).
 
 Stage 5 is now complete end to end:
 
@@ -20,11 +20,51 @@ Phase 4 problems.json ─▶ Phase 5 Decision Agent ─▶ decisions.json (publi
                       audit trail · escalations · Power BI tables (Stage 6)
 ```
 
-**Nothing is executed.** The Action Agent proposes; a named manager decides; the tracker records.
-Approving an action never sends a message, deploys a crew, moves a budget or changes an agency system.
-Execution is disabled in three independent places: the Phase 5 contract, the Phase 5b output, and
-database `CHECK` constraints (`execution_status = 'not_configured'`, `execution_enabled = 0`,
-`notification_sent = 0`).
+**The agent proposes, a manager decides, and then the agent does its own analysis tasks.** People carry
+out everything else. Approving an action never deploys a crew, moves a budget or changes an agency system:
+real-world execution stays disabled in the Phase 5 contract, the Phase 5b output and database `CHECK`
+constraints (`execution_status = 'not_configured'`, `execution_enabled = 0`, `notification_sent = 0`).
+
+### Actions the agent carries out itself
+
+| Action | What the agent does | When |
+|---|---|---|
+| `refresh_metric` | Asks the Monitoring or Forecasting agent for newer evidence, then checks that it is recent enough | After approval |
+| `refresh_rerun` | Runs Problem Detection, the Decision Agent and the Action Agent again for that case only | After approval, once every evidence refresh of the same decision is completed |
+| `recheck_kpis` | Scans the indicators again and runs the decision again | After approval, on the re-check date |
+| `monitor_watch` | The same, for a signal being watched | On the re-check date |
+
+All other actions (assign an owner, plan capacity, investigate, review, escalate) are done by people.
+
+```
+python .\run_citysignal_execute_actions.py --dry-run         # what is ready, and what the rest is waiting for
+python .\run_citysignal_execute_actions.py                   # do everything that is approved and due
+python .\run_citysignal_execute_actions.py --retry-blocked   # also try blocked actions again
+python .\run_citysignal_execute_actions.py --every 60        # keep checking every 60 minutes
+```
+
+The Action Tracker page has the same thing under **Agent work**.
+
+**Approval rules.** `ActionStore.start_agent_execution()` is the only way an action can start. It reads the audit
+tables, not just the action's status:
+
+* MEDIUM and HIGH risk: a recorded approval by a manager whose role is high enough. No exceptions.
+* LOW risk: the automatic policy approval is enough, only if its record shows that every check passed.
+* Not started: rejected, deferred or replaced actions, actions a manager reworded, and actions a manager has
+  already taken over.
+* New decisions create new *proposed* actions. They go through the same approval again.
+
+**Results.** Each attempt is added to `agent_executions`, a table that cannot be edited or deleted: who approved
+it, when it started, how it ended and which reports it produced. A failed attempt is tried again after 24 hours,
+up to 3 times, then marked Blocked and escalated to a manager. Reports are saved in
+`action_agent/execution_outputs/<run>/`, apart from the full pipeline runs. The Verification Agent checks that
+every action the agent started was allowed and approved beforehand.
+
+**Settings** are in `execution_config.json`. They can switch tasks off but cannot add new kinds.
+`metrics_not_updated` lists data the agent does not download: people update the resolution survey
+data with `python -m ingestion.refresh_resolution_satisfaction`. Until then, a survey action whose evidence is too
+old ends as Blocked, with that reason; afterwards use `--retry-blocked`.
+Service request data is downloaded only when its evidence is over the age limit.
 
 ---
 
@@ -34,7 +74,7 @@ database `CHECK` constraints (`execution_status = 'not_configured'`, `execution_
 |---|---|
 | **Input** | A published Phase 5 `decision_agent/decision_outputs/<run>/decisions.json`. The newest valid run is chosen by its own `generated_at_utc`, or pass `--phase5-file`. |
 | **Validation** | Phase 5 schema 1.0; `completed` runs must have passed their own acceptance checks; `partial` needs `--allow-partial-input`. Every decision must be permitted by its own `allowed_decisions`, cite known evidence, match its problem scope, and keep execution unconfigured. The file is hashed before and after the run. |
-| **Never re-run** | Phase 5b does not call the Decision Agent or Qwen. Re-running Phase 5 elsewhere gives different results (source paths in the published run are absolute paths on the original machine, and signals age past 90 days), so the published file is the record. |
+| **Never re-run** | Phase 5b does not call the Decision Agent or Qwen. Re-running Phase 5 elsewhere gives different results (source paths in the published run are absolute paths on the original machine, and signals age past their freshness limits), so the published file is the record. |
 | **Reused code** | `ContractError`, `read_json`, `utc_time`, `unique_index`, `atomic_json`, `within`, `OUTCOMES` imported from `decision_agent/decision_agent.py`, unmodified. `CORE_SERVICES` from `config/project_scope.py`. |
 | **Preserved context** | Each action carries `decision_id`, `problem_id`, `phase5_run_id`, the decision, risk level, evidence quality, the Decision Agent's review role and its review-priority rank. |
 
@@ -242,7 +282,7 @@ panel for approved actions; the tracker workflow, statuses and database schema a
   I how success is measured (what, how, expected result, date, evidence of completion) · J limitations ·
   K proposed follow-up (responsible department — people are never invented — approver role, deadlines,
   documentation, escalation conditions). Beside it, the decision panel: Approve / Modify / Reject / Defer,
-  comment (required), acknowledgement that nothing is executed, **Review and confirm** then a confirmation
+  comment (required), acknowledgement of what approval means, **Review and confirm** then a confirmation
   step with **Back**. Reviewers whose role is insufficient, and viewers, see why the decision is locked.
 * **Action tracker** — views for all approved, not started, in progress, blocked, completed, cancelled,
   approved with changes, rejected and deferred; filter by reviewer and risk; original vs final wording for

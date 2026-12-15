@@ -1,0 +1,65 @@
+2026-12-15 22:43:08,433 INFO Phase 5 selected D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Final_V2\CitySignal_Final_V\CitySignal\CitySignalAA\problem_detection\problem_detection_outputs\2026-12-15_175712_phase4_f1a7d321\problems.json (16 cases). No upstream jobs or actions will run.
+2026-12-15 22:43:08,582 INFO Decision case 1/16: complaint_type=ILLEGAL PARKING
+2026-12-15 22:43:08,583 INFO Case p_87cc9ab62d49066d: agent turn 1/6
+2026-12-15 22:44:11,936 INFO Case p_87cc9ab62d49066d: agent turn 2/6
+2026-12-15 22:45:30,725 INFO Case p_87cc9ab62d49066d: agent turn 3/6
+2026-12-15 22:47:11,738 INFO Decision case 2/16: complaint_type=MISSED COLLECTION
+2026-12-15 22:47:11,738 INFO Case p_9f5acba4523d329f: agent turn 1/6
+2026-12-15 22:47:28,285 INFO Case p_9f5acba4523d329f: agent turn 2/6
+2026-12-15 22:48:21,064 INFO Case p_9f5acba4523d329f: agent turn 3/6
+2026-12-15 22:49:23,455 INFO Decision case 3/16: complaint_type=ILLEGAL PARKING | borough_analysis=BROOKLYN
+2026-12-15 22:49:23,455 INFO Case p_875d4c2a52cc491c: agent turn 1/6
+2026-12-15 22:49:43,788 INFO Case p_875d4c2a52cc491c: agent turn 2/6
+2026-12-15 22:50:30,785 INFO Case p_875d4c2a52cc491c: agent turn 3/6
+2026-12-15 22:51:27,802 INFO Decision case 4/16: complaint_type=ILLEGAL PARKING | borough_analysis=STATEN ISLAND
+2026-12-15 22:51:27,803 INFO Case p_5e939f0a4861c505: agent turn 1/6
+2026-12-15 22:51:47,742 INFO Case p_5e939f0a4861c505: agent turn 2/6
+2026-12-15 22:52:17,164 INFO Case p_5e939f0a4861c505: agent turn 3/6
+2026-12-15 22:53:03,828 INFO Decision case 5/16: complaint_type=MISSED COLLECTION | borough_analysis=QUEENS
+2026-12-15 22:53:03,829 INFO Case p_d3bdb6b375d95edb: agent turn 1/6
+2026-12-15 22:53:21,490 INFO Case p_d3bdb6b375d95edb: agent turn 2/6
+2026-12-15 22:53:49,079 INFO Case p_d3bdb6b375d95edb: agent turn 3/6
+2026-12-15 22:54:29,926 INFO Decision case 6/16: complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND
+2026-12-15 22:54:29,927 INFO Case p_a74c4052e9e9b424: agent turn 1/6
+2026-12-15 22:54:49,306 INFO Case p_a74c4052e9e9b424: agent turn 2/6
+2026-12-15 22:55:17,658 INFO Case p_a74c4052e9e9b424: agent turn 3/6
+2026-12-15 22:56:01,592 INFO Decision case 7/16: complaint_type=HEAT/HOT WATER | borough_analysis=MANHATTAN
+2026-12-15 22:56:01,592 INFO Case p_ce1aa7828f862e07: agent turn 1/6
+2026-12-15 22:56:21,414 INFO Case p_ce1aa7828f862e07: agent turn 2/6
+2026-12-15 22:56:52,528 INFO Case p_ce1aa7828f862e07: agent turn 3/6
+2026-12-15 22:57:44,448 INFO Decision case 8/16: complaint_type=HEAT/HOT WATER | borough_analysis=QUEENS
+2026-12-15 22:57:44,449 INFO Case p_e038919f4028d1ae: agent turn 1/6
+2026-12-15 22:58:06,524 INFO Case p_e038919f4028d1ae: agent turn 2/6
+2026-12-15 22:58:39,083 INFO Case p_e038919f4028d1ae: agent turn 3/6
+2026-12-15 22:59:33,977 INFO Decision case 9/16: complaint_type=ILLEGAL PARKING | borough_analysis=BRONX
+2026-12-15 22:59:33,978 INFO Case p_3a760624c4f9ab89: agent turn 1/6
+2026-12-15 22:59:53,724 INFO Case p_3a760624c4f9ab89: agent turn 2/6
+2026-12-15 23:00:42,316 INFO Case p_3a760624c4f9ab89: agent turn 3/6
+2026-12-15 23:01:43,547 INFO Decision case 10/16: complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN
+2026-12-15 23:01:43,548 INFO Case p_e972bd9089b4c871: agent turn 1/6
+2026-12-15 23:02:03,256 INFO Case p_e972bd9089b4c871: agent turn 2/6
+2026-12-15 23:03:02,202 INFO Case p_e972bd9089b4c871: agent turn 3/6
+2026-12-15 23:04:06,084 INFO Decision case 11/16: complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS
+2026-12-15 23:04:06,085 INFO Case p_4fcbc6ce61a81b68: agent turn 1/6
+2026-12-15 23:04:25,110 INFO Case p_4fcbc6ce61a81b68: agent turn 2/6
+2026-12-15 23:04:57,060 INFO Case p_4fcbc6ce61a81b68: agent turn 3/6
+2026-12-15 23:05:49,929 INFO Decision case 12/16: complaint_type=MISSED COLLECTION | borough_analysis=BRONX
+2026-12-15 23:05:49,929 INFO Case p_e6a4f9cd323c0eff: agent turn 1/6
+2026-12-15 23:06:09,182 INFO Case p_e6a4f9cd323c0eff: agent turn 2/6
+2026-12-15 23:06:39,395 INFO Case p_e6a4f9cd323c0eff: agent turn 3/6
+2026-12-15 23:07:32,963 INFO Decision case 13/16: borough_analysis=BRONX
+2026-12-15 23:07:32,964 INFO Case p_55120869e5dcd765: agent turn 1/6
+2026-12-15 23:07:49,896 INFO Case p_55120869e5dcd765: agent turn 2/6
+2026-12-15 23:08:28,498 INFO Case p_55120869e5dcd765: agent turn 3/6
+2026-12-15 23:09:20,026 INFO Decision case 14/16: borough_analysis=MANHATTAN
+2026-12-15 23:09:20,026 INFO Case p_3a98eb61653ef29c: agent turn 1/6
+2026-12-15 23:09:36,602 INFO Case p_3a98eb61653ef29c: agent turn 2/6
+2026-12-15 23:10:17,292 INFO Case p_3a98eb61653ef29c: agent turn 3/6
+2026-12-15 23:11:06,807 INFO Decision case 15/16: agency=DPR
+2026-12-15 23:11:06,808 INFO Case p_e8bf410d2ce520f7: agent turn 1/6
+2026-12-15 23:11:22,126 INFO Case p_e8bf410d2ce520f7: agent turn 2/6
+2026-12-15 23:12:12,695 INFO Case p_e8bf410d2ce520f7: agent turn 3/6
+2026-12-15 23:13:25,120 INFO Decision case 16/16: agency=DOT
+2026-12-15 23:13:25,120 INFO Case p_a5d0eaed5a3cac42: agent turn 1/6
+2026-12-15 23:13:40,464 INFO Case p_a5d0eaed5a3cac42: agent turn 2/6
+2026-12-15 23:14:24,111 INFO Case p_a5d0eaed5a3cac42: agent turn 3/6

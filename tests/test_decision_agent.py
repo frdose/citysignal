@@ -33,7 +33,7 @@ class DecisionTests(unittest.TestCase):
     def test_fresh_combined_signals_high_risk(self):
         a=self.assessment();self.assertEqual(a['risk_level'],'HIGH');self.assertIn('ESCALATE_FOR_REVIEW',a['allowed_decisions']);self.assertFalse(a['risk_is_calibrated_probability'])
     def test_stale_signal_cannot_be_escalated(self):
-        self.case['signals'][0]['period']='2026-07-01';a=self.assessment()
+        self.case['signals'][0]['period']='2026-05-01';a=self.assessment()
         self.assertEqual(a['quality'],'historical_only');self.assertEqual(a['allowed_decisions'],['REFRESH_EVIDENCE'])
         s=self.session();s.dispatch('inspect_case',{});s.dispatch('assess_risk',{})
         with self.assertRaises(ContractError):s.dispatch('record_decision',{'decision':'ESCALATE_FOR_REVIEW','evidence_ids':['e1','e2','e3','e4'],'rationale':'Escalate.','uncertainties':['Cause unknown.']})

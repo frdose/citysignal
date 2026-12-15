@@ -323,7 +323,7 @@ def approval_body(case_ref, action, assessment, settings, recipient_note=None):
               f'  MODIFY - {case_ref} - Use a less expensive intervention',
               f'  DEFER - {case_ref} - Wait until next month',
               'REJECT, MODIFY and DEFER need a reason. Your decision is recorded under your name with the same '
-              'rules as in the app. CitySignal records decisions; it does not execute interventions.']
+              'rules as in the app. After approval the agent may do its own analysis tasks; it never changes a city service.']
     if recipient_note:
         lines += ['', recipient_note]
     return '\n'.join(lines)

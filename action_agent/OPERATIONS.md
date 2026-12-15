@@ -2,7 +2,8 @@
 
 This extends the Phase 5b Action Agent. It does not replace it: actions are still proposed by
 `action_agent.py`, stored by `ActionStore` in `action_tracking.db`, and shown on the **Decision Case**
-page of `system/app.py`. CitySignal still never executes an intervention; it now also checks whether
+page of `system/app.py`. CitySignal still never changes a city service (approved analysis tasks can be done by the agent, see
+[ACTION_AGENT.md](ACTION_AGENT.md)); it now also checks whether
 each proposal can realistically be implemented, approves only verified low-risk actions automatically,
 and lets managers decide by email.
 

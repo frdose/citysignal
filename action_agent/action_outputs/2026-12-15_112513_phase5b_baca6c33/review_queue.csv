@@ -1,0 +1,30 @@
+global_rank,priority_band,action_id,scope_label,title,decision,risk_level,required_role,review_due_date,review_status
+1,P2,a_e05bfaeb27debd29,DOT (all core complaint types),"Compare capacity plans with forecast demand for DOT service requests citywide, Dec 2026 – Feb 2027",INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+2,P2,a_ec93cad4d86495f1,DOT (all core complaint types),Assign an accountable owner for DOT service requests citywide,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+3,P2,a_72a0c64ab477077b,DOT (all core complaint types),Re-check request volume for DOT service requests citywide on 14 Jan 2027,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+4,P2,a_a5e960c9fb4a1fd1,NYPD Illegal Parking citywide,Refresh resolution time data for Illegal Parking requests citywide,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+5,P2,a_6bf0207d0135a457,NYPD Illegal Parking citywide,Refresh resolution satisfaction data for Illegal Parking requests citywide,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+6,P2,a_e0ee623194520a2e,NYPD Illegal Parking citywide,Re-run the decision for Illegal Parking requests citywide after the data refresh,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+7,P2,a_c1689a4e9ee43647,NYPD Illegal Parking in Bronx,Refresh resolution time data for Illegal Parking requests in the Bronx,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+8,P2,a_6919cb1446237213,NYPD Illegal Parking in Bronx,Refresh resolution satisfaction data for Illegal Parking requests in the Bronx,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+9,P2,a_2878a2b3c19664f4,NYPD Illegal Parking in Bronx,Re-run the decision for Illegal Parking requests in the Bronx after the data refresh,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+10,P2,a_1f130efc3554e432,DSNY Missed Collection citywide,Refresh resolution time data for Missed Collection requests citywide,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+11,P2,a_d75dc72920559cfb,DSNY Missed Collection citywide,Re-run the decision for Missed Collection requests citywide after the data refresh,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+12,P2,a_56930e6686855bfd,NYPD Illegal Parking in Manhattan,Refresh resolution time data for Illegal Parking requests in Manhattan,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+13,P2,a_f8715a7104f39e81,NYPD Illegal Parking in Manhattan,Refresh resolution satisfaction data for Illegal Parking requests in Manhattan,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+14,P2,a_fc57b3f422cf152a,NYPD Illegal Parking in Manhattan,Re-run the decision for Illegal Parking requests in Manhattan after the data refresh,REFRESH_EVIDENCE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+15,P3,a_73ecdc1ac627e62e,All core services in Manhattan,Refresh resolution satisfaction data for requests for all core services in Manhattan,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+16,P3,a_cda6e6ce409bd6fc,All core services in Manhattan,Re-run the decision for requests for all core services in Manhattan after the data refresh,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+17,P3,a_404d11ed9d162549,NYPD Illegal Parking in Queens,Refresh resolution time data for Illegal Parking requests in Queens,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+18,P3,a_904bd8935d669e02,NYPD Illegal Parking in Queens,Re-run the decision for Illegal Parking requests in Queens after the data refresh,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+19,P3,a_6827115916f42014,HPD Heat/Hot Water in Manhattan,Refresh resolution time data for Heat/Hot Water requests in Manhattan,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+20,P3,a_753db3e19a07c139,HPD Heat/Hot Water in Manhattan,Re-run the decision for Heat/Hot Water requests in Manhattan after the data refresh,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+21,P3,a_e57921f8d8dd1ba9,HPD Heat/Hot Water in Queens,Refresh resolution time data for Heat/Hot Water requests in Queens,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+22,P3,a_57cdb7fc94728a72,HPD Heat/Hot Water in Queens,Re-run the decision for Heat/Hot Water requests in Queens after the data refresh,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+23,P3,a_da4f5925598645d6,DSNY Missed Collection in Bronx,Refresh resolution time data for Missed Collection requests in the Bronx,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+24,P3,a_fa261392a864cac8,DSNY Missed Collection in Bronx,Re-run the decision for Missed Collection requests in the Bronx after the data refresh,REFRESH_EVIDENCE,MEDIUM,operational_manager,2026-12-25,PENDING_REVIEW
+25,P4,a_f3287453c9f7b3ab,NYPD Illegal Parking in Staten Island,Keep Illegal Parking requests in Staten Island on the watch list,MONITOR,LOW,operational_manager,2027-01-04,PENDING_REVIEW
+26,P4,a_d5003015fe568fe2,NYPD Illegal Parking in Brooklyn,Keep Illegal Parking requests in Brooklyn on the watch list,MONITOR,LOW,operational_manager,2027-01-04,PENDING_REVIEW
+27,P4,a_80d76ba55999d983,DSNY Missed Collection in Staten Island,Keep Missed Collection requests in Staten Island on the watch list,MONITOR,LOW,operational_manager,2027-01-04,PENDING_REVIEW
+28,P4,a_7ea33d35e5033cfe,DSNY Missed Collection in Queens,Keep Missed Collection requests in Queens on the watch list,MONITOR,LOW,operational_manager,2027-01-04,PENDING_REVIEW
+29,P4,a_f356eb8fea86a607,DPR (all core complaint types),Keep DPR service requests citywide on the watch list,MONITOR,LOW,operational_manager,2027-01-04,PENDING_REVIEW

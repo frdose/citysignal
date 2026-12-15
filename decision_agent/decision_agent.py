@@ -181,12 +181,21 @@ def load_policy(path=None):
         val = policy.get(key)
         if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val) or val < 0:
             raise ContractError('Invalid policy parameter '+key)
+    by_metric = policy.get('max_observation_age_days_by_metric', {})  # optional; older policies do not have it
+    if not isinstance(by_metric, dict) or not set(by_metric) <= set(CLASSES) or any(
+            isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 for v in by_metric.values()):
+        raise ContractError('Invalid per-metric observation age limits')
     weights = policy.get('metric_weights')
     if not isinstance(weights, dict) or set(weights) != set(CLASSES) or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or v<0 for v in weights.values()):
         raise ContractError('Invalid metric weights')
     if policy['minimum_survey_responses'] < 30 or policy['medium_score'] >= policy['high_score']:
         raise ContractError('Invalid sample guard or risk cutoffs')
     return policy
+
+def max_observation_age(policy, metric):
+    """Freshness limit in days for one metric. Some metrics skip their newest months on purpose (recent requests
+    are still being closed), so their newest usable month is always older than the general limit allows."""
+    return policy.get('max_observation_age_days_by_metric', {}).get(metric, policy['max_observation_age_days'])
 
 def numbers(value):
     parsed = json.loads(value) if isinstance(value, str) else value
@@ -228,7 +237,7 @@ def assess(case, evidence, source_checks, policy, as_of, upstream_status):
             dates.append(observation)
             age = (as_of.date()-observation).days
             if age < 0: blocks.append('Observed signal is dated in the future')
-            elif age > policy['max_observation_age_days']:
+            elif age > max_observation_age(policy, metric):
                 stale.append({'metric':metric,'period':signal['period'],'age_days':age})
         supported = [evidence[i] for i in signal['evidence_ids'] if evidence[i]['kind'] in ('ml_trend','ml_anomaly','derived_forecast_comparison')]
         if not supported:

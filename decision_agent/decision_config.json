@@ -1,6 +1,10 @@
 {
   "version": "1.0",
   "max_observation_age_days": 90,
+  "max_observation_age_days_by_metric": {
+    "resolution_time": 125,
+    "resolution_satisfaction": 100
+  },
   "minimum_survey_responses": 30,
   "metric_weights": {
     "request_volume": 1,

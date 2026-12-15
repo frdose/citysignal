@@ -109,7 +109,7 @@ class DecisionCommunicationTests(decision_tests.DecisionTests):
         self.assertEqual(result['coordination']['messages'][0]['kind'], 'outcome')
 
     def test_refresh_only_policy_posts_request_automatically(self):
-        self.case['signals'][0]['period'] = '2026-07-01'
+        self.case['signals'][0]['period'] = '2026-05-01'
         decision = {'assessment': self.assessment(), 'coordination_requests': []}
         self.assertEqual(decision['assessment']['allowed_decisions'], ['REFRESH_EVIDENCE'])
         auto_refresh_requests(self.board, self.case, decision, 'r4', self.trace.append)

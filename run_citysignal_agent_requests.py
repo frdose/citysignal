@@ -34,6 +34,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--agent-bus", type=Path, help="Message board file (default: agent_bus/agent_messages.sqlite3).")
     parser.add_argument("--dry-run", action="store_true", help="List open requests without answering them.")
     parser.add_argument("--limit", type=int, help="Answer at most this many forecast requests.")
+    parser.add_argument("--case-key", action="append", help="Answer requests about this case only (repeatable).")
     parser.add_argument("--config", type=Path, help="Forecast configuration (default: ml/forecast_config.json).")
     return parser.parse_args()
 
@@ -151,6 +152,9 @@ def main() -> int:
     board = MessageBoard(args.agent_bus or DEFAULT_PATH)
     forecast_requests = board.open_requests("forecasting_agent", "forecast_refresh")
     trend_requests = board.open_requests("monitoring_agent", "trend_rescan")
+    if args.case_key:
+        forecast_requests = [r for r in forecast_requests if r["case_key"] in args.case_key]
+        trend_requests = [r for r in trend_requests if r["case_key"] in args.case_key]
     print(f"[requests] Open: {len(forecast_requests)} forecast refresh, {len(trend_requests)} trend re-scan.",
           flush=True)
     for request in forecast_requests + trend_requests:

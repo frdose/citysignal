@@ -650,7 +650,7 @@ def tool_act_refusal(question, reviewer=None):
     role = reviewer['role'].replace('_', ' ') if reviewer else None
     text = ('I can\'t approve, reject, modify, assign or execute anything. Decisions are recorded in the Review queue by '
             'a registered manager with the required role (strategic managers for HIGH-risk actions), and progress in the '
-            'Action tracker. Approval records a management decision only; CitySignal does not execute actions.')
+            'Action tracker. Once approved, the Action Agent can do its own analysis tasks; people do everything else.')
     if role:
         text += f' You are signed in as {"an" if role[0] in "aeiou" else "a"} {role}.'
     return _answer('act_request', text, cannot=True,

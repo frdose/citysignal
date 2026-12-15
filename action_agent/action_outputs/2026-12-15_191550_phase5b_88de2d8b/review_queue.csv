@@ -1,0 +1,47 @@
+global_rank,priority_band,action_id,scope_label,title,decision,risk_level,required_role,review_due_date,review_status
+1,P1,a_66c49fd88e910aa5,NYPD Illegal Parking citywide,Investigate the emerging increase in Illegal Parking requests citywide,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+2,P1,a_ccd461ea562763e4,NYPD Illegal Parking citywide,Investigate longer resolution times for Illegal Parking requests citywide,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+3,P1,a_a671a77f6fa80168,NYPD Illegal Parking citywide,Review declining satisfaction with Illegal Parking requests citywide,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+4,P1,a_2d42bf4eec1c0c77,NYPD Illegal Parking in Bronx,Investigate longer resolution times for Illegal Parking requests in the Bronx,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+5,P1,a_2f4a3dfe19dd5688,NYPD Illegal Parking in Bronx,Review declining satisfaction with Illegal Parking requests in the Bronx,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+6,P1,a_7945bc2a6cb38225,DSNY Missed Collection citywide,Investigate the sustained increase in Missed Collection requests citywide,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+7,P1,a_cf870507bad94f35,DSNY Missed Collection citywide,Investigate longer resolution times for Missed Collection requests citywide,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+8,P1,a_e919c081bf572831,NYPD Illegal Parking in Manhattan,Investigate longer resolution times for Illegal Parking requests in Manhattan,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+9,P1,a_c7620694c72a7821,NYPD Illegal Parking in Manhattan,Review declining satisfaction with Illegal Parking requests in Manhattan,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+10,P1,a_219d07f90bdc082f,NYPD Illegal Parking citywide,Assign an accountable owner for Illegal Parking requests citywide,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+11,P1,a_01674eb98f9b01e8,NYPD Illegal Parking in Bronx,Assign an accountable owner for Illegal Parking requests in the Bronx,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+12,P1,a_8f0ad9a05cac7774,DSNY Missed Collection citywide,Assign an accountable owner for Missed Collection requests citywide,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+13,P1,a_06da7fef0e0c118f,NYPD Illegal Parking in Manhattan,Assign an accountable owner for Illegal Parking requests in Manhattan,INVESTIGATE,HIGH,strategic_manager,2026-12-17,PENDING_REVIEW
+14,P2,a_c4a8d45fa94b408f,NYPD Illegal Parking citywide,"Re-check request volume, resolution time and resolution satisfaction for Illegal Parking requests citywide on 14 Jan 2027",INVESTIGATE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+15,P2,a_a49fc67259c13574,NYPD Illegal Parking in Bronx,Re-check resolution time and resolution satisfaction for Illegal Parking requests in the Bronx on 14 Jan 2027,INVESTIGATE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+16,P2,a_3b895331310d5f19,DSNY Missed Collection citywide,Re-check request volume and resolution time for Missed Collection requests citywide on 14 Jan 2027,INVESTIGATE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+17,P2,a_5f805f53edbe8acd,NYPD Illegal Parking in Manhattan,Re-check resolution time and resolution satisfaction for Illegal Parking requests in Manhattan on 14 Jan 2027,INVESTIGATE,HIGH,strategic_manager,2026-12-20,PENDING_REVIEW
+18,P2,a_23fd2850117980e7,NYPD Illegal Parking in Brooklyn,Investigate the emerging increase in Illegal Parking requests in Brooklyn,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+19,P2,a_914e6471f862a3f2,NYPD Illegal Parking in Brooklyn,Review declining satisfaction with Illegal Parking requests in Brooklyn,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+20,P2,a_eeefd229931a8a40,All core services in Manhattan,Review declining satisfaction with requests for all core services in Manhattan,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+21,P2,a_6362fa73e440f4a1,NYPD Illegal Parking in Queens,Investigate longer resolution times for Illegal Parking requests in Queens,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+22,P2,a_2e4cc8fcfedfb65f,All core services in Bronx,Review declining satisfaction with requests for all core services in the Bronx,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+23,P2,a_b6fdce91673cd768,NYPD Illegal Parking in Brooklyn,Assign an accountable owner for Illegal Parking requests in Brooklyn,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+24,P2,a_13f997a1651c4293,DOT (all core complaint types),"Compare capacity plans with forecast demand for DOT service requests citywide, Dec 2026 – Feb 2027",INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+25,P2,a_60ab87e667ad0105,HPD Heat/Hot Water in Manhattan,Investigate longer resolution times for Heat/Hot Water requests in Manhattan,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+26,P2,a_51014d7594a8669b,HPD Heat/Hot Water in Queens,Investigate longer resolution times for Heat/Hot Water requests in Queens,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+27,P2,a_32450af39b295492,DSNY Missed Collection in Bronx,Investigate longer resolution times for Missed Collection requests in the Bronx,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+28,P2,a_ae711a718c9e4774,All core services in Manhattan,Assign an accountable owner for requests for all core services in Manhattan,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+29,P2,a_1813f77f6ac2fd65,NYPD Illegal Parking in Queens,Assign an accountable owner for Illegal Parking requests in Queens,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+30,P2,a_fc7dc8ceedda8a82,All core services in Bronx,Assign an accountable owner for requests for all core services in the Bronx,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+31,P2,a_67695243c97e0857,DOT (all core complaint types),Assign an accountable owner for DOT service requests citywide,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+32,P2,a_13c5e2f3d3c9762a,HPD Heat/Hot Water in Manhattan,Assign an accountable owner for Heat/Hot Water requests in Manhattan,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+33,P2,a_ec83c9f0766edb27,HPD Heat/Hot Water in Queens,Assign an accountable owner for Heat/Hot Water requests in Queens,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+34,P2,a_4d8feb9cf4e6531d,DSNY Missed Collection in Bronx,Assign an accountable owner for Missed Collection requests in the Bronx,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+35,P2,a_68e662610c5ad8f3,NYPD Illegal Parking in Brooklyn,Re-check request volume and resolution satisfaction for Illegal Parking requests in Brooklyn on 14 Jan 2027,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+36,P2,a_2c2d83a1b77673c4,All core services in Manhattan,Re-check resolution satisfaction for requests for all core services in Manhattan on 14 Jan 2027,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+37,P2,a_73745b138c42903c,NYPD Illegal Parking in Queens,Re-check resolution time for Illegal Parking requests in Queens on 14 Jan 2027,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+38,P2,a_f5ff1092d85fc7b4,All core services in Bronx,Re-check resolution satisfaction for requests for all core services in the Bronx on 14 Jan 2027,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+39,P2,a_f16dea25e84e5893,DOT (all core complaint types),Re-check request volume for DOT service requests citywide on 14 Jan 2027,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+40,P2,a_a50cf1bbc4def3ac,HPD Heat/Hot Water in Manhattan,Re-check resolution time for Heat/Hot Water requests in Manhattan on 14 Jan 2027,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+41,P2,a_4765907f9b1df560,HPD Heat/Hot Water in Queens,Re-check resolution time for Heat/Hot Water requests in Queens on 14 Jan 2027,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+42,P2,a_2851527434a5379f,DSNY Missed Collection in Bronx,Re-check resolution time for Missed Collection requests in the Bronx on 14 Jan 2027,INVESTIGATE,MEDIUM,operational_manager,2026-12-20,PENDING_REVIEW
+43,P4,a_b09291cf5376c273,NYPD Illegal Parking in Staten Island,Keep Illegal Parking requests in Staten Island on the watch list,MONITOR,LOW,operational_manager,2027-01-04,PENDING_REVIEW
+44,P4,a_08bd632a1de0e9bb,DSNY Missed Collection in Staten Island,Keep Missed Collection requests in Staten Island on the watch list,MONITOR,LOW,operational_manager,2027-01-04,PENDING_REVIEW
+45,P4,a_fab6e3a3a9df936b,DSNY Missed Collection in Queens,Keep Missed Collection requests in Queens on the watch list,MONITOR,LOW,operational_manager,2027-01-04,PENDING_REVIEW
+46,P4,a_685642ebde7a028d,DPR (all core complaint types),Keep DPR service requests citywide on the watch list,MONITOR,LOW,operational_manager,2027-01-04,PENDING_REVIEW

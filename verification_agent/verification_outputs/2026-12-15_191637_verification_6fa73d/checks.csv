@@ -1,0 +1,180 @@
+stage,check_id,title,status,severity,case_key,detail
+data,data.exists,Monthly service-request aggregate exists,pass,info,,"D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Final_V2\CitySignal_Final_V\CitySignal\CitySignal_Data\processed\service_requests\service_requests_monthly_aggregate.csv"
+data,data.columns,Aggregate has every required column,pass,info,,"993 rows, all columns present"
+data,data.unique_keys,One row per month x agency x complaint type x borough,pass,info,,0 duplicate key(s)
+data,data.counts_valid,Request counts are non-negative whole numbers,pass,info,,0 invalid
+data,data.closed_le_total,Closed / valid-resolution counts never exceed requests,pass,info,,0 violation(s)
+data,data.rates_in_range,Rates lie between 0 and 100%,pass,info,,0 out of range
+data,data.hours_non_negative,Average resolution hours are non-negative,pass,info,,0 negative
+data,data.rates_recomputed,Closure rate equals closed / requests (recomputed),pass,info,,0 mismatch(es)
+data,data.agency_complaint_pairs,Each agency maps to exactly one complaint type,pass,info,,"5 agencies, one complaint type each"
+data,data.month_continuity,No missing months citywide,pass,info,,"2024-01 to 2026-12, continuous"
+data,data.no_future_months,No months after the current month,pass,info,,"Latest month 2026-12, current 2026-12"
+data,data.latest_month_complete,Latest finished month looks completely loaded,pass,info,,"2026-11: 111,492 requests = 141% of the prior six-month median (79,264); below 20% means a partial pull"
+data,data.coverage_sidecar,Coverage file belongs to the current aggregate,pass,info,,last record 2026-12-02 02:05:24
+data,data.backlog_matches_aggregate,Backlog 'opened' counts match the monthly aggregate (within 1%),warn,warning,,1 of 34 months differ
+data,data.exists.resolution_satisfaction_monthly_aggregate.csv,resolution_satisfaction_monthly_aggregate.csv exists,pass,info,,"D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Final_V2\CitySignal_Final_V\CitySignal\CitySignal_Data\processed\resolution_satisfaction\resolution_satisfaction_monthly_aggregate.csv"
+data,data.exists.customer_satisfaction_monthly_aggregate.csv,customer_satisfaction_monthly_aggregate.csv exists,pass,info,,"D:\Downloads (Temporary files, setups, mods)\Frdose\CitySignal_Final_V2\CitySignal_Final_V\CitySignal\CitySignal_Data\processed\customer_satisfaction\customer_satisfaction_monthly_aggregate.csv"
+forecasting,forecasting.runs_exist,At least one saved forecast run,pass,info,,13 forecast run(s)
+forecasting,forecasting.files.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] forecast files present,pass,info,agency=DOT,2026-12-04_110413_agent_service_requests_DOT_2042c8
+forecasting,forecasting.shape.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] forecast covers the right months,pass,info,agency=DOT,2026-12-2027-02 after actuals to 2026-11
+forecasting,forecasting.values.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] predictions finite and non-negative,pass,info,agency=DOT,3 valid
+forecasting,forecasting.intervals.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] every prediction inside its 95% range,pass,info,agency=DOT,consistent
+forecasting,forecasting.history_matches_source.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] training history equals the source data (recomputed),pass,info,agency=DOT,all 35 months match
+forecasting,forecasting.selection_rule.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] selected model has the lowest validation MAE,pass,info,agency=DOT,"selected ets (5,680.2 MAE); lowest ets (5,680.2)"
+forecasting,forecasting.beats_baseline.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] selected model beats the naive baselines,pass,info,agency=DOT,"5,680 vs baseline 6,676"
+forecasting,forecasting.holdout_recomputed.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] holdout MAE recomputes exactly,pass,info,agency=DOT,"stored 2,855.018, recomputed 2,855.018"
+forecasting,forecasting.holdout_vs_validation.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] holdout error in line with validation (<= 2x),pass,info,agency=DOT,"holdout 2,855 = 0.5x validation 5,680"
+forecasting,forecasting.not_expired.2026-12-04_110413_agent_service_requests_DOT_2042c8,[agency=DOT] forecast still covers future months,pass,info,agency=DOT,forecast ends 2027-02; current month 2026-12
+forecasting,forecasting.files.2026-12-03_215332_agent_service_requests_e55f65,[citywide] forecast files present,pass,info,citywide,2026-12-03_215332_agent_service_requests_e55f65
+forecasting,forecasting.shape.2026-12-03_215332_agent_service_requests_e55f65,[citywide] forecast covers the right months,pass,info,citywide,2026-12-2027-02 after actuals to 2026-11
+forecasting,forecasting.values.2026-12-03_215332_agent_service_requests_e55f65,[citywide] predictions finite and non-negative,pass,info,citywide,3 valid
+forecasting,forecasting.intervals.2026-12-03_215332_agent_service_requests_e55f65,[citywide] every prediction inside its 95% range,pass,info,citywide,consistent
+forecasting,forecasting.history_matches_source.2026-12-03_215332_agent_service_requests_e55f65,[citywide] training history equals the source data (recomputed),pass,info,citywide,all 35 months match
+forecasting,forecasting.selection_rule.2026-12-03_215332_agent_service_requests_e55f65,[citywide] selected model has the lowest validation MAE,pass,info,citywide,"selected llm_generated (2,940.8 MAE); lowest llm_generated (2,940.8)"
+forecasting,forecasting.beats_baseline.2026-12-03_215332_agent_service_requests_e55f65,[citywide] selected model beats the naive baselines,pass,info,citywide,"2,941 vs baseline 14,192"
+forecasting,forecasting.holdout_recomputed.2026-12-03_215332_agent_service_requests_e55f65,[citywide] holdout MAE recomputes exactly,pass,info,citywide,"stored 8,350.472, recomputed 8,350.472"
+forecasting,forecasting.holdout_vs_validation.2026-12-03_215332_agent_service_requests_e55f65,[citywide] holdout error in line with validation (<= 2x),warn,warning,citywide,"holdout 8,350 = 2.8x validation 2,941"
+forecasting,forecasting.not_expired.2026-12-03_215332_agent_service_requests_e55f65,[citywide] forecast still covers future months,pass,info,citywide,forecast ends 2027-02; current month 2026-12
+forecasting,forecasting.generated_traceable.2026-12-03_215332_agent_service_requests_e55f65,[citywide] LLM-written model is saved with a model version,pass,info,citywide,version 2026-12-03_225334_llm-generated_service_requests_d3529d
+forecasting,forecasting.files.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] forecast files present,pass,info,agency=DPR,2026-12-04_121443_agent_service_requests_DPR_d87859
+forecasting,forecasting.shape.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] forecast covers the right months,pass,info,agency=DPR,2026-12-2027-02 after actuals to 2026-11
+forecasting,forecasting.values.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] predictions finite and non-negative,pass,info,agency=DPR,3 valid
+forecasting,forecasting.intervals.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] every prediction inside its 95% range,pass,info,agency=DPR,consistent
+forecasting,forecasting.history_matches_source.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] training history equals the source data (recomputed),pass,info,agency=DPR,all 35 months match
+forecasting,forecasting.selection_rule.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] selected model has the lowest validation MAE,pass,info,agency=DPR,"selected llm_generated (1,466.5 MAE); lowest llm_generated (1,466.5)"
+forecasting,forecasting.beats_baseline.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] selected model beats the naive baselines,pass,info,agency=DPR,"1,466 vs baseline 1,786"
+forecasting,forecasting.holdout_recomputed.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] holdout MAE recomputes exactly,pass,info,agency=DPR,"stored 1,742.448, recomputed 1,742.448"
+forecasting,forecasting.holdout_vs_validation.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] holdout error in line with validation (<= 2x),pass,info,agency=DPR,"holdout 1,742 = 1.2x validation 1,466"
+forecasting,forecasting.not_expired.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] forecast still covers future months,pass,info,agency=DPR,forecast ends 2027-02; current month 2026-12
+forecasting,forecasting.generated_traceable.2026-12-04_121443_agent_service_requests_DPR_d87859,[agency=DPR] LLM-written model is saved with a model version,pass,info,agency=DPR,version 2026-12-04_132157_llm-generated_service_requests_DPR_e3d0a1
+forecasting,forecasting.files.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] forecast files present,pass,info,agency=DSNY,2026-12-04_132231_agent_service_requests_DSNY_940750
+forecasting,forecasting.shape.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] forecast covers the right months,pass,info,agency=DSNY,2026-12-2027-02 after actuals to 2026-11
+forecasting,forecasting.values.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] predictions finite and non-negative,pass,info,agency=DSNY,3 valid
+forecasting,forecasting.intervals.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] every prediction inside its 95% range,pass,info,agency=DSNY,consistent
+forecasting,forecasting.history_matches_source.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] training history equals the source data (recomputed),pass,info,agency=DSNY,all 35 months match
+forecasting,forecasting.selection_rule.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] selected model has the lowest validation MAE,pass,info,agency=DSNY,selected ets (490.4 MAE); lowest ets (490.4)
+forecasting,forecasting.beats_baseline.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] selected model beats the naive baselines,pass,info,agency=DSNY,"490 vs baseline 1,008"
+forecasting,forecasting.holdout_recomputed.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] holdout MAE recomputes exactly,pass,info,agency=DSNY,"stored 274.701, recomputed 274.701"
+forecasting,forecasting.holdout_vs_validation.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] holdout error in line with validation (<= 2x),pass,info,agency=DSNY,holdout 275 = 0.6x validation 490
+forecasting,forecasting.not_expired.2026-12-04_132231_agent_service_requests_DSNY_940750,[agency=DSNY] forecast still covers future months,pass,info,agency=DSNY,forecast ends 2027-02; current month 2026-12
+forecasting,forecasting.files.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] forecast files present,pass,info,agency=HPD,2026-12-04_152606_agent_service_requests_HPD_a4d98d
+forecasting,forecasting.shape.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] forecast covers the right months,pass,info,agency=HPD,2026-12-2027-02 after actuals to 2026-11
+forecasting,forecasting.values.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] predictions finite and non-negative,pass,info,agency=HPD,3 valid
+forecasting,forecasting.intervals.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] every prediction inside its 95% range,pass,info,agency=HPD,consistent
+forecasting,forecasting.history_matches_source.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] training history equals the source data (recomputed),pass,info,agency=HPD,all 35 months match
+forecasting,forecasting.selection_rule.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] selected model has the lowest validation MAE,pass,info,agency=HPD,selected llm_generated (597.9 MAE); lowest llm_generated (597.9)
+forecasting,forecasting.beats_baseline.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] selected model beats the naive baselines,pass,info,agency=HPD,"598 vs baseline 1,807"
+forecasting,forecasting.holdout_recomputed.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] holdout MAE recomputes exactly,pass,info,agency=HPD,"stored 8,064.045, recomputed 8,064.045"
+forecasting,forecasting.holdout_vs_validation.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] holdout error in line with validation (<= 2x),warn,warning,agency=HPD,"holdout 8,064 = 13.5x validation 598"
+forecasting,forecasting.not_expired.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] forecast still covers future months,pass,info,agency=HPD,forecast ends 2027-02; current month 2026-12
+forecasting,forecasting.generated_traceable.2026-12-04_152606_agent_service_requests_HPD_a4d98d,[agency=HPD] LLM-written model is saved with a model version,pass,info,agency=HPD,version 2026-12-04_163316_llm-generated_service_requests_HPD_6bc6b3
+forecasting,forecasting.files.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] forecast files present,pass,info,agency=NYPD,2026-12-04_163434_agent_service_requests_NYPD_654d97
+forecasting,forecasting.shape.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] forecast covers the right months,pass,info,agency=NYPD,2026-12-2027-02 after actuals to 2026-11
+forecasting,forecasting.values.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] predictions finite and non-negative,pass,info,agency=NYPD,3 valid
+forecasting,forecasting.intervals.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] every prediction inside its 95% range,pass,info,agency=NYPD,consistent
+forecasting,forecasting.history_matches_source.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] training history equals the source data (recomputed),pass,info,agency=NYPD,all 35 months match
+forecasting,forecasting.selection_rule.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] selected model has the lowest validation MAE,pass,info,agency=NYPD,"selected ets (1,668.9 MAE); lowest ets (1,668.9)"
+forecasting,forecasting.beats_baseline.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] selected model beats the naive baselines,pass,info,agency=NYPD,"1,669 vs baseline 3,995"
+forecasting,forecasting.holdout_recomputed.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] holdout MAE recomputes exactly,pass,info,agency=NYPD,"stored 5,164.612, recomputed 5,164.612"
+forecasting,forecasting.holdout_vs_validation.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] holdout error in line with validation (<= 2x),warn,warning,agency=NYPD,"holdout 5,165 = 3.1x validation 1,669"
+forecasting,forecasting.not_expired.2026-12-04_163434_agent_service_requests_NYPD_654d97,[agency=NYPD] forecast still covers future months,pass,info,agency=NYPD,forecast ends 2027-02; current month 2026-12
+forecasting,forecasting.files.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] forecast files present,pass,info,citywide,2026-12-04_183343_agent_open_backlog_month_end_435857
+forecasting,forecasting.shape.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] forecast covers the right months,pass,info,citywide,2026-11-2027-01 after actuals to 2026-10
+forecasting,forecasting.values.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] predictions finite and non-negative,pass,info,citywide,3 valid
+forecasting,forecasting.intervals.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] every prediction inside its 95% range,pass,info,citywide,consistent
+forecasting,forecasting.selection_rule.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] selected model has the lowest validation MAE,pass,info,citywide,"selected arima (1,700.1 MAE); lowest arima (1,700.1)"
+forecasting,forecasting.beats_baseline.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] selected model beats the naive baselines,pass,info,citywide,"1,700 vs baseline 3,494"
+forecasting,forecasting.holdout_recomputed.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] holdout MAE recomputes exactly,pass,info,citywide,"stored 1,553.639, recomputed 1,553.639"
+forecasting,forecasting.holdout_vs_validation.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] holdout error in line with validation (<= 2x),pass,info,citywide,"holdout 1,554 = 0.9x validation 1,700"
+forecasting,forecasting.holdout_actuals.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] holdout actuals equal the source data,warn,warning,citywide,"2026-08: saved 49,271, source now 72,987"
+forecasting,forecasting.not_expired.2026-12-04_183343_agent_open_backlog_month_end_435857,[citywide] forecast still covers future months,pass,info,citywide,forecast ends 2027-01; current month 2026-12
+forecasting,forecasting.registries_exist,Model registries present,pass,info,,7 registries
+forecasting,forecasting.registry_one_active.citywide,[citywide] exactly one active model,pass,info,,1 active version(s)
+forecasting,forecasting.registry_artifact.citywide,[citywide] active model artifact exists,pass,info,,llm_generated 2026-12-03_2: found
+forecasting,forecasting.registry_one_active.open_backlog_month_end_52e0a827ab47,[open_backlog_month_end_52e0a827ab47] exactly one active model,pass,info,,1 active version(s)
+forecasting,forecasting.registry_artifact.open_backlog_month_end_52e0a827ab47,[open_backlog_month_end_52e0a827ab47] active model artifact exists,pass,info,,arima 2026-12-04_1: found
+forecasting,forecasting.registry_one_active.service_requests_DOT_fc3168ca6dda,[service_requests_DOT_fc3168ca6dda] exactly one active model,pass,info,,1 active version(s)
+forecasting,forecasting.registry_artifact.service_requests_DOT_fc3168ca6dda,[service_requests_DOT_fc3168ca6dda] active model artifact exists,pass,info,,ets 2026-12-04_1: found
+forecasting,forecasting.registry_one_active.service_requests_DPR_adcca1f077e5,[service_requests_DPR_adcca1f077e5] exactly one active model,pass,info,,1 active version(s)
+forecasting,forecasting.registry_artifact.service_requests_DPR_adcca1f077e5,[service_requests_DPR_adcca1f077e5] active model artifact exists,pass,info,,llm_generated 2026-12-04_1: found
+forecasting,forecasting.registry_one_active.service_requests_DSNY_92ea0496410a,[service_requests_DSNY_92ea0496410a] exactly one active model,pass,info,,1 active version(s)
+forecasting,forecasting.registry_artifact.service_requests_DSNY_92ea0496410a,[service_requests_DSNY_92ea0496410a] active model artifact exists,pass,info,,ets 2026-12-04_1: found
+forecasting,forecasting.registry_one_active.service_requests_HPD_5b4c533356bf,[service_requests_HPD_5b4c533356bf] exactly one active model,pass,info,,1 active version(s)
+forecasting,forecasting.registry_artifact.service_requests_HPD_5b4c533356bf,[service_requests_HPD_5b4c533356bf] active model artifact exists,pass,info,,llm_generated 2026-12-04_1: found
+forecasting,forecasting.registry_one_active.service_requests_NYPD_72b485baf863,[service_requests_NYPD_72b485baf863] exactly one active model,pass,info,,1 active version(s)
+forecasting,forecasting.registry_artifact.service_requests_NYPD_72b485baf863,[service_requests_NYPD_72b485baf863] active model artifact exists,pass,info,,ets 2026-12-04_1: found
+forecasting,forecasting.multilevel_reconciled,"Multi-level forecasts add up to citywide (recomputed, within 0.5%)",pass,info,,2026-12-04_171725_multilevel_service_requests_fe9e5a: all levels add up
+forecasting,forecasting.multilevel_fresh,Multi-level forecast still covers future months,pass,info,,2026-12-04_171725_multilevel_service_requests_fe9e5a ends 2027-02
+forecasting,forecasting.model_study_clear_winner,Model study winner is clear-cut,warn,info,,seasonal_ratio chosen in 55% of resamples
+monitoring,monitoring.scan_exists,A complete trend & anomaly scan exists,pass,info,,4 complete of 6 scan folder(s)
+monitoring,monitoring.no_failed_newer_runs,No newer scan run failed part-way,pass,info,,latest complete: 2026-12-15_210855_trends-anomalies_trend-anomaly_30b112
+monitoring,monitoring.portable_paths,Scan output paths point to this machine,pass,info,,paths valid
+monitoring,monitoring.trend.scan_file,trend scan table saved,pass,info,,trend_scan.csv
+monitoring,monitoring.trend.complete,Every flagged trend group is in the findings report,pass,info,,0 flagged group(s) missing from findings
+monitoring,monitoring.trend.no_invented,No trend finding for a group the scan did not flag,pass,info,,0 unflagged finding(s)
+monitoring,monitoring.trend.survey_minimum,No trend judged from a survey month under 30 responses,pass,info,,0 group(s)
+monitoring,monitoring.trend.replay,trend scan replays identically where the data period is unchanged,pass,info,,all 121 groups reproduce
+monitoring,monitoring.anomaly.scan_file,anomaly scan table saved,pass,info,,anomaly_scan.csv
+monitoring,monitoring.anomaly.complete,Every flagged anomaly group is in the findings report,pass,info,,0 flagged group(s) missing from findings
+monitoring,monitoring.anomaly.no_invented,No anomaly finding for a group the scan did not flag,pass,info,,0 unflagged finding(s)
+monitoring,monitoring.anomaly.survey_minimum,No anomaly judged from a survey month under 30 responses,pass,info,,0 group(s)
+monitoring,monitoring.anomaly.replay,anomaly scan replays identically where the data period is unchanged,pass,info,,all 121 groups reproduce
+monitoring,monitoring.summary_grounded,Every number in the agent's summary is in the scan,pass,info,,all grounded
+problem_detection,pd.run_exists,A Problem Detection report exists,pass,info,,2026-12-15_175712_phase4_f1a7d321
+problem_detection,pd.schema,Report passes the Phase 5 input contract,pass,info,,schema 1.0 valid
+problem_detection,pd.completed,Report status is completed,pass,info,,status completed; agent completed
+problem_detection,pd.acceptance,Own acceptance checks pass,pass,info,,all pass
+problem_detection,pd.sources_found,Every cited source file exists on this machine,pass,info,,29 found (0 recorded on another computer and re-anchored)
+problem_detection,pd.sources_unchanged,Cited sources unchanged since the run (SHA-256),pass,info,,all hashes match
+problem_detection,pd.evidence_matches_files,Every cited CSV row matches the source file (re-read),pass,info,,all 851 cited rows match
+problem_detection,pd.primary_ml_evidence,Every case rests on ML trend/anomaly/forecast evidence,pass,info,,0 case(s) without: []
+problem_detection,pd.operational_support,Every case has operational evidence or says it is missing,pass,info,,0 case(s): []
+problem_detection,pd.ai_grounded,Every number in the Qwen interpretations is in the case evidence,pass,info,,16 interpretations checked
+problem_detection,pd.replay,Phase 4 reproduces from the current ML outputs,pass,info,,22 signals reproduce exactly
+decision,decision.run_exists,A Decision report exists,pass,info,,2026-12-15_184308_phase5_57eea5c2
+decision,decision.completed,Report status is completed and acceptance passes,pass,info,,status completed; acceptance pass; agent completed
+decision,decision.input_hash,Phase 4 input file unchanged since the decision run,pass,info,,2026-12-15_175712_phase4_f1a7d321: SHA-256 matches
+decision,decision.uses_latest_phase4,Decisions are based on the newest Phase 4 report,pass,info,,used 2026-12-15_175712_phase4_f1a7d321; newest 2026-12-15_175712_phase4_f1a7d321
+decision,decision.policy_replay,"Risk, quality and allowed decisions replay exactly",pass,info,,16 assessments reproduce
+decision,decision.allowed_only,Every decision is one the policy allows,pass,info,,forbidden: []
+decision,decision.required_evidence,Every decision cites all required evidence,pass,info,,0 decision(s): []
+decision,decision.evidence_exists,Every cited evidence ID exists in the input,pass,info,,0 decision(s): []
+decision,decision.not_executed,No action was executed,pass,info,,executed: []
+decision,decision.rationale_grounded,Every number in agent rationales is in the evidence,pass,info,,all rationales grounded
+decision,decision.refresh_requested,Every refresh-only case asked for fresh evidence,pass,info,,0 case(s) without a request: []
+decision,decision.policy_unchanged,Decision policy file unchanged since the run,pass,info,,decision_config.json
+action,action.completed,Report status is completed and acceptance passes,pass,info,,status completed; acceptance pass
+action,action.input_hash,Phase 5 input unchanged since the action run,pass,info,,2026-12-15_184308_phase5_57eea5c2: SHA-256 matches
+action,action.uses_latest_phase5,Actions are based on the newest Decision report,pass,info,,used 2026-12-15_184308_phase5_57eea5c2; newest 2026-12-15_184308_phase5_57eea5c2
+action,action.linked,Every action links to a Phase 5 decision,pass,info,,0 orphan(s): []
+action,action.matches_decision,Action risk and decision equal the Phase 5 decision,pass,info,,0: []
+action,action.role_replay,Required approval role replays from the policy,pass,info,,46 actions
+action,action.not_executed,Every published action is a proposal only,pass,info,,[]
+action,action.approval_required,Every action requires human approval,pass,info,,[]
+action,action.citations_valid,Every cited evidence ID exists,pass,info,,[]
+action,action.text_grounded,Every number in action texts is in the evidence,pass,info,,all grounded
+action,action.imported,Latest proposed actions are in the tracking database,pass,info,,0 not imported
+action,action.approver_authority,Every approval was made by a sufficiently senior role or the LOW-risk policy,pass,info,,0: []
+action,action.approval_audited,Every approved action has an audit-trail record,pass,info,,0 without a record: []; 1 automatic approval(s) checked against the decision log
+action,action.status_needs_approval,Only approved actions carry an implementation status,pass,info,,0 unapproved with a status
+action,action.status_transitions,Every status change follows the allowed transitions,pass,info,,0: []
+action,action.agent_approved,"The agent only carried out allowed actions, after approval",pass,info,,"0 agent attempt(s), all approved before they started"
+action,action.agent_finished,Every action the agent started has a recorded result,pass,info,,0 unfinished: []
+action,action.agent_outputs,Reports behind completed agent actions exist,pass,info,,0 missing: []
+action,action.overdue_escalated,Overdue HIGH / P1 reviews are escalated,warn,warning,,"4 overdue, 4 not escalated (run the escalations command)"
+action,action.pending_reviews,Proposed actions are being reviewed,pass,info,,"102 awaiting review, 4 overdue"
+message_board,board.readable,Message board readable,pass,info,,27 message(s)
+message_board,board.requests_answered,No request open longer than 7 days,pass,info,,0 stale: [] - run run_citysignal_agent_requests.py
+message_board,board.replies_linked,Every reply links to a request about the same case,pass,info,,[]
+message_board,board.no_failed_requests,No request failed,pass,info,,[]
+message_board,board.reply_outputs_exist,Outputs named in replies exist,pass,info,,[]
+lineage,lineage.newest_forecast->Phase_4,Phase 4 ran after the newest forecast,pass,info,,newest forecast 2026-12-04 15:45; Phase 4 2026-12-15 17:57
+lineage,lineage.newest_scan->Phase_4,Phase 4 ran after the newest scan,warn,warning,,newest scan 2026-12-15 21:08; Phase 4 2026-12-15 17:57 - Phase 4 does not include the newer newest scan; rerun it
+lineage,lineage.Phase_4->Phase_5,Phase 5 ran after the Phase 4,pass,info,,Phase 4 2026-12-15 17:57; Phase 5 2026-12-15 18:43
+lineage,lineage.Phase_5->Phase_5b,Phase 5b ran after the Phase 5,pass,info,,Phase 5 2026-12-15 18:43; Phase 5b 2026-12-15 19:15
+lineage,lineage.age.newest_forecast,newest forecast is recent (<= 31 days),pass,info,,11 days old
+lineage,lineage.age.newest_scan,newest scan is recent (<= 31 days),pass,info,,-1 days old
+lineage,lineage.age.Phase_4,Phase 4 is recent (<= 31 days),pass,info,,0 days old
+lineage,lineage.age.Phase_5,Phase 5 is recent (<= 31 days),pass,info,,0 days old
+lineage,lineage.age.Phase_5b,Phase 5b is recent (<= 31 days),pass,info,,0 days old

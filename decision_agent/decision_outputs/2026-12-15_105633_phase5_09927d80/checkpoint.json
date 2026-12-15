@@ -1,0 +1,1480 @@
+{
+  "run_id": "2026-12-15_105633_phase5_09927d80",
+  "status": "in_progress",
+  "completed_cases": 15,
+  "decisions": [
+    {
+      "problem_id": "p_87cc9ab62d49066d",
+      "group_id": "complaint_type=ILLEGAL PARKING",
+      "scope": {
+        "complaint_type": "ILLEGAL PARKING"
+      },
+      "decision_id": "d_5f627707ba91a193",
+      "decision": "REFRESH_EVIDENCE",
+      "risk_level": "HIGH",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "HIGH",
+        "provisional_signal_risk": "HIGH",
+        "signal_score": 6,
+        "score_components": [
+          {
+            "rule": "metric:request_volume",
+            "points": 1
+          },
+          {
+            "rule": "metric:resolution_satisfaction",
+            "points": 2
+          },
+          {
+            "rule": "metric:resolution_time",
+            "points": 2
+          },
+          {
+            "rule": "multiple_metric_types",
+            "points": 1
+          }
+        ],
+        "quality": "historical_only",
+        "blocking_reasons": [],
+        "stale_signals": [
+          {
+            "metric": "resolution_time",
+            "period": "2026-09-01",
+            "age_days": 105
+          },
+          {
+            "metric": "resolution_satisfaction",
+            "period": "2026-08-01",
+            "age_days": 136
+          }
+        ],
+        "allowed_decisions": [
+          "REFRESH_EVIDENCE"
+        ],
+        "required_evidence_ids": [
+          "e1",
+          "e25",
+          "e53",
+          "e2",
+          "e3"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Observation is 105 days old; historical signal, current persistence unverified",
+          "Observation is 136 days old; historical signal, current persistence unverified",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality.",
+          "Signals are more than one calendar month apart; temporal corroboration is weak"
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "request_volume: emerging_increase through 2026-11-01; resolution_time: emerging_delay through 2026-09-01; resolution_satisfaction: sustained_decline through 2026-08-01",
+      "signals": [
+        {
+          "metric": "request_volume",
+          "classification": "emerging_increase",
+          "period": "2026-11-01",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "metric": "resolution_time",
+          "classification": "emerging_delay",
+          "period": "2026-09-01",
+          "evidence_ids": [
+            "e25",
+            "e26",
+            "e27",
+            "e28"
+          ]
+        },
+        {
+          "metric": "resolution_satisfaction",
+          "classification": "sustained_decline",
+          "period": "2026-08-01",
+          "evidence_ids": [
+            "e53",
+            "e54",
+            "e55",
+            "e56"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e1",
+        "e25",
+        "e53",
+        "e2",
+        "e3"
+      ],
+      "agent_reasoning": {
+        "text": "The case involves multiple metrics with historical signals that are stale. Refreshing evidence is necessary to ensure current data is used for accurate decision-making.",
+        "uncertainties": [
+          "Stale data may affect the accuracy of the assessment.",
+          "Temporal correlation between metrics is weak."
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_87cc9ab62d49066d",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [
+        {
+          "message_id": "m_e06801b365674e94",
+          "topic": "trend_rescan",
+          "recipient": "monitoring_agent",
+          "duplicate": false,
+          "origin": "policy_auto"
+        }
+      ],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_9f5acba4523d329f",
+      "group_id": "complaint_type=MISSED COLLECTION",
+      "scope": {
+        "complaint_type": "MISSED COLLECTION"
+      },
+      "decision_id": "d_e97169d9fd48f071",
+      "decision": "REFRESH_EVIDENCE",
+      "risk_level": "HIGH",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "HIGH",
+        "provisional_signal_risk": "HIGH",
+        "signal_score": 5,
+        "score_components": [
+          {
+            "rule": "metric:request_volume",
+            "points": 1
+          },
+          {
+            "rule": "metric:resolution_time",
+            "points": 2
+          },
+          {
+            "rule": "multiple_metric_types",
+            "points": 1
+          },
+          {
+            "rule": "acute_anomaly",
+            "points": 1
+          }
+        ],
+        "quality": "historical_only",
+        "blocking_reasons": [],
+        "stale_signals": [
+          {
+            "metric": "resolution_time",
+            "period": "2026-09-01",
+            "age_days": 105
+          }
+        ],
+        "allowed_decisions": [
+          "REFRESH_EVIDENCE"
+        ],
+        "required_evidence_ids": [
+          "e5",
+          "e69",
+          "e6",
+          "e7"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Observation is 105 days old; historical signal, current persistence unverified",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality.",
+          "Signals are more than one calendar month apart; temporal corroboration is weak"
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "request_volume: sustained_increase through 2026-11-01; resolution_time: unusually_long through 2026-09-01",
+      "signals": [
+        {
+          "metric": "request_volume",
+          "classification": "sustained_increase",
+          "period": "2026-11-01",
+          "evidence_ids": [
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "metric": "resolution_time",
+          "classification": "unusually_long",
+          "period": "2026-09-01",
+          "evidence_ids": [
+            "e69",
+            "e70",
+            "e71",
+            "e72"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e5",
+        "e69",
+        "e6",
+        "e7"
+      ],
+      "agent_reasoning": {
+        "text": "The evidence indicates a high risk due to sustained increase in request volume and unusually long resolution times. However, the signals are stale and require refresh to ensure current accuracy.",
+        "uncertainties": [
+          "Stale data may not reflect current conditions",
+          "Temporal correlation between metrics is weak"
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_9f5acba4523d329f",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [
+        {
+          "message_id": "m_786ab7a771a8477c",
+          "topic": "trend_rescan",
+          "recipient": "monitoring_agent",
+          "duplicate": false,
+          "origin": "policy_auto"
+        }
+      ],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_875d4c2a52cc491c",
+      "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=BROOKLYN",
+      "scope": {
+        "complaint_type": "ILLEGAL PARKING",
+        "borough_analysis": "BROOKLYN"
+      },
+      "decision_id": "d_af51ce86f1263d5e",
+      "decision": "MONITOR",
+      "risk_level": "LOW",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "LOW",
+        "provisional_signal_risk": "LOW",
+        "signal_score": 1,
+        "score_components": [
+          {
+            "rule": "metric:request_volume",
+            "points": 1
+          }
+        ],
+        "quality": "sufficient_for_review",
+        "blocking_reasons": [],
+        "stale_signals": [],
+        "allowed_decisions": [
+          "MONITOR",
+          "INVESTIGATE"
+        ],
+        "required_evidence_ids": [
+          "e9",
+          "e10",
+          "e11"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "request_volume: emerging_increase through 2026-11-01",
+      "signals": [
+        {
+          "metric": "request_volume",
+          "classification": "emerging_increase",
+          "period": "2026-11-01",
+          "evidence_ids": [
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e9",
+        "e10",
+        "e11"
+      ],
+      "agent_reasoning": {
+        "text": "The request volume shows an emerging increase, but the risk level is low. Monitoring is appropriate to track trends without immediate escalation.",
+        "uncertainties": [
+          "Uncertain if the increase is due to external factors.",
+          "Need for further data to confirm trends."
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_875d4c2a52cc491c",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_5e939f0a4861c505",
+      "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=STATEN ISLAND",
+      "scope": {
+        "complaint_type": "ILLEGAL PARKING",
+        "borough_analysis": "STATEN ISLAND"
+      },
+      "decision_id": "d_fa11087487f7b53c",
+      "decision": "MONITOR",
+      "risk_level": "LOW",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "LOW",
+        "provisional_signal_risk": "LOW",
+        "signal_score": 1,
+        "score_components": [
+          {
+            "rule": "metric:request_volume",
+            "points": 1
+          }
+        ],
+        "quality": "sufficient_for_review",
+        "blocking_reasons": [],
+        "stale_signals": [],
+        "allowed_decisions": [
+          "MONITOR",
+          "INVESTIGATE"
+        ],
+        "required_evidence_ids": [
+          "e13",
+          "e14",
+          "e15"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "request_volume: emerging_increase through 2026-11-01",
+      "signals": [
+        {
+          "metric": "request_volume",
+          "classification": "emerging_increase",
+          "period": "2026-11-01",
+          "evidence_ids": [
+            "e13",
+            "e14",
+            "e15",
+            "e16"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e13",
+        "e14",
+        "e15"
+      ],
+      "agent_reasoning": {
+        "text": "The request volume shows an emerging increase, but the risk level is low. Monitoring is appropriate to track trends without immediate escalation.",
+        "uncertainties": [
+          "Uncertain if the increase is due to external factors.",
+          "Need for further analysis on resolution times and satisfaction rates."
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_5e939f0a4861c505",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_d3bdb6b375d95edb",
+      "group_id": "complaint_type=MISSED COLLECTION | borough_analysis=QUEENS",
+      "scope": {
+        "complaint_type": "MISSED COLLECTION",
+        "borough_analysis": "QUEENS"
+      },
+      "decision_id": "d_a9182216bfa20b37",
+      "decision": "MONITOR",
+      "risk_level": "LOW",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "LOW",
+        "provisional_signal_risk": "LOW",
+        "signal_score": 1,
+        "score_components": [
+          {
+            "rule": "metric:request_volume",
+            "points": 1
+          }
+        ],
+        "quality": "sufficient_for_review",
+        "blocking_reasons": [],
+        "stale_signals": [],
+        "allowed_decisions": [
+          "MONITOR",
+          "INVESTIGATE"
+        ],
+        "required_evidence_ids": [
+          "e17",
+          "e18",
+          "e19"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "request_volume: sustained_increase through 2026-11-01",
+      "signals": [
+        {
+          "metric": "request_volume",
+          "classification": "sustained_increase",
+          "period": "2026-11-01",
+          "evidence_ids": [
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e17",
+        "e18",
+        "e19"
+      ],
+      "agent_reasoning": {
+        "text": "The sustained increase in request volume and operational data indicate a need for ongoing monitoring to assess trends and ensure service quality.",
+        "uncertainties": [
+          "Potential for seasonal variations",
+          "Need for further analysis on resolution times"
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_d3bdb6b375d95edb",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_a74c4052e9e9b424",
+      "group_id": "complaint_type=MISSED COLLECTION | borough_analysis=STATEN ISLAND",
+      "scope": {
+        "complaint_type": "MISSED COLLECTION",
+        "borough_analysis": "STATEN ISLAND"
+      },
+      "decision_id": "d_f73c4e9b62d06b57",
+      "decision": "MONITOR",
+      "risk_level": "LOW",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "LOW",
+        "provisional_signal_risk": "LOW",
+        "signal_score": 1,
+        "score_components": [
+          {
+            "rule": "metric:request_volume",
+            "points": 1
+          }
+        ],
+        "quality": "sufficient_for_review",
+        "blocking_reasons": [],
+        "stale_signals": [],
+        "allowed_decisions": [
+          "MONITOR",
+          "INVESTIGATE"
+        ],
+        "required_evidence_ids": [
+          "e21",
+          "e22",
+          "e23"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "request_volume: sustained_increase through 2026-11-01",
+      "signals": [
+        {
+          "metric": "request_volume",
+          "classification": "sustained_increase",
+          "period": "2026-11-01",
+          "evidence_ids": [
+            "e21",
+            "e22",
+            "e23",
+            "e24"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e21",
+        "e22",
+        "e23"
+      ],
+      "agent_reasoning": {
+        "text": "The sustained increase in request volume through 2026-11-01 indicates a potential need for monitoring. The operational data and resolution experience show consistent service request handling, but further investigation may be required.",
+        "uncertainties": [
+          "Uncertainty in causality between request volume and resolution times",
+          "Uncertainty in long-term trends without more recent data"
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_a74c4052e9e9b424",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_ce1aa7828f862e07",
+      "group_id": "complaint_type=HEAT/HOT WATER | borough_analysis=MANHATTAN",
+      "scope": {
+        "complaint_type": "HEAT/HOT WATER",
+        "borough_analysis": "MANHATTAN"
+      },
+      "decision_id": "d_0947ff47cadd4bb8",
+      "decision": "REFRESH_EVIDENCE",
+      "risk_level": "MEDIUM",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "MEDIUM",
+        "provisional_signal_risk": "MEDIUM",
+        "signal_score": 2,
+        "score_components": [
+          {
+            "rule": "metric:resolution_time",
+            "points": 2
+          }
+        ],
+        "quality": "historical_only",
+        "blocking_reasons": [],
+        "stale_signals": [
+          {
+            "metric": "resolution_time",
+            "period": "2026-09-01",
+            "age_days": 105
+          }
+        ],
+        "allowed_decisions": [
+          "REFRESH_EVIDENCE"
+        ],
+        "required_evidence_ids": [
+          "e29",
+          "e30",
+          "e31"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Observation is 105 days old; historical signal, current persistence unverified",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "resolution_time: emerging_delay through 2026-09-01",
+      "signals": [
+        {
+          "metric": "resolution_time",
+          "classification": "emerging_delay",
+          "period": "2026-09-01",
+          "evidence_ids": [
+            "e29",
+            "e30",
+            "e31",
+            "e32"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e29",
+        "e30",
+        "e31"
+      ],
+      "agent_reasoning": {
+        "text": "The evidence is historical and over 105 days old, requiring refreshed data for accurate assessment.",
+        "uncertainties": [
+          "Stale data may affect current analysis",
+          "Co-occurrence does not imply causality"
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_ce1aa7828f862e07",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [
+        {
+          "message_id": "m_4c3c7f55177b43b0",
+          "topic": "trend_rescan",
+          "recipient": "monitoring_agent",
+          "duplicate": false,
+          "origin": "policy_auto"
+        }
+      ],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_e038919f4028d1ae",
+      "group_id": "complaint_type=HEAT/HOT WATER | borough_analysis=QUEENS",
+      "scope": {
+        "complaint_type": "HEAT/HOT WATER",
+        "borough_analysis": "QUEENS"
+      },
+      "decision_id": "d_ea42d0306c811b79",
+      "decision": "REFRESH_EVIDENCE",
+      "risk_level": "MEDIUM",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "MEDIUM",
+        "provisional_signal_risk": "MEDIUM",
+        "signal_score": 2,
+        "score_components": [
+          {
+            "rule": "metric:resolution_time",
+            "points": 2
+          }
+        ],
+        "quality": "historical_only",
+        "blocking_reasons": [],
+        "stale_signals": [
+          {
+            "metric": "resolution_time",
+            "period": "2026-09-01",
+            "age_days": 105
+          }
+        ],
+        "allowed_decisions": [
+          "REFRESH_EVIDENCE"
+        ],
+        "required_evidence_ids": [
+          "e33",
+          "e34",
+          "e35"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Observation is 105 days old; historical signal, current persistence unverified",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "resolution_time: emerging_delay through 2026-09-01",
+      "signals": [
+        {
+          "metric": "resolution_time",
+          "classification": "emerging_delay",
+          "period": "2026-09-01",
+          "evidence_ids": [
+            "e33",
+            "e34",
+            "e35",
+            "e36"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e33",
+        "e34",
+        "e35"
+      ],
+      "agent_reasoning": {
+        "text": "The resolution time metric shows an emerging delay, but the evidence is historical and stale. Refreshing evidence is necessary to ensure current accuracy and validity.",
+        "uncertainties": [
+          "Stale historical data may not reflect current conditions",
+          "Co-occurrence of metrics does not establish causality"
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_e038919f4028d1ae",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [
+        {
+          "message_id": "m_0942099738ef4de4",
+          "topic": "trend_rescan",
+          "recipient": "monitoring_agent",
+          "duplicate": false,
+          "origin": "policy_auto"
+        }
+      ],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_3a760624c4f9ab89",
+      "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=BRONX",
+      "scope": {
+        "complaint_type": "ILLEGAL PARKING",
+        "borough_analysis": "BRONX"
+      },
+      "decision_id": "d_fb49b0e41a6eb165",
+      "decision": "REFRESH_EVIDENCE",
+      "risk_level": "HIGH",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "HIGH",
+        "provisional_signal_risk": "HIGH",
+        "signal_score": 5,
+        "score_components": [
+          {
+            "rule": "metric:resolution_satisfaction",
+            "points": 2
+          },
+          {
+            "rule": "metric:resolution_time",
+            "points": 2
+          },
+          {
+            "rule": "multiple_metric_types",
+            "points": 1
+          }
+        ],
+        "quality": "historical_only",
+        "blocking_reasons": [],
+        "stale_signals": [
+          {
+            "metric": "resolution_time",
+            "period": "2026-09-01",
+            "age_days": 105
+          },
+          {
+            "metric": "resolution_satisfaction",
+            "period": "2026-08-01",
+            "age_days": 136
+          }
+        ],
+        "allowed_decisions": [
+          "REFRESH_EVIDENCE"
+        ],
+        "required_evidence_ids": [
+          "e37",
+          "e61",
+          "e38",
+          "e39"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Observation is 105 days old; historical signal, current persistence unverified",
+          "Observation is 136 days old; historical signal, current persistence unverified",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "resolution_time: worsening_delay through 2026-09-01; resolution_satisfaction: sustained_decline through 2026-08-01",
+      "signals": [
+        {
+          "metric": "resolution_time",
+          "classification": "worsening_delay",
+          "period": "2026-09-01",
+          "evidence_ids": [
+            "e37",
+            "e38",
+            "e39",
+            "e40"
+          ]
+        },
+        {
+          "metric": "resolution_satisfaction",
+          "classification": "sustained_decline",
+          "period": "2026-08-01",
+          "evidence_ids": [
+            "e61",
+            "e62",
+            "e63",
+            "e64"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e37",
+        "e61",
+        "e38",
+        "e39"
+      ],
+      "agent_reasoning": {
+        "text": "The evidence is historical and stale, requiring refresh to ensure current accuracy and relevance.",
+        "uncertainties": [
+          "Stale data may not reflect current conditions",
+          "Historical trends may not predict future outcomes"
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_3a760624c4f9ab89",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [
+        {
+          "message_id": "m_a2b6f7be35f842be",
+          "topic": "trend_rescan",
+          "recipient": "monitoring_agent",
+          "duplicate": false,
+          "origin": "policy_auto"
+        }
+      ],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_e972bd9089b4c871",
+      "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=MANHATTAN",
+      "scope": {
+        "complaint_type": "ILLEGAL PARKING",
+        "borough_analysis": "MANHATTAN"
+      },
+      "decision_id": "d_b4714846a9523d0e",
+      "decision": "REFRESH_EVIDENCE",
+      "risk_level": "HIGH",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "HIGH",
+        "provisional_signal_risk": "HIGH",
+        "signal_score": 5,
+        "score_components": [
+          {
+            "rule": "metric:resolution_satisfaction",
+            "points": 2
+          },
+          {
+            "rule": "metric:resolution_time",
+            "points": 2
+          },
+          {
+            "rule": "multiple_metric_types",
+            "points": 1
+          }
+        ],
+        "quality": "historical_only",
+        "blocking_reasons": [],
+        "stale_signals": [
+          {
+            "metric": "resolution_time",
+            "period": "2026-09-01",
+            "age_days": 105
+          },
+          {
+            "metric": "resolution_satisfaction",
+            "period": "2026-08-01",
+            "age_days": 136
+          }
+        ],
+        "allowed_decisions": [
+          "REFRESH_EVIDENCE"
+        ],
+        "required_evidence_ids": [
+          "e41",
+          "e65",
+          "e42",
+          "e43"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Observation is 105 days old; historical signal, current persistence unverified",
+          "Observation is 136 days old; historical signal, current persistence unverified",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "resolution_time: worsening_delay through 2026-09-01; resolution_satisfaction: sustained_decline through 2026-08-01",
+      "signals": [
+        {
+          "metric": "resolution_time",
+          "classification": "worsening_delay",
+          "period": "2026-09-01",
+          "evidence_ids": [
+            "e41",
+            "e42",
+            "e43",
+            "e44"
+          ]
+        },
+        {
+          "metric": "resolution_satisfaction",
+          "classification": "sustained_decline",
+          "period": "2026-08-01",
+          "evidence_ids": [
+            "e65",
+            "e66",
+            "e67",
+            "e68"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e41",
+        "e65",
+        "e42",
+        "e43"
+      ],
+      "agent_reasoning": {
+        "text": "The evidence is historical and stale, requiring refresh to ensure current accuracy and relevance.",
+        "uncertainties": [
+          "Stale data may not reflect current conditions.",
+          "Refreshed evidence may alter risk assessment."
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_e972bd9089b4c871",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [
+        {
+          "message_id": "m_2477d7948b6a425a",
+          "topic": "trend_rescan",
+          "recipient": "monitoring_agent",
+          "duplicate": false,
+          "origin": "policy_auto"
+        }
+      ],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_4fcbc6ce61a81b68",
+      "group_id": "complaint_type=ILLEGAL PARKING | borough_analysis=QUEENS",
+      "scope": {
+        "complaint_type": "ILLEGAL PARKING",
+        "borough_analysis": "QUEENS"
+      },
+      "decision_id": "d_77555f8ab0806ca4",
+      "decision": "REFRESH_EVIDENCE",
+      "risk_level": "MEDIUM",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "MEDIUM",
+        "provisional_signal_risk": "MEDIUM",
+        "signal_score": 2,
+        "score_components": [
+          {
+            "rule": "metric:resolution_time",
+            "points": 2
+          }
+        ],
+        "quality": "historical_only",
+        "blocking_reasons": [],
+        "stale_signals": [
+          {
+            "metric": "resolution_time",
+            "period": "2026-09-01",
+            "age_days": 105
+          }
+        ],
+        "allowed_decisions": [
+          "REFRESH_EVIDENCE"
+        ],
+        "required_evidence_ids": [
+          "e45",
+          "e46",
+          "e47"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Observation is 105 days old; historical signal, current persistence unverified",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "resolution_time: worsening_delay through 2026-09-01",
+      "signals": [
+        {
+          "metric": "resolution_time",
+          "classification": "worsening_delay",
+          "period": "2026-09-01",
+          "evidence_ids": [
+            "e45",
+            "e46",
+            "e47",
+            "e48"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e45",
+        "e46",
+        "e47"
+      ],
+      "agent_reasoning": {
+        "text": "The resolution_time metric shows a worsening delay, but the evidence is historical and stale. Refreshing evidence is needed to ensure current accuracy.",
+        "uncertainties": [
+          "Stale historical data may not reflect current conditions",
+          "Co-occurrence of metrics does not establish causality"
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_4fcbc6ce61a81b68",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [
+        {
+          "message_id": "m_f87538a6dae04cbb",
+          "topic": "trend_rescan",
+          "recipient": "monitoring_agent",
+          "duplicate": false,
+          "origin": "policy_auto"
+        }
+      ],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_e6a4f9cd323c0eff",
+      "group_id": "complaint_type=MISSED COLLECTION | borough_analysis=BRONX",
+      "scope": {
+        "complaint_type": "MISSED COLLECTION",
+        "borough_analysis": "BRONX"
+      },
+      "decision_id": "d_36e871157c1e8ea4",
+      "decision": "REFRESH_EVIDENCE",
+      "risk_level": "MEDIUM",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "MEDIUM",
+        "provisional_signal_risk": "MEDIUM",
+        "signal_score": 2,
+        "score_components": [
+          {
+            "rule": "metric:resolution_time",
+            "points": 2
+          }
+        ],
+        "quality": "historical_only",
+        "blocking_reasons": [],
+        "stale_signals": [
+          {
+            "metric": "resolution_time",
+            "period": "2026-09-01",
+            "age_days": 105
+          }
+        ],
+        "allowed_decisions": [
+          "REFRESH_EVIDENCE"
+        ],
+        "required_evidence_ids": [
+          "e49",
+          "e50",
+          "e51"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Observation is 105 days old; historical signal, current persistence unverified",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "resolution_time: emerging_delay through 2026-09-01",
+      "signals": [
+        {
+          "metric": "resolution_time",
+          "classification": "emerging_delay",
+          "period": "2026-09-01",
+          "evidence_ids": [
+            "e49",
+            "e50",
+            "e51",
+            "e52"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e49",
+        "e50",
+        "e51"
+      ],
+      "agent_reasoning": {
+        "text": "The evidence is historical and 105 days old, requiring fresher data for accurate assessment.",
+        "uncertainties": [
+          "Stale data may affect current analysis",
+          "Co-occurrence does not imply causality"
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_e6a4f9cd323c0eff",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [
+        {
+          "message_id": "m_405b2b269326491f",
+          "topic": "trend_rescan",
+          "recipient": "monitoring_agent",
+          "duplicate": false,
+          "origin": "policy_auto"
+        }
+      ],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_3a98eb61653ef29c",
+      "group_id": "borough_analysis=MANHATTAN",
+      "scope": {
+        "borough_analysis": "MANHATTAN"
+      },
+      "decision_id": "d_4462e7f3c13ad5ec",
+      "decision": "REFRESH_EVIDENCE",
+      "risk_level": "MEDIUM",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "MEDIUM",
+        "provisional_signal_risk": "MEDIUM",
+        "signal_score": 2,
+        "score_components": [
+          {
+            "rule": "metric:resolution_satisfaction",
+            "points": 2
+          }
+        ],
+        "quality": "historical_only",
+        "blocking_reasons": [],
+        "stale_signals": [
+          {
+            "metric": "resolution_satisfaction",
+            "period": "2026-08-01",
+            "age_days": 136
+          }
+        ],
+        "allowed_decisions": [
+          "REFRESH_EVIDENCE"
+        ],
+        "required_evidence_ids": [
+          "e57",
+          "e58",
+          "e59"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Observation is 136 days old; historical signal, current persistence unverified",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "resolution_satisfaction: sustained_decline through 2026-08-01",
+      "signals": [
+        {
+          "metric": "resolution_satisfaction",
+          "classification": "sustained_decline",
+          "period": "2026-08-01",
+          "evidence_ids": [
+            "e57",
+            "e58",
+            "e59",
+            "e60"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e57",
+        "e58",
+        "e59"
+      ],
+      "agent_reasoning": {
+        "text": "The resolution satisfaction metric shows a sustained decline, but the evidence is historical and may not reflect current conditions. Refreshing evidence is necessary to ensure accurate assessment.",
+        "uncertainties": [
+          "Historical data may not reflect current trends",
+          "Co-occurrence of metrics does not establish causality"
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_3a98eb61653ef29c",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [
+        {
+          "message_id": "m_dd4c468bebf54ef4",
+          "topic": "trend_rescan",
+          "recipient": "monitoring_agent",
+          "duplicate": false,
+          "origin": "policy_auto"
+        }
+      ],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_e8bf410d2ce520f7",
+      "group_id": "agency=DPR",
+      "scope": {
+        "agency": "DPR"
+      },
+      "decision_id": "d_cc1f5a87c2d97769",
+      "decision": "MONITOR",
+      "risk_level": "LOW",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "LOW",
+        "provisional_signal_risk": "LOW",
+        "signal_score": 1,
+        "score_components": [
+          {
+            "rule": "metric:request_volume",
+            "points": 1
+          }
+        ],
+        "quality": "sufficient_for_review",
+        "blocking_reasons": [],
+        "stale_signals": [],
+        "allowed_decisions": [
+          "MONITOR",
+          "INVESTIGATE"
+        ],
+        "required_evidence_ids": [
+          "e83",
+          "e84",
+          "e85"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Forecast pressure threshold (20.0% year-on-year) is screening policy, not a production alert.",
+          "Forecast uncertainty and model validation quality must be reviewed by Phase 5.",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "request_volume: forecast_demand_pressure through 2026-12-01",
+      "signals": [
+        {
+          "metric": "request_volume",
+          "classification": "forecast_demand_pressure",
+          "period": "2026-12-01",
+          "evidence_ids": [
+            "e81",
+            "e82",
+            "e83",
+            "e84",
+            "e85",
+            "e86"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e83",
+        "e84",
+        "e85"
+      ],
+      "agent_reasoning": {
+        "text": "The forecasted demand pressure is within the screening policy threshold, and the operational and resolution experience data show no immediate risk. Monitoring is appropriate to ensure ongoing compliance and service quality.",
+        "uncertainties": [
+          "Forecast uncertainty and model validation quality require further review.",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_e8bf410d2ce520f7",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [],
+      "agent_status": "completed",
+      "agent_turns": 3
+    },
+    {
+      "problem_id": "p_a5d0eaed5a3cac42",
+      "group_id": "agency=DOT",
+      "scope": {
+        "agency": "DOT"
+      },
+      "decision_id": "d_e4c90e67f14c256b",
+      "decision": "INVESTIGATE",
+      "risk_level": "MEDIUM",
+      "review_role": "operational_manager",
+      "assessment": {
+        "policy_version": "1.0",
+        "risk_level": "MEDIUM",
+        "provisional_signal_risk": "MEDIUM",
+        "signal_score": 2,
+        "score_components": [
+          {
+            "rule": "metric:request_volume",
+            "points": 1
+          },
+          {
+            "rule": "large_demand_deviation",
+            "points": 1
+          }
+        ],
+        "quality": "sufficient_for_review",
+        "blocking_reasons": [],
+        "stale_signals": [],
+        "allowed_decisions": [
+          "INVESTIGATE"
+        ],
+        "required_evidence_ids": [
+          "e89",
+          "e90",
+          "e91"
+        ],
+        "risk_is_calibrated_probability": false,
+        "limitations": [
+          "Forecast pressure threshold (20.0% year-on-year) is screening policy, not a production alert.",
+          "Forecast uncertainty and model validation quality must be reviewed by Phase 5.",
+          "Supporting tables retain their own periods; co-occurrence does not establish causality."
+        ],
+        "default_review_role": "operational_manager",
+        "rule_caution": "Provisional screening policy; validate priorities with managers before deployment."
+      },
+      "verified_summary": "request_volume: forecast_demand_pressure through 2026-12-01",
+      "signals": [
+        {
+          "metric": "request_volume",
+          "classification": "forecast_demand_pressure",
+          "period": "2026-12-01",
+          "evidence_ids": [
+            "e87",
+            "e88",
+            "e89",
+            "e90",
+            "e91",
+            "e92"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "e89",
+        "e90",
+        "e91"
+      ],
+      "agent_reasoning": {
+        "text": "The forecast indicates a significant increase in service requests for the DOT, with predicted changes exceeding 50% compared to previous years. This warrants further investigation to assess operational capacity and service quality.",
+        "uncertainties": [
+          "Forecast accuracy may be affected by model validation quality.",
+          "Co-occurrence of data does not establish causality."
+        ],
+        "verified": false,
+        "review_required": true
+      },
+      "status": "proposed_for_human_review",
+      "execution": {
+        "status": "not_configured",
+        "enabled": false,
+        "action": null
+      },
+      "upstream_problem_id": "p_a5d0eaed5a3cac42",
+      "upstream_run_id": "2026-12-15_101219_phase4_4f2bd21f",
+      "coordination_requests": [],
+      "agent_status": "completed",
+      "agent_turns": 3
+    }
+  ],
+  "errors": []
+}

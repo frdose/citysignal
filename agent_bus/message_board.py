@@ -51,22 +51,23 @@ KINDS = ("request", "evidence", "outcome", "finding")
 # topic -> (allowed senders, allowed recipients, allowed kinds)
 TOPICS: dict[str, tuple[set[str], set[str], set[str]]] = {
     "forecast_refresh": (
-        {"decision_agent", "problem_detection_agent", "verification_agent", "forecasting_agent"},
-        {"forecasting_agent", "decision_agent", "problem_detection_agent", "verification_agent"},
+        {"decision_agent", "problem_detection_agent", "verification_agent", "forecasting_agent", "action_agent"},
+        {"forecasting_agent", "decision_agent", "problem_detection_agent", "verification_agent", "action_agent"},
         {"request", "evidence"},
     ),
     "trend_rescan": (
-        {"decision_agent", "problem_detection_agent", "verification_agent", "monitoring_agent"},
-        {"monitoring_agent", "decision_agent", "problem_detection_agent", "verification_agent"},
+        {"decision_agent", "problem_detection_agent", "verification_agent", "monitoring_agent", "action_agent"},
+        {"monitoring_agent", "decision_agent", "problem_detection_agent", "verification_agent", "action_agent"},
         {"request", "evidence"},
     ),
+    # action_agent: LOW-risk automatic approvals, and progress on approved actions the agent carries out itself.
     "action_review": (
-        {"human_reviewer"},
+        {"human_reviewer", "action_agent"},
         {BROADCAST},
         {"outcome"},
     ),
     "action_status": (
-        {"human_reviewer"},
+        {"human_reviewer", "action_agent"},
         {BROADCAST},
         {"outcome"},
     ),
