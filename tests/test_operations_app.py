@@ -4,7 +4,9 @@ Checks that every existing page still runs, that the Decision Case page shows th
 Operations panel, and that its buttons perform real backend operations (no cosmetic buttons).
 Visual rendering in a browser is not covered here; run `streamlit run app.py` to check it.
 """
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -162,6 +164,72 @@ class OperationsPanel(AppCase):
         session = AppSession()
         self.run_page(session, 'Action Tracker')
         self.assertIn('CitySignal approval policy', session.text())
+
+
+class ShortcutsAndFilters(AppCase):
+    def open(self, session, page, button, values=None):
+        """Press a shortcut, then run the page it leads to."""
+        self.run_page(session, page, values=values, clicks={button})
+        self.run_page(session, page=None)
+
+    def test_from_the_decision_to_the_tracker_to_the_result(self):
+        self.store.review_action(HIGH_REFRESH, 'APPROVE', 'Aya', 'ok')
+        self.store.review_action(MEDIUM_INVESTIGATE, 'APPROVE', 'Aya', 'ok')
+        for action_id in (HIGH_REFRESH, MEDIUM_INVESTIGATE):
+            session = AppSession()
+            self.open(session, 'Decision Case', f'dc_open_tracker_{action_id}',
+                      {'dc_decision_key': self.decision_key(action_id)})
+            self.assertEqual(session.query['page'], 'Action Tracker')
+            self.assertEqual(session.state['at_selected_action'], action_id)
+            self.assertNotIn('View result in Outcome Monitoring', session.text())
+        self.store.update_status(MEDIUM_INVESTIGATE, 'IN_PROGRESS', 'Aya')
+        self.store.update_status(MEDIUM_INVESTIGATE, 'COMPLETED', 'Aya', 'Checked with the agency')
+        self.open(session, 'Action Tracker', f'at_view_result_{MEDIUM_INVESTIGATE}')
+        self.assertEqual(session.query['page'], 'Outcome Monitoring')
+        self.assertIn('Checked with the agency', session.text())
+        self.run_page(session, 'Overview')
+        self.assertNotIn('om_action', session.state)
+
+    def test_actions_awaiting_review_have_no_tracker_button(self):
+        session = AppSession()
+        self.run_page(session, values={'dc_decision_key': self.decision_key(HIGH_REFRESH)})
+        self.assertNotIn('Open in Action Tracker', session.text())
+
+    def test_decisions_can_be_filtered(self):
+        risks = {d['decision_key']: d['risk_level'] for d in self.store._rows('SELECT * FROM decisions')}
+        self.assertGreater(len(set(risks.values())), 1)
+        for risk in set(risks.values()):
+            session = AppSession()
+            self.run_page(session, values={'dc_filter_risk_level': [risk]})
+            self.assertEqual(risks[session.state['dc_decision_key']], risk)
+            self.assertIn(f'Showing {list(risks.values()).count(risk)} of {len(risks)}', session.text())
+
+    def test_superseded_decisions_are_hidden_until_ticked(self):
+        self.store.review_action(HIGH_REFRESH, 'APPROVE', 'Aya', 'ok')
+        old = self.decision_key(HIGH_REFRESH)
+        with closing(sqlite3.connect(self.store.path)) as con, con:
+            con.execute("UPDATE decisions SET superseded_by_phase5_run = 'newer' WHERE decision_key = ?", (old,))
+        for page, text in (('Decision Case', ' · superseded'), ('Action Tracker', 'No action to show')):
+            session = AppSession()
+            self.run_page(session, page)
+            self.assertIn('View superseded decisions (', session.text())
+            self.assertEqual(text in session.text(), page == 'Action Tracker')
+        session = AppSession()
+        self.run_page(session, values={'dc_filter_superseded': True})
+        self.assertIn(' · superseded', session.text())
+        # A link to a superseded decision or action still opens it.
+        session = AppSession()
+        session.state['dc_decision_key'] = old
+        self.open(session, 'Decision Case', f'dc_open_tracker_{HIGH_REFRESH}')
+        self.assertEqual(session.state['at_selected_action'], HIGH_REFRESH)
+
+    def test_actions_can_be_filtered(self):
+        self.store.review_action(HIGH_REFRESH, 'APPROVE', 'Aya', 'ok')
+        self.store.review_action(MEDIUM_INVESTIGATE, 'APPROVE', 'Aya', 'ok')
+        for who, action_id in (('Agent', HIGH_REFRESH), ('Person', MEDIUM_INVESTIGATE)):
+            session = AppSession()
+            self.run_page(session, 'Action Tracker', values={'at_filter_carried_out_by': [who]})
+            self.assertEqual(session.state['at_selected_action'], action_id)
 
 
 class ReviewThroughTheApp(AppCase):

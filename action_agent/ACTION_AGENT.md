@@ -34,6 +34,8 @@ constraints (`execution_status = 'not_configured'`, `execution_enabled = 0`, `no
 | `recheck_kpis` | Scans the indicators again and runs the decision again | After approval, on the re-check date |
 | `monitor_watch` | The same, for a signal being watched | On the re-check date |
 
+A re-run explains only the approved case with the AI model (`--group-id`); the rules still assess every group.
+
 All other actions (assign an owner, plan capacity, investigate, review, escalate) are done by people.
 
 ```
@@ -51,7 +53,9 @@ under **Agent work** in the Action Tracker, or keep `--every 60` running. `"star
 
 **Progress and results.** The Action Tracker and Outcome Monitoring show the current step, refreshed every 3 seconds
 (from `execution_outputs/progress.json`). Finished work is listed in Outcome Monitoring under **Work Carried Out by
-the Agent**. If the computer stops during a run, the next run records that attempt as interrupted and starts again.
+the Agent**, each with two downloads: a report (the
+agent's explanation, the newest figures month by month, the new decision and the next step) and a ZIP of all files. Approved actions on the
+Decision Case page open in the Action Tracker, and finished ones open from there in Outcome Monitoring. If the computer stops during a run, the next run records that attempt as interrupted and starts again.
 
 **Approval rules.** `ActionStore.start_agent_execution()` is the only way an action can start. It reads the audit
 tables, not just the action's status:

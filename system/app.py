@@ -1254,6 +1254,54 @@ cases = fetch_all(
 )
 
 
+def open_in_tracker_button(action):
+    """Decision Case: open an approved action in the Action Tracker."""
+    if action["review_status"] in APPROVED and st.button(
+        "Open in Action Tracker →", key=f"dc_open_tracker_{action['action_id']}"
+    ):
+        ip.go(st, "Action Tracker", {"at_open_action": action["action_id"]})
+
+
+if page != "Outcome Monitoring":
+    st.session_state.pop("om_action", None)  # the opened result is shown for one visit only
+
+
+def clear_filters(prefix):
+    for key in [k for k in st.session_state if str(k).startswith(f"{prefix}_filter_")]:
+        del st.session_state[key]
+
+
+def filter_records(prefix, records, fields, id_column, selected_key):
+    """Filters above a selection list: one multi-select per (column, label, text shown for a value). An empty filter
+    means no restriction; several filters are combined. Superseded decisions are hidden until the box is ticked; it is
+    ticked already when a link from another page opened a superseded one."""
+    superseded = [r for r in records if r.get("superseded_by_phase5_run")]
+    show_key = f"{prefix}_filter_superseded"
+    if show_key not in st.session_state:
+        st.session_state[show_key] = st.session_state.get(selected_key) in {r[id_column] for r in superseded}
+
+    shown = [f for f in fields if len({r.get(f[0]) for r in records if r.get(f[0])}) > 1]
+    slots = [slot for start in range(0, len(shown), 4) for slot in st.columns(4)]
+    chosen = {}
+    for slot, (column, label, text) in zip(slots, shown):
+        key = f"{prefix}_filter_{column}"
+        options = sorted({r[column] for r in records if r.get(column)}, key=lambda v: str(text(v)))
+        if key in st.session_state:  # a value can disappear after an update
+            st.session_state[key] = [v for v in st.session_state[key] if v in options]
+        chosen[column] = slot.multiselect(label, options, format_func=text, key=key, placeholder="All")
+
+    view_superseded = bool(superseded) and st.checkbox(
+        f"View superseded decisions ({len(superseded)})", key=show_key,
+        help="Superseded: a newer decision run exists for the same scope."
+    )
+    version = records if view_superseded else [r for r in records if not r.get("superseded_by_phase5_run")]
+    kept = [r for r in version if all(r.get(column) in values for column, values in chosen.items() if values)]
+    if any(chosen.values()):
+        st.caption(f"Showing {len(kept)} of {len(version)}.")
+        st.button("Clear filters", key=f"{prefix}_clear", on_click=clear_filters, args=(prefix,))
+    return kept
+
+
 def select_case(label="Select case"):
     if not cases:
         return None
@@ -5633,7 +5681,7 @@ defer each action through accountable human review.
 <div class="dc-section-title">Select an Agent Decision</div>
 <p class="dc-section-sub">
 Each decision covers one detected problem. Decisions with HIGH-risk actions
-awaiting approval are listed first, then MEDIUM; superseded decisions from older runs are listed last.
+awaiting approval are listed first, then MEDIUM; superseded decisions from older runs are hidden unless you tick the box below.
 </p>
 </div>
 """)
@@ -5645,7 +5693,25 @@ awaiting approval are listed first, then MEDIUM; superseded decisions from older
         linked = store.get_action(linked_action) if linked_action else None
         if linked and linked["decision_key"] in decision_map:
             st.session_state["dc_decision_key"] = linked["decision_key"]
+            clear_filters("dc")  # the linked case must be in the list
         st.session_state["dc_case_opened"] = query_case
+
+    matching = filter_records("dc", [
+        {**d, "review_state": "Awaiting review" if d["awaiting_count"] else "Nothing awaiting review"}
+        for d in decisions
+    ], [
+        ("risk_level", "Risk Level", str.title),
+        ("borough", "Borough", str.title),
+        ("agency", "Agency", str),
+        ("complaint_type", "Complaint Type", str.title),
+        ("decision", "Decision Type", lambda v: DECISION_LABELS.get(v, dc_label(v))),
+        ("review_state", "Review", str),
+    ], "decision_key", "dc_decision_key")
+    decision_map = {d["decision_key"]: d for d in matching}
+
+    if not decision_map:
+        st.info("No decision to show. Change the filters or view superseded decisions.")
+        st.stop()
 
     if st.session_state.get("dc_decision_key") not in decision_map:
         st.session_state.pop("dc_decision_key", None)
@@ -6187,6 +6253,7 @@ Open “Run the decision and action agents” above and choose
     <div class="dc-audit-note"><strong>Rules:</strong> {_dc_escape(auto["reason"] if auto else "")}</div>
     </div>
     """)
+                open_in_tracker_button(action)
                 continue
 
             if not last:
@@ -6207,6 +6274,7 @@ Open “Run the decision and action agents” above and choose
     <div class="dc-audit-note"><strong>Comment:</strong> {_dc_escape(last["comment"])}</div>
     </div>
     """)
+            open_in_tracker_button(action)
 
         if not awaiting:
 
@@ -7685,24 +7753,47 @@ elif page == "Action Tracker":
             </div>
             """, unsafe_allow_html=True)
 
-            mapping = {
-                (
-                    f"{a['final_title'][:75]} · "
-                    f"{a['scope_label']} · "
-                    f"{status_labels.get(a['status'], a['status'])}"
-                ): a
-                for a in actions
-            }
+            # An action opened from the Decision Case page is selected, whatever was filtered before.
+            opened = st.session_state.pop("at_open_action", None)
+            if opened in {a["id"] for a in actions}:
+                clear_filters("at")
+                st.session_state["at_selected_action"] = opened
 
-            selected_label = st.selectbox(
+            mapping = {a["id"]: a for a in filter_records("at", [
+                {**a, "carried_out_by": "Person" if execution_ui.who_does_it(store.get_action(a["id"])) == execution_ui.WHO_PERSON
+                 else "Agent"} for a in actions
+            ], [
+                ("status", "Status", lambda v: status_labels.get(v, v)),
+                ("risk_level", "Risk Level", str.title),
+                ("borough", "Borough", str.title),
+                ("agency", "Agency", str),
+                ("complaint_type", "Complaint Type", str.title),
+                ("carried_out_by", "Carried Out By", str),
+                ("owner", "Owner", str),
+            ], "id", "at_selected_action")}
+
+            if not mapping:
+                st.info("No action to show. Change the filters or view superseded decisions.")
+                if st.session_state.get("at_flash"):
+                    st.success(st.session_state.pop("at_flash"))
+                st.stop()
+
+            if st.session_state.get("at_selected_action") not in mapping:
+                st.session_state.pop("at_selected_action", None)
+
+            selected_id = st.selectbox(
                 "Select Action to Update",
-                list(mapping.keys()),
+                list(mapping),
+                format_func=lambda i: (
+                    f"{mapping[i]['final_title'][:75]} · "
+                    f"{mapping[i]['scope_label']} · "
+                    f"{status_labels.get(mapping[i]['status'], mapping[i]['status'])}"
+                    + (" · superseded" if mapping[i].get("superseded_by_phase5_run") else "")
+                ),
                 key="at_selected_action"
             )
 
-            selected = mapping[selected_label]
-
-            selected_id = selected["id"]
+            selected = mapping[selected_id]
 
             selected_status = str(selected.get("status") or "PENDING").upper()
 
@@ -7728,6 +7819,10 @@ elif page == "Action Tracker":
                 )
                 + '</div></div>'
             )
+
+            if execution_ui.has_result(store, store.get_action(selected_id)):
+                if st.button("View result in Outcome Monitoring →", key=f"at_view_result_{selected_id}"):
+                    ip.go(st, "Outcome Monitoring", {"om_action": selected_id})
 
             reviewer = pick_reviewer(store, "at_reviewer")
 
@@ -8737,7 +8832,7 @@ of the CitySignal workflow.
 </div>
 """)
 
-    execution_ui.render_agent_results(st, action_store())
+    execution_ui.render_agent_results(st, action_store(), selected=st.session_state.get("om_action"))
 
     st.html("""
 <div class="om-section">

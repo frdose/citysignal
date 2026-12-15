@@ -5,15 +5,14 @@ became due later or were waiting. Nothing here can approve anything: the store c
 """
 from __future__ import annotations
 
-import json
+from functools import partial
 from html import escape
-from pathlib import Path
 
 from action_agent import executor as ex
 from action_agent import timefmt
-from action_agent.action_agent import METRIC_LABELS
 from action_agent.action_store import AGENT_TEMPLATES
 from action_agent.agent_launcher import LOG, start_in_background
+from action_agent.execution_report import current_signals, html_report, run_folder, zip_run
 
 WHO_AGENT_AUTOMATIC = 'The agent does this itself; it is low risk and passed every check.'
 WHO_AGENT = 'The agent does this, starting as soon as a manager approves it.'
@@ -101,56 +100,90 @@ def finished_work(store):
     return sorted(last.values(), key=lambda e: e['event_id'], reverse=True)
 
 
-def current_signals(event, action):
-    """What the agent's new scan found for this case, or None when the run made no scan report."""
-    path = (event.get('outputs') or {}).get('problems.json')
-    try:
-        problems = json.loads(Path(path).read_text(encoding='utf-8'))['problems']
-    except (OSError, ValueError, TypeError, KeyError):
-        return None
-    case = next((p for p in problems if p['group_id'] == action['group_id']), None)
-    return [f"{METRIC_LABELS.get(s['metric'], s['metric'])}: {s['classification'].replace('_', ' ')} "
-            f"({str(s['period'])[:7]})" for s in (case or {}).get('signals', [])]
-
-
-def _result_card(store, event):
-    action = store.get_action(event['action_id'])
-    label, color, background = RESULTS[event['event']]
-    signals = current_signals(event, action)
-    found = '' if signals is None else \
-        '<br><strong>Signals now:</strong> ' + (escape('; '.join(signals)) if signals else 'none flagged')
-    approved = f"approved by {event['approved_by']}" if event['approval_mode'] == 'HUMAN' \
-        else 'low risk, approved automatically'
-    folder = (event.get('outputs') or {}).get('run_directory')
-    files = f'<br><span style="color:#8A9BB2;font-size:12px;">Reports: {escape(str(folder))}</span>' if folder else ''
-    return ('<div style="background:#FFFFFF;border:1px solid #DCE6F3;border-radius:14px;padding:16px 20px;'
-            'margin-bottom:12px;color:#29466B;font-size:14px;line-height:1.7;">'
+def _card(title, label, color, background, facts, body):
+    return ('<div style="color:#29466B;font-size:14px;line-height:1.7;">'
             '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">'
-            f'<strong style="color:#142B4B;font-size:16px;">{escape(action["final_title"])}</strong>'
+            f'<strong style="color:#142B4B;font-size:16px;">{escape(title)}</strong>'
             f'<span style="background:{background};color:{color};border-radius:100px;padding:4px 12px;'
             f'font-size:12px;font-weight:800;">{label}</span></div>'
-            f'<div style="color:#687D99;font-size:13px;">{escape(ex.LABELS[event["template_id"]])} · '
-            f'{escape(action["scope_label"])} · {escape(timefmt.timestamp(event["occurred_at_utc"]))} · '
-            f'{escape(approved)}</div>'
-            f'<strong>Result:</strong> {escape(event["note"])}{found}{files}</div>')
+            f'<div style="color:#687D99;font-size:13px;">{escape(" · ".join(f for f in facts if f))}</div>{body}</div>')
 
 
-def render_agent_results(st, store, outputs=ex.OUTPUTS):
-    """Outcome Monitoring: what the agent is doing now and what its finished work showed."""
+def _agent_result(st, store, event):
+    action = store.get_action(event['action_id'])
+    signals = current_signals(event, action)
+    body = f'<strong>Result:</strong> {escape(event["note"])}'
+    if signals is not None:
+        body += '<br><strong>Signals now:</strong> ' + (escape('; '.join(signals)) if signals else 'none flagged')
+    approved = f"approved by {event['approved_by']}" if event['approval_mode'] == 'HUMAN' \
+        else 'low risk, approved automatically'
+    with st.container(border=True):
+        st.html(_card(action['final_title'], *RESULTS[event['event']],
+                      [ex.LABELS[event['template_id']], action['scope_label'],
+                       timefmt.timestamp(event['occurred_at_utc']), approved], body))
+        name = f"CitySignal_{event['template_id']}_{event['execution_run']}_{event['action_id'][-6:]}"
+        c1, c2, _ = st.columns([1, 1, 2])
+        # Both files are made only when a button is pressed.
+        c1.download_button('Download report', partial(html_report, action, event, store.agent_executions(event['action_id'])),
+                           file_name=name + '.html', mime='text/html', key=f"om_report_{event['event_id']}", type='primary',
+                           help='The agent\'s explanation, the newest figures and the next step. Opens in any browser; '
+                                'to keep a PDF, print it and choose "Save as PDF".')
+        folder = run_folder(event)
+        if folder:
+            c2.download_button('All files (ZIP)', partial(zip_run, folder), file_name=folder.name + '.zip',
+                               mime='application/zip', key=f"om_files_{event['event_id']}",
+                               help="The agents' full technical reports, data and log of this run.")
+
+
+def _person_result(st, store, action):
+    """A completed action that a person carried out: there is no agent report, only the recorded note."""
+    done = next((e for e in reversed(store.status_history(action['action_id'])) if e['to_status'] == 'COMPLETED'), {})
+    note = done.get('note') or 'No completion note was recorded.'
+    with st.container(border=True):
+        st.html(_card(action['final_title'], *RESULTS['COMPLETED'],
+                      ['Carried out by a person', action['scope_label'],
+                       timefmt.timestamp(done['occurred_at_utc']) if done else '', f"recorded by {done['actor_name']}" if done else ''],
+                      f'<strong>Completion note:</strong> {escape(note)}<br><strong>Success measure:</strong> '
+                      f'{escape(action.get("success_measure") or "Not set")}'))
+
+
+def has_result(store, action):
+    """Whether Outcome Monitoring has something to show for this action."""
+    return action['status'] == 'COMPLETED' or any(e['event'] != 'STARTED' for e in store.agent_executions(action['action_id']))
+
+
+def render_agent_results(st, store, outputs=ex.OUTPUTS, selected=None):
+    """Outcome Monitoring: what the agent is doing now and what finished work showed. selected: the action opened
+    from the Action Tracker, shown first."""
+    results = finished_work(store)
+    chosen = store.get_action(selected) if selected else None
+    if chosen:
+        st.html('<div class="om-section"><div class="om-section-kicker">Opened From the Action Tracker</div>'
+                '<div class="om-section-title">Result of This Action</div></div>')
+        event = next((e for e in results if e['action_id'] == selected), None)
+        if event:
+            _agent_result(st, store, event)
+            results.remove(event)
+        elif chosen['status'] == 'COMPLETED':
+            _person_result(st, store, chosen)
+        else:
+            st.info('This action has no result yet.')
     st.html('<div class="om-section"><div class="om-section-kicker">Agent Results</div>'
             '<div class="om-section-title">Work Carried Out by the Agent</div>'
             '<p class="om-section-sub">Results of the approved tasks the agent did itself. They show what the new '
             'evidence says; they do not prove that an intervention worked.</p></div>')
     render_progress(st, store, outputs)
-    results = finished_work(store)
     if not results:
         if not ex.is_active(outputs):
-            st.info('No agent results yet. They appear here when the agent finishes an approved task.')
+            st.info('No other agent results yet.' if chosen else
+                    'No agent results yet. They appear here when the agent finishes an approved task.')
         return
-    st.html(''.join(_result_card(store, e) for e in results[:SHOWN]))
+    for event in results[:SHOWN]:
+        _agent_result(st, store, event)
     if len(results) > SHOWN:
         with st.expander(f'Show {len(results) - SHOWN} older result(s)'):
-            st.html(''.join(_result_card(store, e) for e in results[SHOWN:]))
+            for event in results[SHOWN:]:
+                _agent_result(st, store, event)
 
 
 # ---------------------------------------------------------------------------------------- Action Tracker panel

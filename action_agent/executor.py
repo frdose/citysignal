@@ -170,13 +170,16 @@ class Pipeline:
             arguments += ['--case-key', key]
         self._run('evidence', arguments, accepted=(0, 1))   # 1 = some failed; each reply says which
 
-    def detect(self, with_model):
-        """Problem Detection. Without the model it is quick: only signals and dates are needed."""
-        self.echo('[execute] Problem Detection: '
-                  + ('full run.' if with_model else 'checking how recent the evidence is.'))
+    def detect(self, with_model, group_ids=()):
+        """Problem Detection. Without the model it is quick: only signals and dates are needed. With it, every group
+        is still assessed, but the model explains only the cases in group_ids."""
+        self.echo('[execute] Problem Detection: ' + (f'{len(group_ids)} case(s).' if with_model
+                                                     else 'checking how recent the evidence is.'))
         folder = self.run_dir / ('p4' if with_model else 'p4_check')
         arguments = ['run_citysignal_problem_detection.py', '--output-dir', folder, '--agent-bus', self.board_path]
         arguments += self._model_options() if with_model else ['--evidence-only']
+        for group in group_ids:
+            arguments += ['--group-id', group]
         self._run('detection', arguments, accepted=(0,) if with_model else (2,))
         path = self._only(folder, 'problems.json')
         return path, json.loads(path.read_text(encoding='utf-8'))
@@ -531,7 +534,7 @@ class Executor:
         if not actions:
             return
         self._step('detect', actions)
-        phase4_path, report = self.pipeline.detect(with_model=True)
+        phase4_path, report = self.pipeline.detect(with_model=True, group_ids=sorted({a['group_id'] for a in actions}))
         cases = self._cases(report)
         groups = {}
         for action in actions:

@@ -1,18 +1,20 @@
 """Actions carried out by the agent: approval gate, planning, results, audit and freshness limits.
 
 Every test uses a temporary database and message board and a stand-in for the pipeline scripts."""
+import io
 import json
 import os
 import sqlite3
 import tempfile
 import unittest
+import zipfile
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from unittest.mock import patch
 
-from action_agent import agent_launcher, execution_ui
+from action_agent import agent_launcher, execution_report, execution_ui
 from action_agent import executor as ex
 from action_agent.action_store import AGENT_TEMPLATES, ROLES, PermissionDenied, ReviewError
 from action_agent.operations import assess_all
@@ -56,7 +58,8 @@ class FakePipeline:
                         'summary': 'x', 'run_directory': 'ml', 'forecast': [{'month': '2026-12', 'prediction': 1}]},
                         status='failed' if failed else 'answered')
 
-    def detect(self, with_model):
+    def detect(self, with_model, group_ids=()):
+        self.explained = list(group_ids)
         self.calls.append('detect_full' if with_model else 'detect_quick')
         path = self.directory / 'problems.json'
         problems = [{'group_id': g, 'problem_id': 'p_' + str(i), 'signals': s}
@@ -348,6 +351,7 @@ class RerunTests(Case):
         self.assertEqual([r['result'] for r in self.execute()['results']], ['COMPLETED'])
         log = self.store.agent_executions(LOW_WATCH)
         self.assertEqual({e['approval_mode'] for e in log}, {'AUTOMATIC'})
+        self.assertEqual(self.pipeline.explained, [self.store.get_action(LOW_WATCH)['group_id']])
         self.assertNotIn('data', self.pipeline.calls)
 
 
@@ -548,10 +552,11 @@ class ProgressAndResultsTests(Case):
         pipeline = ex.Pipeline(self.dir, self.store.path, self.config, self.dir / 'b', echo=lambda text: None)
         with patch.object(pipeline, '_run', lambda step, arguments, accepted=(0,): calls.append(arguments)), \
                 patch.object(pipeline, '_only', side_effect=ex.ExecutionError('no report')):
-            for step in (lambda: pipeline.detect(True), lambda: pipeline.decide('x.json', 'p_1')):
+            for step in (lambda: pipeline.detect(True, ['citywide']), lambda: pipeline.decide('x.json', 'p_1')):
                 with self.assertRaises(ex.ExecutionError):
                     step()
         self.assertEqual([c[c.index('--timeout') + 1] for c in calls], [1200, 1200])
+        self.assertEqual(calls[0][calls[0].index('--group-id') + 1], 'citywide')   # only the approved case
 
     def test_steps_of_the_case_being_decided_and_the_one_waiting(self):
         action = {**self.store.get_action(LOW_WATCH)}
@@ -569,6 +574,78 @@ class ProgressAndResultsTests(Case):
         self.assertEqual(execution_ui.current_signals(event, action), ['resolution time: worsening delay (2026-09)'])
         self.assertEqual(execution_ui.current_signals(event, {'group_id': 'none'}), [])
         self.assertIsNone(execution_ui.current_signals({'outputs': None}, action))
+
+    def report_of(self, problems, **files):
+        """The report of a finished refresh whose run wrote these files."""
+        event = execution_ui.finished_work(self.store)[0]
+        folder = self.dir / 'run'
+        folder.mkdir(exist_ok=True)
+        event['outputs'] = {'run_directory': str(folder)}
+        for name, content in {'problems': problems, **files}.items():
+            (folder / f'{name}.json').write_text(json.dumps(content))
+            event['outputs'][f'{name}.json'] = str(folder / f'{name}.json')
+        return event, execution_report.html_report(self.store.get_action(HIGH_REFRESH), event)
+
+    def test_the_report_explains_the_case_with_figures(self):
+        self.approve(HIGH_REFRESH)
+        note = self.execute()['results'][0]['note']
+        group = self.store.get_action(HIGH_REFRESH)['group_id']
+        scan = self.dir / 'trend_scan.csv'
+        scan.write_text('metric,group_id,classification,latest_month,recent_values,recent_counts,recent_deviation_pct\n'
+                        f'resolution_time,{group},normal,2026-09-01,"[47.9, 69.8, 39.6]","[59, 42, 67]","[13.4, 4.4, -20.0]"\n')
+        coverage = {'trend:resolution_time': {'path': str(scan)}}
+        event, page = self.report_of({'coverage': coverage, 'problems': [{
+            'group_id': group, 'signals': [], 'limitations': ['Old data'],
+            'ai_interpretation': {'interpretation': 'Slower <now>', 'uncertainties': ['Few cases']}}]},
+            decisions={'decisions': [{'decision': 'INVESTIGATE', 'risk_level': 'HIGH', 'agent_reasoning': {'text': 'Find the cause'}}]},
+            actions={'actions': [{'title': 'Check the backlog', 'risk_level': 'HIGH', 'description': 'Ask the agency'}]})
+        for text in (escape(note), 'Aya', 'Slower &lt;now&gt;', 'Few cases', 'Old data', 'Within the normal range', '39.6',
+                     'September 2026', 'Investigate', 'Find the cause', 'Check the backlog', 'Ask the agency', 'not prove'):
+            self.assertIn(text, page)
+        self.assertNotIn(str(self.dir), page)
+        with zipfile.ZipFile(io.BytesIO(execution_report.zip_run(execution_report.run_folder(event)))) as archive:
+            self.assertEqual(len(archive.namelist()), 3)
+        self.assertIsNone(execution_report.run_folder({'outputs': None}))
+
+    def test_the_report_of_a_cleared_case_shows_the_earlier_explanation(self):
+        self.approve(HIGH_REFRESH)
+        self.execute()
+        published = self.dir / 'published' / 'run'
+        published.mkdir(parents=True)
+        case = {'group_id': self.store.get_action(HIGH_REFRESH)['group_id'],
+                'ai_interpretation': {'interpretation': 'It was getting slower'}}
+        for made, shown in (('2026-01-01T00:00:00+00:00', True), ('2999-01-01T00:00:00+00:00', False)):
+            (published / 'problems.json').write_text(json.dumps({'generated_at_utc': made, 'problems': [case]}))
+            with patch.object(execution_report, 'PUBLISHED_PROBLEMS', self.dir / 'published'):
+                page = self.report_of({'problems': []})[1]
+            self.assertIn('shows no problem to explain', page)
+            self.assertEqual('It was getting slower' in page, shown)
+
+    def test_paths_from_another_computer_are_found_in_this_copy(self):
+        other = r'D:\My files (old)\CitySignalAA\action_agent\executor.py'
+        self.assertEqual(execution_report.local_path(other), Path(ex.__file__).resolve())
+        self.assertIsNone(execution_report.local_path(r'D:\CitySignalAA\action_agent\missing.json'))
+
+    def test_the_action_opened_from_the_tracker_is_shown_first(self):
+        self.approve(HIGH_REFRESH)
+        show = lambda st, store, outputs: execution_ui.render_agent_results(st, store, outputs, selected=HIGH_REFRESH)
+        self.assertIn('This action has no result yet', self.screen(show))
+        self.assertFalse(execution_ui.has_result(self.store, self.store.get_action(HIGH_REFRESH)))
+        self.execute()
+        self.assertTrue(execution_ui.has_result(self.store, self.store.get_action(HIGH_REFRESH)))
+        text = self.screen(show)
+        self.assertIn('Result of This Action', text)
+        self.assertEqual(text.count('approved by Aya'), 1)
+        self.assertNotIn('execution_outputs', text)
+
+    def test_work_done_by_a_person_shows_the_completion_note(self):
+        self.approve(MEDIUM_INVESTIGATE)
+        self.store.update_status(MEDIUM_INVESTIGATE, 'IN_PROGRESS', 'Aya')
+        self.store.update_status(MEDIUM_INVESTIGATE, 'COMPLETED', 'Aya', 'Backlog checked with the agency')
+        text = self.screen(lambda st, store, outputs: execution_ui.render_agent_results(
+            st, store, outputs, selected=MEDIUM_INVESTIGATE))
+        self.assertIn('Backlog checked with the agency', text)
+        self.assertIn('Carried out by a person', text)
 
 
 class FreshnessLimitTests(unittest.TestCase):

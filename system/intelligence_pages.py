@@ -249,6 +249,8 @@ def apply_pending_navigation(st):
                             action_id=state.get('queue_action') or state.get('tracker_action'))
         if key:
             st.session_state['dc_decision_key'] = key
+            for name in [k for k in st.session_state if str(k).startswith('dc_filter_')]:
+                del st.session_state[name]   # the opened decision must be in the list
         if 'case' in st.query_params:
             del st.query_params['case']
     else:

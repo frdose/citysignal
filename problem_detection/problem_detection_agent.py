@@ -457,6 +457,13 @@ def attach_coordination(report, board):
     report['coverage']['agent_bus']=summary
     return report
 
+def select_groups(report,group_ids):
+    '''Keep only these cases. Every group has already been assessed, so a missing one is no longer flagged.'''
+    flagged=len(report['problems'])
+    report['problems']=[p for p in report['problems'] if p['group_id'] in group_ids]
+    report['coverage']['selected_groups']={'requested':sorted(group_ids),'kept_cases':len(report['problems']),'flagged_cases':flagged}
+    return report
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     root=Path(__file__).resolve().parents[1]
@@ -469,7 +476,10 @@ def main():
     parser.add_argument('--stale-days',type=int,default=90)
     parser.add_argument('--agent-bus',type=Path,help='Agent message board SQLite file (default: agent_bus/agent_messages.sqlite3)')
     parser.add_argument('--no-agent-bus',action='store_true',help='Do not read agent messages')
+    parser.add_argument('--group-id',action='append',help='Report and explain only this case (repeatable); every group is still assessed. Needs its own --output-dir')
     args=parser.parse_args()
+    if args.group_id and args.output_dir.resolve()==(root/'problem_detection/problem_detection_outputs').resolve():
+        parser.error('--group-id needs a separate --output-dir, so that a partial report is never taken for the full one')
     if args.stale_days<0 or args.timeout<=0 or not math.isfinite(args.forecast_pressure_pct) or args.forecast_pressure_pct<=0: parser.error('Timeout must be positive and stale-days nonnegative')
     # Never permit output inside ML or data trees.
     output=args.output_dir.resolve()
@@ -481,7 +491,9 @@ def main():
     try:
         logging.info('Reading saved ML outputs and evidence; upstream pipelines will not run')
         report=Detector(root,args.data_dir,stale_days=args.stale_days,forecast_pressure_pct=args.forecast_pressure_pct).run();report['run_id']=run_id
+        if args.group_id: select_groups(report,set(args.group_id))
         if args.evidence_only: report['agent']={'status':'not_run','reason':'explicit evidence-only mode','model':'qwen3:8b'}
+        elif not report['problems']: report['agent']={'status':'completed','model':'qwen3:8b','transport':'local_ollama','failed_cases':0,'reason':'no case to explain'}
         else:
             client=LocalQwen(args.ollama_url,args.timeout)
             try:
