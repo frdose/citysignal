@@ -6,9 +6,9 @@ problems, and drafts risk-tiered actions that city managers review and approve.
 
 CitySignal only recommends. It records decisions and tracks their outcomes, but it never carries out an action on
 its own: every HIGH-risk action needs a human decision.
-<img width="960" height="540" alt="Screenshot 2026-12-20 154235" src="https://github.com/user-attachments/assets/0765be8b-af8e-479a-ba34-5808eaae9ec4" />
 <img width="960" height="540" alt="Screenshot 2026-12-20 154303" src="https://github.com/user-attachments/assets/905ce09d-5f45-4288-845d-b62948e5e8df" />
-<img width="584" height="339" alt="Screenshot 2026-12-20 153705" src="https://github.com/user-attachments/assets/b64e3581-67b4-450d-9e47-b9821d42ddc2" />
+<img width="960" height="540" alt="Screenshot 2026-12-20 154235" src="https://github.com/user-attachments/assets/0765be8b-af8e-479a-ba34-5808eaae9ec4" />
+
 
 
 
