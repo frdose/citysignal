@@ -2,10 +2,8 @@
 
 CitySignal is a decision-support system for New York City 311 service operations. It brings together public data
 on service requests, resident satisfaction, budget and facilities. It then forecasts workload, spots emerging
-problems, and drafts risk-tiered actions that city managers review and approve.
+problems, and drafts risk-tiered actions, and executes actions that city managers review and approve.
 
-CitySignal only recommends. It records decisions and tracks their outcomes, but it never carries out an action on
-its own: every HIGH-risk action needs a human decision.
 <img width="960" height="540" alt="Screenshot 2026-12-20 154303" src="https://github.com/user-attachments/assets/905ce09d-5f45-4288-845d-b62948e5e8df" />
 <img width="960" height="540" alt="Screenshot 2026-12-20 154235" src="https://github.com/user-attachments/assets/0765be8b-af8e-479a-ba34-5808eaae9ec4" />
 
@@ -23,7 +21,7 @@ The work runs in stages, each with its own folder:
 | 3. Forecasting and monitoring | Forecasts demand and resolution time, and flags trends and anomalies | `ml/` |
 | 4. Problem detection | Turns signals into problem cases for each agency, service and borough | `problem_detection/` |
 | 5. Decision agent | Investigates each case, explains it, assigns risk and priority, and recommends actions | `decision_agent/` |
-| 5b. Action agent | Turns decisions into trackable actions and routes them for approval by risk level | `action_agent/` |
+| 5b. Action agent | Turns decisions into trackable actions and routes them for approval by risk level. Performs certain actions after human approval. | `action_agent/` |
 | Verification | Checks the outputs of every stage | `verification_agent/` |
 | Intelligence | Early warning, a what-if simulator and a City Analyst that answers questions about the data | `intelligence/` |
 
